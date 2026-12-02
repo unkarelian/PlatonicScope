@@ -1,0 +1,1922 @@
+{
+  "benchmark": "TIGER-Lab/MMLU-Pro (10-way hard reasoning)",
+  "splits": {
+    "train": 3197,
+    "dev": 400,
+    "test": 1000
+  },
+  "vocabulary": {
+    "mask": "pruned_m3_SAE_IDF",
+    "n_features": 3087,
+    "num_slots_per_sender": 8,
+    "top_m": 64
+  },
+  "packet_correspondence": {
+    "same_cos": 0.5077,
+    "wrong_cos": 0.1839
+  },
+  "helper_prefill_ms_per_q": {
+    "gemma": 17.5,
+    "llama": 25.0
+  },
+  "baselines": {
+    "Solo_Gemma_ZeroShot": {
+      "acc": 0.311,
+      "nll": 9.2088
+    },
+    "Solo_Llama_ZeroShot": {
+      "acc": 0.379,
+      "nll": 1.9521
+    },
+    "Solo_Qwen_ZeroShot": {
+      "acc": 0.419,
+      "nll": 4.4639
+    },
+    "Logit_Ensemble_QL": {
+      "acc": 0.437,
+      "nll": 1.8496
+    },
+    "Logit_Ensemble_QLG": {
+      "acc": 0.397,
+      "nll": 1.9451
+    },
+    "Oracle_QL": 0.546,
+    "Oracle_QLG": 0.603,
+    "Text_Llama24_to_Qwen": {
+      "acc": 0.428,
+      "nll": 5.3585,
+      "gen_time_s": 44.2,
+      "total_time_s": 69.4,
+      "ms_per_item": 69.4
+    },
+    "Text_Llama128_to_Qwen": {
+      "acc": 0.47,
+      "nll": 4.7892,
+      "gen_time_s": 135.9,
+      "total_time_s": 164.8,
+      "ms_per_item": 164.8
+    }
+  },
+  "trained_arms": {
+    "Arm1_Solo_Qwen_LoRA": {
+      "Solo_Qwen_LoRA": {
+        "acc": 0.534,
+        "nll": 2.0345,
+        "eval_time_s": 23.8,
+        "ms_per_item": 23.8
+      }
+    },
+    "Arm2_GemmaTrained_ZeroShotLlama": {
+      "Gemma_InDist": {
+        "acc": 0.557,
+        "nll": 1.4004,
+        "eval_time_s": 24.8,
+        "ms_per_item": 24.8
+      },
+      "Llama_ZeroShot": {
+        "acc": 0.555,
+        "nll": 1.398,
+        "eval_time_s": 24.8,
+        "ms_per_item": 24.8
+      },
+      "DualAvg_ZeroShot": {
+        "acc": 0.554,
+        "nll": 1.4028,
+        "eval_time_s": 24.8,
+        "ms_per_item": 24.8
+      },
+      "Llama_Shuffled_Audit": {
+        "acc": 0.551,
+        "nll": 1.4042,
+        "eval_time_s": 24.8,
+        "ms_per_item": 24.8
+      },
+      "Zeroed_Packet": {
+        "acc": 0.549,
+        "nll": 1.3968,
+        "eval_time_s": 24.8,
+        "ms_per_item": 24.8
+      }
+    },
+    "Arm3_LlamaNative": {
+      "Llama_InDist": {
+        "acc": 0.548,
+        "nll": 1.4191,
+        "eval_time_s": 24.8,
+        "ms_per_item": 24.8
+      },
+      "Gemma_ZeroShot": {
+        "acc": 0.551,
+        "nll": 1.4223,
+        "eval_time_s": 24.8,
+        "ms_per_item": 24.8
+      },
+      "Llama_Shuffled_Audit": {
+        "acc": 0.545,
+        "nll": 1.4222,
+        "eval_time_s": 24.8,
+        "ms_per_item": 24.8
+      },
+      "Zeroed_Packet": {
+        "acc": 0.549,
+        "nll": 1.423,
+        "eval_time_s": 24.8,
+        "ms_per_item": 24.8
+      }
+    },
+    "Arm4_Dual_Team": {
+      "Dual_Both": {
+        "acc": 0.543,
+        "nll": 1.4106,
+        "eval_time_s": 25.6,
+        "ms_per_item": 25.6
+      },
+      "Dual_OnlyLlama": {
+        "acc": 0.542,
+        "nll": 1.4118,
+        "eval_time_s": 25.6,
+        "ms_per_item": 25.6
+      },
+      "Dual_OnlyGemma": {
+        "acc": 0.545,
+        "nll": 1.4091,
+        "eval_time_s": 25.6,
+        "ms_per_item": 25.6
+      },
+      "Dual_BothShuffled": {
+        "acc": 0.542,
+        "nll": 1.408,
+        "eval_time_s": 25.6,
+        "ms_per_item": 25.6
+      }
+    }
+  },
+  "paired_bootstrap_tests": {
+    "Llama_ZeroShot_vs_Shuffled": {
+      "diff": 0.004,
+      "ci95": [
+        -0.003,
+        0.012
+      ],
+      "p": 0.335
+    },
+    "Llama_ZeroShot_vs_SoloLoRA": {
+      "diff": 0.021,
+      "ci95": [
+        -0.001,
+        0.043
+      ],
+      "p": 0.067
+    },
+    "Llama_Native_vs_Shuffled": {
+      "diff": 0.003,
+      "ci95": [
+        -0.003,
+        0.009
+      ],
+      "p": 0.407
+    },
+    "Llama_Native_vs_SoloLoRA": {
+      "diff": 0.014,
+      "ci95": [
+        -0.008,
+        0.037
+      ],
+      "p": 0.237
+    },
+    "Dual_Both_vs_BothShuffled": {
+      "diff": 0.001,
+      "ci95": [
+        -0.004,
+        0.005
+      ],
+      "p": 0.865
+    },
+    "Dual_Both_vs_SoloLoRA": {
+      "diff": 0.009,
+      "ci95": [
+        -0.01,
+        0.031
+      ],
+      "p": 0.431
+    },
+    "Dual_Both_vs_LogitEnsQL": {
+      "diff": 0.106,
+      "ci95": [
+        0.076,
+        0.137
+      ],
+      "p": 0.0
+    },
+    "Dual_Both_vs_Text24": {
+      "diff": 0.115,
+      "ci95": [
+        0.081,
+        0.147
+      ],
+      "p": 0.0
+    },
+    "Dual_Both_vs_Text128": {
+      "diff": 0.073,
+      "ci95": [
+        0.04,
+        0.107
+      ],
+      "p": 0.0
+    }
+  },
+  "by_category": {
+    "biology": {
+      "n": 60,
+      "solo_qwen": 0.6833,
+      "solo_llama": 0.6333,
+      "solo_lora": 0.6667,
+      "dual_both": 0.7167,
+      "dual_shuf": 0.7167,
+      "text_128": 0.6667
+    },
+    "business": {
+      "n": 66,
+      "solo_qwen": 0.3788,
+      "solo_llama": 0.3788,
+      "solo_lora": 0.4394,
+      "dual_both": 0.5,
+      "dual_shuf": 0.5,
+      "text_128": 0.5606
+    },
+    "chemistry": {
+      "n": 94,
+      "solo_qwen": 0.2872,
+      "solo_llama": 0.266,
+      "solo_lora": 0.4574,
+      "dual_both": 0.4468,
+      "dual_shuf": 0.4468,
+      "text_128": 0.383
+    },
+    "computer science": {
+      "n": 34,
+      "solo_qwen": 0.4412,
+      "solo_llama": 0.2941,
+      "solo_lora": 0.4706,
+      "dual_both": 0.4706,
+      "dual_shuf": 0.4706,
+      "text_128": 0.4412
+    },
+    "economics": {
+      "n": 69,
+      "solo_qwen": 0.6232,
+      "solo_llama": 0.5072,
+      "solo_lora": 0.6957,
+      "dual_both": 0.7101,
+      "dual_shuf": 0.7101,
+      "text_128": 0.6667
+    },
+    "engineering": {
+      "n": 81,
+      "solo_qwen": 0.358,
+      "solo_llama": 0.284,
+      "solo_lora": 0.5309,
+      "dual_both": 0.5926,
+      "dual_shuf": 0.6049,
+      "text_128": 0.3827
+    },
+    "health": {
+      "n": 68,
+      "solo_qwen": 0.5588,
+      "solo_llama": 0.5882,
+      "solo_lora": 0.6912,
+      "dual_both": 0.6324,
+      "dual_shuf": 0.6176,
+      "text_128": 0.5735
+    },
+    "history": {
+      "n": 32,
+      "solo_qwen": 0.5,
+      "solo_llama": 0.4062,
+      "solo_lora": 0.5312,
+      "dual_both": 0.4375,
+      "dual_shuf": 0.4375,
+      "text_128": 0.4062
+    },
+    "law": {
+      "n": 92,
+      "solo_qwen": 0.3478,
+      "solo_llama": 0.3587,
+      "solo_lora": 0.5109,
+      "dual_both": 0.5109,
+      "dual_shuf": 0.5109,
+      "text_128": 0.3804
+    },
+    "math": {
+      "n": 112,
+      "solo_qwen": 0.2768,
+      "solo_llama": 0.1696,
+      "solo_lora": 0.3661,
+      "dual_both": 0.3929,
+      "dual_shuf": 0.3929,
+      "text_128": 0.4107
+    },
+    "other": {
+      "n": 77,
+      "solo_qwen": 0.4286,
+      "solo_llama": 0.3636,
+      "solo_lora": 0.4545,
+      "dual_both": 0.4545,
+      "dual_shuf": 0.4545,
+      "text_128": 0.4805
+    },
+    "philosophy": {
+      "n": 41,
+      "solo_qwen": 0.3902,
+      "solo_llama": 0.4146,
+      "solo_lora": 0.6341,
+      "dual_both": 0.5854,
+      "dual_shuf": 0.5854,
+      "text_128": 0.3171
+    },
+    "physics": {
+      "n": 108,
+      "solo_qwen": 0.3611,
+      "solo_llama": 0.3519,
+      "solo_lora": 0.5278,
+      "dual_both": 0.5185,
+      "dual_shuf": 0.5185,
+      "text_128": 0.3889
+    },
+    "psychology": {
+      "n": 66,
+      "solo_qwen": 0.5152,
+      "solo_llama": 0.5303,
+      "solo_lora": 0.6818,
+      "dual_both": 0.7424,
+      "dual_shuf": 0.7273,
+      "text_128": 0.6061
+    }
+  },
+  "n_flips_solo_wrong_to_dual_right": 61,
+  "sample_flips": [
+    {
+      "idx": 109,
+      "category": "math",
+      "question": "When three standard dice are tossed, the numbers $a,b,c$ are obtained. Find the probability that $abc = 180$.",
+      "gold": "F",
+      "solo_lora_pred": "J",
+      "dual_pred": "F",
+      "llama_solo_right": true,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 41,
+          "val": 0.426,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 14522,
+          "val": 0.423,
+          "label": "Model's first newline before math solution",
+          "dom": "math_logic",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Math problem solution setup"
+        },
+        {
+          "fid": 10214,
+          "val": 0.414,
+          "label": "Step-by-step reasoning scaffolding in responses",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 91,
+          "val": 0.393,
+          "label": "Model response opening of generated content",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 3048,
+          "val": 0.278,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 1267,
+          "val": 0.235,
+          "label": "Line breaks ending math solution steps",
+          "dom": "math_logic",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Math problem solution setup"
+        }
+      ]
+    },
+    {
+      "idx": 110,
+      "category": "computer science",
+      "question": "The bandwidth of an analog signal is 4kHz. An A/D converter is used to convert the signal from analog to digital. What is the minimum sampling rate for eliminating the aliasing pro",
+      "gold": "E",
+      "solo_lora_pred": "C",
+      "dual_pred": "E",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 3048,
+          "val": 0.635,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 41,
+          "val": 0.545,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 1750,
+          "val": 0.294,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 205,
+          "val": 0.285,
+          "label": "Newline before code block body",
+          "dom": "code",
+          "abs": "syntax_format",
+          "mono": 4,
+          "sub": "Newlines after code blocks"
+        },
+        {
+          "fid": 91,
+          "val": 0.28,
+          "label": "Model response opening of generated content",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 866,
+          "val": 0.183,
+          "label": "Math solution step-by-step computation flow",
+          "dom": "math_logic",
+          "abs": "semantic_concept",
+          "mono": 3,
+          "sub": "Math problem solution setup"
+        }
+      ]
+    },
+    {
+      "idx": 121,
+      "category": "engineering",
+      "question": "Air at 170\u00b0F is transported through a rectangular duct 3 in. high and 6 in. wide. The duct is 18 ft. long, and the walls are maintained at a temperature of 65\u00b0F. As-suming an air f",
+      "gold": "D",
+      "solo_lora_pred": "C",
+      "dual_pred": "D",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 41,
+          "val": 0.478,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 91,
+          "val": 0.43,
+          "label": "Model response opening of generated content",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 3048,
+          "val": 0.357,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 10214,
+          "val": 0.328,
+          "label": "Step-by-step reasoning scaffolding in responses",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 14522,
+          "val": 0.289,
+          "label": "Model's first newline before math solution",
+          "dom": "math_logic",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Math problem solution setup"
+        },
+        {
+          "fid": 440,
+          "val": 0.208,
+          "label": "Paragraph break before assistant follow-up offer",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        }
+      ]
+    },
+    {
+      "idx": 138,
+      "category": "economics",
+      "question": "If a bank has $500 in checking deposits and the bank is required to reserve $50 what is the reserve ratio? How much does the bank have in excess reserves?",
+      "gold": "I",
+      "solo_lora_pred": "B",
+      "dual_pred": "I",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 3048,
+          "val": 0.604,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 41,
+          "val": 0.507,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 1750,
+          "val": 0.396,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 14259,
+          "val": 0.312,
+          "label": "Model response start on riddles",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 205,
+          "val": 0.247,
+          "label": "Newline before code block body",
+          "dom": "code",
+          "abs": "syntax_format",
+          "mono": 4,
+          "sub": "Newlines after code blocks"
+        },
+        {
+          "fid": 866,
+          "val": 0.234,
+          "label": "Math solution step-by-step computation flow",
+          "dom": "math_logic",
+          "abs": "semantic_concept",
+          "mono": 3,
+          "sub": "Math problem solution setup"
+        }
+      ]
+    },
+    {
+      "idx": 145,
+      "category": "psychology",
+      "question": "Within the context of sexual harassment, \u201cquid pro quo\u201d refers to:",
+      "gold": "I",
+      "solo_lora_pred": "D",
+      "dual_pred": "I",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 3048,
+          "val": 0.656,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 41,
+          "val": 0.565,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 1750,
+          "val": 0.37,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 205,
+          "val": 0.327,
+          "label": "Newline before code block body",
+          "dom": "code",
+          "abs": "syntax_format",
+          "mono": 4,
+          "sub": "Newlines after code blocks"
+        },
+        {
+          "fid": 67,
+          "val": 0.073,
+          "label": "End-of-user-turn token before model reply",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "User prompt request openers"
+        }
+      ]
+    },
+    {
+      "idx": 161,
+      "category": "engineering",
+      "question": "Two large tanks, each contain a mixture of nitrogen (A) and oxygen(B), but at different concentrations. Tank 1 has 85 molepercent N_2 and 15 mole percent O_2, while tank 2 has 25 m",
+      "gold": "F",
+      "solo_lora_pred": "E",
+      "dual_pred": "F",
+      "llama_solo_right": true,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 41,
+          "val": 0.496,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 91,
+          "val": 0.461,
+          "label": "Model response opening of generated content",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 3048,
+          "val": 0.378,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 10214,
+          "val": 0.305,
+          "label": "Step-by-step reasoning scaffolding in responses",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 14522,
+          "val": 0.242,
+          "label": "Model's first newline before math solution",
+          "dom": "math_logic",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Math problem solution setup"
+        },
+        {
+          "fid": 1750,
+          "val": 0.23,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        }
+      ]
+    },
+    {
+      "idx": 166,
+      "category": "psychology",
+      "question": "The primary goal of quality assurance is best described as:",
+      "gold": "G",
+      "solo_lora_pred": "F",
+      "dual_pred": "G",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 3048,
+          "val": 0.637,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 41,
+          "val": 0.606,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 1750,
+          "val": 0.419,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 205,
+          "val": 0.227,
+          "label": "Newline before code block body",
+          "dom": "code",
+          "abs": "syntax_format",
+          "mono": 4,
+          "sub": "Newlines after code blocks"
+        }
+      ]
+    },
+    {
+      "idx": 170,
+      "category": "psychology",
+      "question": "What factors within the individual are the basis for being able to either withstand conflict or develop neuroses?",
+      "gold": "J",
+      "solo_lora_pred": "D",
+      "dual_pred": "J",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 3048,
+          "val": 0.618,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 41,
+          "val": 0.53,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 1750,
+          "val": 0.386,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 67,
+          "val": 0.321,
+          "label": "End-of-user-turn token before model reply",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 205,
+          "val": 0.253,
+          "label": "Newline before code block body",
+          "dom": "code",
+          "abs": "syntax_format",
+          "mono": 4,
+          "sub": "Newlines after code blocks"
+        },
+        {
+          "fid": 91,
+          "val": 0.106,
+          "label": "Model response opening of generated content",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Assistant response openers"
+        }
+      ]
+    },
+    {
+      "idx": 171,
+      "category": "business",
+      "question": "James took a loan of $240 for 30 days at 6% interest. How much interest did he have to pay?",
+      "gold": "J",
+      "solo_lora_pred": "H",
+      "dual_pred": "J",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 3048,
+          "val": 0.7,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 41,
+          "val": 0.564,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 205,
+          "val": 0.334,
+          "label": "Newline before code block body",
+          "dom": "code",
+          "abs": "syntax_format",
+          "mono": 4,
+          "sub": "Newlines after code blocks"
+        },
+        {
+          "fid": 866,
+          "val": 0.246,
+          "label": "Math solution step-by-step computation flow",
+          "dom": "math_logic",
+          "abs": "semantic_concept",
+          "mono": 3,
+          "sub": "Math problem solution setup"
+        },
+        {
+          "fid": 91,
+          "val": 0.14,
+          "label": "Model response opening of generated content",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Assistant response openers"
+        }
+      ]
+    },
+    {
+      "idx": 172,
+      "category": "math",
+      "question": "Consider the initial value problem\n$$\ny^{\\prime}+\\frac{2}{3} y=1-\\frac{1}{2} t, \\quad y(0)=y_0 .\n$$\nFind the value of $y_0$ for which the solution touches, but does not cross, the ",
+      "gold": "A",
+      "solo_lora_pred": "E",
+      "dual_pred": "A",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 41,
+          "val": 0.513,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 91,
+          "val": 0.491,
+          "label": "Model response opening of generated content",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 3048,
+          "val": 0.373,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 67,
+          "val": 0.302,
+          "label": "End-of-user-turn token before model reply",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 14522,
+          "val": 0.274,
+          "label": "Model's first newline before math solution",
+          "dom": "math_logic",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Math problem solution setup"
+        },
+        {
+          "fid": 2841,
+          "val": 0.208,
+          "label": "Mathematical and quantitative subject matter",
+          "dom": "math_logic",
+          "abs": "semantic_concept",
+          "mono": 3,
+          "sub": "Math problem solution setup"
+        }
+      ]
+    },
+    {
+      "idx": 175,
+      "category": "psychology",
+      "question": "Exposing individuals to arguments against their views, arguments that are then strongly refuted, may serve to",
+      "gold": "H",
+      "solo_lora_pred": "E",
+      "dual_pred": "H",
+      "llama_solo_right": true,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 3048,
+          "val": 0.661,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 41,
+          "val": 0.52,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 1750,
+          "val": 0.432,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 205,
+          "val": 0.257,
+          "label": "Newline before code block body",
+          "dom": "code",
+          "abs": "syntax_format",
+          "mono": 4,
+          "sub": "Newlines after code blocks"
+        },
+        {
+          "fid": 67,
+          "val": 0.155,
+          "label": "End-of-user-turn token before model reply",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 866,
+          "val": 0.114,
+          "label": "Math solution step-by-step computation flow",
+          "dom": "math_logic",
+          "abs": "semantic_concept",
+          "mono": 3,
+          "sub": "Math problem solution setup"
+        }
+      ]
+    },
+    {
+      "idx": 181,
+      "category": "computer science",
+      "question": "Statement 1| Besides EM, gradient descent can be used to perform inference or learning on Gaussian mixture model. Statement 2 | Assuming a fixed number of attributes, a Gaussian-ba",
+      "gold": "C",
+      "solo_lora_pred": "G",
+      "dual_pred": "C",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 41,
+          "val": 0.506,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 91,
+          "val": 0.501,
+          "label": "Model response opening of generated content",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 3048,
+          "val": 0.427,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 1750,
+          "val": 0.378,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 67,
+          "val": 0.312,
+          "label": "End-of-user-turn token before model reply",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 205,
+          "val": 0.184,
+          "label": "Newline before code block body",
+          "dom": "code",
+          "abs": "syntax_format",
+          "mono": 4,
+          "sub": "Newlines after code blocks"
+        }
+      ]
+    },
+    {
+      "idx": 185,
+      "category": "law",
+      "question": "A grantor is the fee simple owner of a 1,000-acre tract of land. Half of the tract is swampland totally unfit for cultivation, though it is heavily covered with valuable hardwood t",
+      "gold": "D",
+      "solo_lora_pred": "C",
+      "dual_pred": "D",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 3048,
+          "val": 0.625,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 41,
+          "val": 0.532,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 1750,
+          "val": 0.487,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 205,
+          "val": 0.3,
+          "label": "Newline before code block body",
+          "dom": "code",
+          "abs": "syntax_format",
+          "mono": 4,
+          "sub": "Newlines after code blocks"
+        }
+      ]
+    },
+    {
+      "idx": 205,
+      "category": "economics",
+      "question": "If the CPI goes to 150 from 120 then prices have",
+      "gold": "J",
+      "solo_lora_pred": "H",
+      "dual_pred": "J",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 3048,
+          "val": 0.557,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 41,
+          "val": 0.523,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 1750,
+          "val": 0.355,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 14259,
+          "val": 0.353,
+          "label": "Model response start on riddles",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 866,
+          "val": 0.258,
+          "label": "Math solution step-by-step computation flow",
+          "dom": "math_logic",
+          "abs": "semantic_concept",
+          "mono": 3,
+          "sub": "Math problem solution setup"
+        },
+        {
+          "fid": 205,
+          "val": 0.257,
+          "label": "Newline before code block body",
+          "dom": "code",
+          "abs": "syntax_format",
+          "mono": 4,
+          "sub": "Newlines after code blocks"
+        }
+      ]
+    },
+    {
+      "idx": 216,
+      "category": "health",
+      "question": "A 64-year-old male presents to the emergency room with a bloody nose that has been dripping out his nares for the past 2\u00a0hours. He denies any trauma, recent upper respiratory illne",
+      "gold": "F",
+      "solo_lora_pred": "B",
+      "dual_pred": "F",
+      "llama_solo_right": true,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 3048,
+          "val": 0.628,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 41,
+          "val": 0.578,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 1750,
+          "val": 0.36,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 205,
+          "val": 0.253,
+          "label": "Newline before code block body",
+          "dom": "code",
+          "abs": "syntax_format",
+          "mono": 4,
+          "sub": "Newlines after code blocks"
+        },
+        {
+          "fid": 91,
+          "val": 0.17,
+          "label": "Model response opening of generated content",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 67,
+          "val": 0.169,
+          "label": "End-of-user-turn token before model reply",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "User prompt request openers"
+        }
+      ]
+    },
+    {
+      "idx": 229,
+      "category": "business",
+      "question": "Grey's Truck Rental Service currently charges $180 per week for the use of one of their moving trucks. Presently, Ms. Grey is renting out an average of 200 trucks per week. She est",
+      "gold": "H",
+      "solo_lora_pred": "A",
+      "dual_pred": "H",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 3048,
+          "val": 0.556,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 41,
+          "val": 0.534,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 14259,
+          "val": 0.355,
+          "label": "Model response start on riddles",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 1750,
+          "val": 0.313,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 205,
+          "val": 0.277,
+          "label": "Newline before code block body",
+          "dom": "code",
+          "abs": "syntax_format",
+          "mono": 4,
+          "sub": "Newlines after code blocks"
+        },
+        {
+          "fid": 866,
+          "val": 0.237,
+          "label": "Math solution step-by-step computation flow",
+          "dom": "math_logic",
+          "abs": "semantic_concept",
+          "mono": 3,
+          "sub": "Math problem solution setup"
+        }
+      ]
+    },
+    {
+      "idx": 231,
+      "category": "biology",
+      "question": "In a given population of 610 individuals, the gene frequencies of the L^M and L^N alleles were found to be .62 and .38, respectively. Calculate the number of individuals with M, MN",
+      "gold": "H",
+      "solo_lora_pred": "J",
+      "dual_pred": "H",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 41,
+          "val": 0.471,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 3048,
+          "val": 0.417,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 91,
+          "val": 0.411,
+          "label": "Model response opening of generated content",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 10214,
+          "val": 0.308,
+          "label": "Step-by-step reasoning scaffolding in responses",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 14522,
+          "val": 0.285,
+          "label": "Model's first newline before math solution",
+          "dom": "math_logic",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Math problem solution setup"
+        },
+        {
+          "fid": 1750,
+          "val": 0.211,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        }
+      ]
+    },
+    {
+      "idx": 252,
+      "category": "economics",
+      "question": "What are the three types of budget used by theU.S. govern-ment? Indicate the reason for their existence. Which isthe most indicative of macroeconomic policy problems?",
+      "gold": "G",
+      "solo_lora_pred": "J",
+      "dual_pred": "G",
+      "llama_solo_right": true,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 41,
+          "val": 0.628,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 3048,
+          "val": 0.617,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 1750,
+          "val": 0.288,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 91,
+          "val": 0.263,
+          "label": "Model response opening of generated content",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 205,
+          "val": 0.194,
+          "label": "Newline before code block body",
+          "dom": "code",
+          "abs": "syntax_format",
+          "mono": 4,
+          "sub": "Newlines after code blocks"
+        },
+        {
+          "fid": 866,
+          "val": 0.14,
+          "label": "Math solution step-by-step computation flow",
+          "dom": "math_logic",
+          "abs": "semantic_concept",
+          "mono": 3,
+          "sub": "Math problem solution setup"
+        }
+      ]
+    },
+    {
+      "idx": 286,
+      "category": "physics",
+      "question": "Relativistic equations for time dilation length contraction and relativistic momentum and energy hold true",
+      "gold": "D",
+      "solo_lora_pred": "B",
+      "dual_pred": "D",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 41,
+          "val": 0.549,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 3048,
+          "val": 0.547,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 1750,
+          "val": 0.396,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 67,
+          "val": 0.34,
+          "label": "End-of-user-turn token before model reply",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 205,
+          "val": 0.23,
+          "label": "Newline before code block body",
+          "dom": "code",
+          "abs": "syntax_format",
+          "mono": 4,
+          "sub": "Newlines after code blocks"
+        },
+        {
+          "fid": 91,
+          "val": 0.21,
+          "label": "Model response opening of generated content",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Assistant response openers"
+        }
+      ]
+    },
+    {
+      "idx": 298,
+      "category": "math",
+      "question": "Find the area of triangle $A B C$, correct to five decimal places, if\n$$\n|A B|=10 \\mathrm{~cm} \\quad|B C|=3 \\mathrm{~cm} \\quad \\angle A B C=107^{\\circ}\n$$",
+      "gold": "J",
+      "solo_lora_pred": "E",
+      "dual_pred": "J",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 41,
+          "val": 0.473,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 91,
+          "val": 0.431,
+          "label": "Model response opening of generated content",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 14522,
+          "val": 0.418,
+          "label": "Model's first newline before math solution",
+          "dom": "math_logic",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Math problem solution setup"
+        },
+        {
+          "fid": 10214,
+          "val": 0.331,
+          "label": "Step-by-step reasoning scaffolding in responses",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 3048,
+          "val": 0.253,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 4629,
+          "val": 0.212,
+          "label": "Step-by-step math problem solution setup",
+          "dom": "math_logic",
+          "abs": "semantic_concept",
+          "mono": 3,
+          "sub": "Math problem solution setup"
+        }
+      ]
+    },
+    {
+      "idx": 313,
+      "category": "physics",
+      "question": "If a disk is rotating at 1200 rev/min, what torque is required to stop it in 3.0 min?",
+      "gold": "A",
+      "solo_lora_pred": "H",
+      "dual_pred": "A",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 41,
+          "val": 0.481,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 91,
+          "val": 0.427,
+          "label": "Model response opening of generated content",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 3048,
+          "val": 0.368,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 14522,
+          "val": 0.311,
+          "label": "Model's first newline before math solution",
+          "dom": "math_logic",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Math problem solution setup"
+        },
+        {
+          "fid": 1750,
+          "val": 0.251,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 205,
+          "val": 0.235,
+          "label": "Newline before code block body",
+          "dom": "code",
+          "abs": "syntax_format",
+          "mono": 4,
+          "sub": "Newlines after code blocks"
+        }
+      ]
+    },
+    {
+      "idx": 318,
+      "category": "business",
+      "question": "How do you describe a work group that comprises workers with demarcated tasks and distant line managers?",
+      "gold": "F",
+      "solo_lora_pred": "I",
+      "dual_pred": "F",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 3048,
+          "val": 0.622,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 41,
+          "val": 0.555,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 1750,
+          "val": 0.397,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 67,
+          "val": 0.265,
+          "label": "End-of-user-turn token before model reply",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 205,
+          "val": 0.239,
+          "label": "Newline before code block body",
+          "dom": "code",
+          "abs": "syntax_format",
+          "mono": 4,
+          "sub": "Newlines after code blocks"
+        },
+        {
+          "fid": 866,
+          "val": 0.142,
+          "label": "Math solution step-by-step computation flow",
+          "dom": "math_logic",
+          "abs": "semantic_concept",
+          "mono": 3,
+          "sub": "Math problem solution setup"
+        }
+      ]
+    },
+    {
+      "idx": 375,
+      "category": "other",
+      "question": "Which crop began the Third Agricultural Revolution?",
+      "gold": "G",
+      "solo_lora_pred": "D",
+      "dual_pred": "G",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 41,
+          "val": 0.638,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 3048,
+          "val": 0.617,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 1750,
+          "val": 0.394,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 205,
+          "val": 0.22,
+          "label": "Newline before code block body",
+          "dom": "code",
+          "abs": "syntax_format",
+          "mono": 4,
+          "sub": "Newlines after code blocks"
+        },
+        {
+          "fid": 67,
+          "val": 0.09,
+          "label": "End-of-user-turn token before model reply",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "User prompt request openers"
+        }
+      ]
+    },
+    {
+      "idx": 376,
+      "category": "engineering",
+      "question": "Find the variance of the random variable X + b where X has variance,VarX and b is a constant.",
+      "gold": "J",
+      "solo_lora_pred": "H",
+      "dual_pred": "J",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 41,
+          "val": 0.582,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 3048,
+          "val": 0.564,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 1750,
+          "val": 0.331,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 14259,
+          "val": 0.264,
+          "label": "Model response start on riddles",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 205,
+          "val": 0.263,
+          "label": "Newline before code block body",
+          "dom": "code",
+          "abs": "syntax_format",
+          "mono": 4,
+          "sub": "Newlines after code blocks"
+        },
+        {
+          "fid": 866,
+          "val": 0.203,
+          "label": "Math solution step-by-step computation flow",
+          "dom": "math_logic",
+          "abs": "semantic_concept",
+          "mono": 3,
+          "sub": "Math problem solution setup"
+        }
+      ]
+    },
+    {
+      "idx": 379,
+      "category": "philosophy",
+      "question": "Use indirect truth tables to determine whether the following argument is valid. If the argument is invalid, choose an option which presents a counterexample. (There may be other co",
+      "gold": "G",
+      "solo_lora_pred": "A",
+      "dual_pred": "G",
+      "llama_solo_right": false,
+      "top_llama_concepts_slot7": [
+        {
+          "fid": 91,
+          "val": 0.529,
+          "label": "Model response opening of generated content",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 41,
+          "val": 0.523,
+          "label": "Assistant response opening filler 'Okay'",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 3048,
+          "val": 0.416,
+          "label": "Model turn start in chat template",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 3,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 67,
+          "val": 0.32,
+          "label": "End-of-user-turn token before model reply",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "User prompt request openers"
+        },
+        {
+          "fid": 1750,
+          "val": 0.24,
+          "label": "Multiple-choice answer elimination reasoning",
+          "dom": "dialogue_assistant",
+          "abs": "discourse_pragmatic",
+          "mono": 4,
+          "sub": "Assistant response openers"
+        },
+        {
+          "fid": 205,
+          "val": 0.24,
+          "label": "Newline before code block body",
+          "dom": "code",
+          "abs": "syntax_format",
+          "mono": 4,
+          "sub": "Newlines after code blocks"
+        }
+      ]
+    }
+  ],
+  "elapsed_total_s": 3229.9
+}

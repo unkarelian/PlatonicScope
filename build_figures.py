@@ -11,7 +11,9 @@ FIG_DIR.mkdir(parents=True, exist_ok=True)
 ps_sum = json.load((ROOT / "results/platonic_scope_summary.json").open())
 v03_sum = json.load((ROOT / "results/v03_summary.json").open())
 ink_sum = json.load((ROOT / "results/inkling_loop_delta_summary.json").open())
-sn3_sum = json.load((SN_ROOT / "results_v03/final_scored_v03.json").open())
+sn3_sum = json.load((ROOT / "sparse_neuralese/results_v03/final_scored_v03.json").open())
+tax_sum = json.load((ROOT / "results/atlas_taxonomy_analysis.json").open())
+aud_sum = json.load((ROOT / "results/atlas_label_audit.json").open())
 
 FONT = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
 MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -337,9 +339,102 @@ def make_fig4():
     (FIG_DIR / "fig4_sparse_neuralese.svg").write_text(svg_wrap(W, H, "\n".join(p)))
 
 
+# ===================================================================== FIG 5: Full-Atlas Blinded Taxonomy & Held-Out Audit
+def make_fig5():
+    W, H = 980, 430
+    p = []
+    p.append(f'<text x="24" y="30" font-size="16" font-weight="700" fill="#111827">Figure 5. Full-Atlas Blinded Concept Taxonomy (N = 8,081) &amp; Held-Out Detection Audit</text>')
+    p.append(f'<text x="24" y="48" font-size="11.5" fill="#4b5563">All 8,081 active features labeled blinded to transfer scores &amp; Neuronpedia via Claude Haiku 5.5 Batch API (0 errors)</text>')
+
+    # Left panel: % Q_Universal across all 8 abstraction tiers
+    lx, ly, lw, lh = 160, 86, 330, 260
+    p.append(f'<text x="24" y="74" font-size="13" font-weight="600" fill="#111827">A. Universality Rate by Abstraction Tier</text>')
+    base_u = tax_sum["base_universal_pct"]
+    for tick in (0, 20, 40, 60, 80):
+        xx = lx + (tick / 85.0) * lw
+        p.append(f'<line x1="{xx:.1f}" y1="{ly}" x2="{xx:.1f}" y2="{ly+lh}" stroke="#e5e7eb" stroke-width="1"/>')
+        p.append(f'<text x="{xx:.1f}" y="{ly+lh+16}" font-size="10" fill="#6b7280" text-anchor="middle">{tick}%</text>')
+    xb = lx + (base_u / 85.0) * lw
+    p.append(f'<line x1="{xb:.1f}" y1="{ly-4}" x2="{xb:.1f}" y2="{ly+lh}" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3"/>')
+    p.append(f'<text x="{xb+4:.1f}" y="{ly+8}" font-size="9.5" font-weight="600" fill="#334155">atlas avg ({base_u:.1f}%)</text>')
+
+    nice_abs = {
+        "multilingual": "Multilingual",
+        "code_math_formal": "Code &amp; Math Formal",
+        "syntax_format": "Syntax &amp; Format",
+        "token_surface": "Token / Surface",
+        "discourse_pragmatic": "Discourse &amp; Pragmatic",
+        "semantic_concept": "Semantic Concept",
+        "entity_concrete": "Concrete Entity",
+        "unclear_polysemantic": "Unclear / Polysemantic",
+    }
+    rows = tax_sum["by_abstraction"]
+    rh_step = (lh - 14) / len(rows)
+    for i, r in enumerate(rows):
+        yy = ly + 14 + i * rh_step
+        pct = r["pct_universal"]
+        bw = (pct / 85.0) * lw
+        col = "#2563eb" if pct >= base_u else ("#dc2626" if r["category"] == "unclear_polysemantic" else "#64748b")
+        p.append(f'<text x="{lx-8}" y="{yy+14:.1f}" font-size="10.8" font-weight="600" fill="#1f2937" text-anchor="end">{nice_abs.get(r["category"], r["category"])}</text>')
+        p.append(f'<rect x="{lx}" y="{yy+2:.1f}" width="{bw:.1f}" height="17" rx="3" fill="{col}"/>')
+        p.append(f'<text x="{lx+bw+5:.1f}" y="{yy+14:.1f}" font-size="10" font-weight="700" fill="{col}">{pct:.1f}% (n={r["n"]})</text>')
+
+    p.append(f'<text x="24" y="384" font-size="10" fill="#4b5563">Prevalence-controlled Spearman ρ(monosemanticity, min cross-family r):</text>')
+    qs = tax_sum["monosemanticity_vs_transfer"]["by_prev_quartile"]
+    qtxt = "  ".join(f'{q["quartile"]}: +{q["spearman_mono_vs_r"]:.2f}' for q in qs)
+    p.append(f'<text x="24" y="399" font-size="10" font-weight="600" fill="#1d4ed8">{esc(qtxt)} (all p &lt; 10⁻¹⁹)</text>')
+
+    # Right panel: Held-out detection audit (Mono 1..4 calibration + Paired vs Neuronpedia)
+    rx, ry, rw, rh = 575, 86, 375, 240
+    p.append(f'<text x="{rx}" y="74" font-size="13" font-weight="600" fill="#111827">B. Held-Out Detection Fidelity (n = 200 Unseen)</text>')
+    for tick in (50, 60, 70, 80, 90, 100):
+        yy = ry + rh - ((tick - 45) / 57.0) * rh
+        p.append(f'<line x1="{rx}" y1="{yy:.1f}" x2="{rx+rw}" y2="{yy:.1f}" stroke="#e5e7eb" stroke-width="1"/>')
+        p.append(f'<text x="{rx-8}" y="{yy+4:.1f}" font-size="10" fill="#6b7280" text-anchor="end">{tick}%</text>')
+    p.append(f'<line x1="{rx}" y1="{ry}" x2="{rx}" y2="{ry+rh}" stroke="#9ca3af" stroke-width="1.2"/>')
+    p.append(f'<line x1="{rx}" y1="{ry+rh}" x2="{rx+rw}" y2="{ry+rh}" stroke="#9ca3af" stroke-width="1.2"/>')
+
+    # Groups: Mono 1, Mono 2, Mono 3, Mono 4 | Paired NP vs Haiku
+    bm = aud_sum["haiku_by_monosemanticity"]
+    pair = aud_sum["paired_vs_neuronpedia"]
+    groups = [
+        (f'Mono 1\n(n={bm["1"]["n"]})', bm["1"]["mean_bal_acc"]*100, bm["1"]["mean_precision"]*100),
+        (f'Mono 2\n(n={bm["2"]["n"]})', bm["2"]["mean_bal_acc"]*100, bm["2"]["mean_precision"]*100),
+        (f'Mono 3\n(n={bm["3"]["n"]})', bm["3"]["mean_bal_acc"]*100, bm["3"]["mean_precision"]*100),
+        (f'Mono 4\n(n={bm["4"]["n"]})', bm["4"]["mean_bal_acc"]*100, bm["4"]["mean_precision"]*100),
+        ('NP Base\n(n=180)', pair["neuronpedia"]["mean_bal_acc"]*100, pair["neuronpedia"]["mean_precision"]*100),
+        ('Haiku 5.5\n(n=180)', pair["haiku"]["mean_bal_acc"]*100, pair["haiku"]["mean_precision"]*100),
+    ]
+    gw = rw / len(groups)
+    # Divider between Mono 1-4 and Paired comparison
+    div_x = rx + gw * 4
+    p.append(f'<line x1="{div_x:.1f}" y1="{ry}" x2="{div_x:.1f}" y2="{ry+rh}" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,3"/>')
+
+    for gi, (lbl, acc, prec) in enumerate(groups):
+        cx = rx + gw * (gi + 0.5)
+        for bi, (val, col) in enumerate(((acc, "#2563eb"), (prec, "#059669"))):
+            bx = cx + (bi - 1) * 20 + 1
+            bh = max(2, ((val - 45.0) / 57.0) * rh)
+            by = ry + rh - bh
+            p.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="18" height="{bh:.1f}" rx="3" fill="{col}"/>')
+            p.append(f'<text x="{bx+9:.1f}" y="{by-4:.1f}" font-size="8.8" font-weight="700" fill="{col}" text-anchor="middle">{val:.0f}</text>')
+        l1, l2 = lbl.split("\n")
+        p.append(f'<text x="{cx:.1f}" y="{ry+rh+15}" font-size="9.8" font-weight="600" fill="#1f2937" text-anchor="middle">{esc(l1)}</text>')
+        p.append(f'<text x="{cx:.1f}" y="{ry+rh+27}" font-size="9" fill="#6b7280" text-anchor="middle">{esc(l2)}</text>')
+
+    p.append(f'<rect x="{rx}" y="368" width="10" height="10" rx="2" fill="#2563eb"/>')
+    p.append(f'<text x="{rx+14}" y="377" font-size="10" fill="#1f2937">Balanced Accuracy (%)</text>')
+    p.append(f'<rect x="{rx+150}" y="368" width="10" height="10" rx="2" fill="#059669"/>')
+    p.append(f'<text x="{rx+164}" y="377" font-size="10" fill="#1f2937">Precision (%)</text>')
+    p.append(f'<text x="{rx}" y="397" font-size="10" font-weight="600" fill="#047857">Paired lift vs. Neuronpedia: +3.5 pp Bal Acc, +5.4 pp F1, +9.4 pp Prec (95% CI &gt; 0)</text>')
+
+    (FIG_DIR / "fig5_universal_taxonomy.svg").write_text(svg_wrap(W, H, "\n".join(p)))
+
+
 if __name__ == "__main__":
     make_fig1()
     make_fig2()
     make_fig3()
     make_fig4()
-    print("Generated all 4 publication SVG figures in", FIG_DIR)
+    make_fig5()
+    print("Generated all 5 publication SVG figures in", FIG_DIR)

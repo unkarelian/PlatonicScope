@@ -1,0 +1,4913 @@
+{
+  "n_evaluated": 200,
+  "haiku_overall": {
+    "n": 200,
+    "mean_bal_acc": 0.7975,
+    "mean_f1": 0.7351,
+    "mean_precision": 0.9112,
+    "mean_recall": 0.6538
+  },
+  "haiku_by_quadrant": {
+    "Q_CrossDisagree": {
+      "n": 10,
+      "mean_bal_acc": 0.775,
+      "mean_f1": 0.7149,
+      "mean_precision": 0.94,
+      "mean_recall": 0.625
+    },
+    "Q_GemmaOnly": {
+      "n": 5,
+      "mean_bal_acc": 0.775,
+      "mean_f1": 0.7133,
+      "mean_precision": 0.9,
+      "mean_recall": 0.65
+    },
+    "Q_LocalNone": {
+      "n": 20,
+      "mean_bal_acc": 0.7438,
+      "mean_f1": 0.6553,
+      "mean_precision": 0.7858,
+      "mean_recall": 0.6
+    },
+    "Q_Partial": {
+      "n": 50,
+      "mean_bal_acc": 0.7875,
+      "mean_f1": 0.7143,
+      "mean_precision": 0.906,
+      "mean_recall": 0.625
+    },
+    "Q_Uncertain": {
+      "n": 15,
+      "mean_bal_acc": 0.85,
+      "mean_f1": 0.7986,
+      "mean_precision": 0.9833,
+      "mean_recall": 0.7167
+    },
+    "Q_Universal": {
+      "n": 100,
+      "mean_bal_acc": 0.8087,
+      "mean_f1": 0.7551,
+      "mean_precision": 0.9257,
+      "mean_recall": 0.6725
+    }
+  },
+  "haiku_by_monosemanticity": {
+    "1": {
+      "n": 10,
+      "mean_bal_acc": 0.6375,
+      "mean_f1": 0.531,
+      "mean_precision": 0.6167,
+      "mean_recall": 0.475
+    },
+    "2": {
+      "n": 51,
+      "mean_bal_acc": 0.7426,
+      "mean_f1": 0.6686,
+      "mean_precision": 0.8301,
+      "mean_recall": 0.5931
+    },
+    "3": {
+      "n": 79,
+      "mean_bal_acc": 0.818,
+      "mean_f1": 0.7592,
+      "mean_precision": 0.9502,
+      "mean_recall": 0.6709
+    },
+    "4": {
+      "n": 60,
+      "mean_bal_acc": 0.8438,
+      "mean_f1": 0.794,
+      "mean_precision": 0.9778,
+      "mean_recall": 0.7125
+    }
+  },
+  "paired_vs_neuronpedia": {
+    "n_paired": 180,
+    "haiku": {
+      "n": 180,
+      "mean_bal_acc": 0.7944,
+      "mean_f1": 0.7283,
+      "mean_precision": 0.9095,
+      "mean_recall": 0.6458
+    },
+    "neuronpedia": {
+      "n": 180,
+      "mean_bal_acc": 0.7597,
+      "mean_f1": 0.6739,
+      "mean_precision": 0.8157,
+      "mean_recall": 0.6194
+    },
+    "diff_bal_acc": 0.0347,
+    "diff_bal_acc_95ci": [
+      0.0035,
+      0.0625
+    ],
+    "diff_f1": 0.0544,
+    "diff_f1_95ci": [
+      0.0056,
+      0.101
+    ]
+  },
+  "per_feature": [
+    {
+      "fid": 5,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 1,
+        "tn": 2,
+        "precision": 0.6,
+        "recall": 0.75,
+        "f1": 0.6666666666666665,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 3,
+        "tn": 1,
+        "precision": 0.25,
+        "recall": 0.25,
+        "f1": 0.25,
+        "bal_acc": 0.25
+      }
+    },
+    {
+      "fid": 4,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 2,
+        "fn": 0,
+        "tn": 2,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 244,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 339,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 5001,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "tn": 3,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333333333333333,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 5910,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 12110,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 1578,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 2,
+        "fn": 0,
+        "tn": 2,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 2446,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 689,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 1,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 6796,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 3056,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 3,
+        "tn": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.25,
+        "f1": 0.28571428571428575,
+        "bal_acc": 0.375
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "tn": 3,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333333333333333,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 14605,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 329,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 14965,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 6281,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 3532,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 6295,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 11617,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 3,
+        "fn": 0,
+        "tn": 1,
+        "precision": 0.5714285714285714,
+        "recall": 1.0,
+        "f1": 0.7272727272727273,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 8223,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 769,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 2866,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 940,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 5949,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 6062,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 2331,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 3136,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 5447,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 10396,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 1,
+      "haiku": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.5
+      },
+      "neuronpedia": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 8016,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 1,
+      "haiku": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "tn": 3,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333333333333333,
+        "bal_acc": 0.5
+      },
+      "neuronpedia": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 83,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 2212,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 8204,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 690,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 9537,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 679,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "tn": 3,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 1342,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 2639,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 3792,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 6493,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 1921,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 3707,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 11962,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 6357,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 4451,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 6837,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 902,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 2240,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "tn": 3,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333333333333333,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 14304,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 5354,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 348,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 7476,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 197,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 746,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "tn": 3,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 2733,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 4167,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "tn": 3,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 7958,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 564,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 1669,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 1501,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 1527,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 5413,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 2517,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 1745,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 4620,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "tn": 3,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333333333333333,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 224,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 2499,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 4956,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 605,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 3,
+        "fn": 1,
+        "tn": 1,
+        "precision": 0.5,
+        "recall": 0.75,
+        "f1": 0.6,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 2070,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 37,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 9246,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 16349,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 487,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 483,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 3939,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "tn": 3,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333333333333333,
+        "bal_acc": 0.5
+      },
+      "neuronpedia": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 1410,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 7544,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 12991,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 3944,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "tn": 3,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 4491,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 13298,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 4303,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "tn": 3,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 414,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 840,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 3,
+        "fn": 0,
+        "tn": 1,
+        "precision": 0.5714285714285714,
+        "recall": 1.0,
+        "f1": 0.7272727272727273,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 14257,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 15979,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 652,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 4,
+        "tn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.375
+      }
+    },
+    {
+      "fid": 14494,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 4,
+        "tn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.125
+      }
+    },
+    {
+      "fid": 13170,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 6948,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 1186,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 91,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 16131,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 7770,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 6131,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 11450,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 3152,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 13055,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 5004,
+      "quadrant": "Q_Universal",
+      "monosemanticity": 1,
+      "haiku": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 14498,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 3367,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "tn": 3,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 9255,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "tn": 3,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 2806,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 2,
+        "tn": 2,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 16340,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 10392,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 12326,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 3894,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 9138,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 1625,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 12923,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "tn": 3,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 11972,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 38,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 2,
+        "fn": 0,
+        "tn": 2,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 8444,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 11745,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 7639,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 10043,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 3,
+        "tn": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.25,
+        "f1": 0.28571428571428575,
+        "bal_acc": 0.375
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 3,
+        "tn": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.25,
+        "f1": 0.28571428571428575,
+        "bal_acc": 0.375
+      }
+    },
+    {
+      "fid": 3255,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 4,
+        "fp": 2,
+        "fn": 0,
+        "tn": 2,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 15436,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 9304,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 4068,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 1,
+      "haiku": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "tn": 3,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333333333333333,
+        "bal_acc": 0.5
+      },
+      "neuronpedia": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 4084,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 11396,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 7011,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 4443,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 2360,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 2,
+        "tn": 2,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 5331,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 4932,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 8347,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 10232,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 7991,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 14624,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 7823,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 1940,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 3005,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "tn": 3,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 8789,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 4362,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 4732,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 12215,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 1,
+        "tn": 2,
+        "precision": 0.6,
+        "recall": 0.75,
+        "f1": 0.6666666666666665,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 11541,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 9649,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 4232,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 2484,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 6578,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 13803,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "tn": 3,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333333333333333,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 7812,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.5
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 5546,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 1,
+      "haiku": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "tn": 3,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 2972,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.5
+      },
+      "neuronpedia": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 4,
+        "tn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.375
+      }
+    },
+    {
+      "fid": 9276,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 4,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 7410,
+      "quadrant": "Q_Partial",
+      "monosemanticity": 1,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 5616,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 4790,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 10941,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 8903,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 1,
+      "haiku": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 2,
+        "tn": 2,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 82,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 4,
+        "tn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.375
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 11534,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 4,
+        "tn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.375
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 13899,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 11628,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 1,
+      "haiku": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 3,
+        "tn": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.25,
+        "f1": 0.28571428571428575,
+        "bal_acc": 0.375
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 4564,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 5391,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 2690,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "tn": 3,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333333333333333,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 4316,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 3,
+        "tn": 1,
+        "precision": 0.25,
+        "recall": 0.25,
+        "f1": 0.25,
+        "bal_acc": 0.25
+      }
+    },
+    {
+      "fid": 861,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 3912,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 1,
+      "haiku": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "tn": 3,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 2,
+        "tn": 2,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 4062,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 10800,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 14210,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 5589,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 14669,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 4387,
+      "quadrant": "Q_LocalNone",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "tn": 3,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333333333333333,
+        "bal_acc": 0.5
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285715,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 15704,
+      "quadrant": "Q_Uncertain",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 4680,
+      "quadrant": "Q_Uncertain",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 15510,
+      "quadrant": "Q_Uncertain",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 2,
+        "fn": 0,
+        "tn": 2,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 10146,
+      "quadrant": "Q_Uncertain",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 5211,
+      "quadrant": "Q_Uncertain",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 3318,
+      "quadrant": "Q_Uncertain",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 13049,
+      "quadrant": "Q_Uncertain",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 12151,
+      "quadrant": "Q_Uncertain",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 13642,
+      "quadrant": "Q_Uncertain",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "tn": 3,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.888888888888889,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 11838,
+      "quadrant": "Q_Uncertain",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 5905,
+      "quadrant": "Q_Uncertain",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 102,
+      "quadrant": "Q_Uncertain",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "tn": 3,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 3,
+        "tn": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.25,
+        "f1": 0.28571428571428575,
+        "bal_acc": 0.375
+      }
+    },
+    {
+      "fid": 85,
+      "quadrant": "Q_Uncertain",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 3837,
+      "quadrant": "Q_Uncertain",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 5747,
+      "quadrant": "Q_Uncertain",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 6656,
+      "quadrant": "Q_CrossDisagree",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 2790,
+      "quadrant": "Q_CrossDisagree",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 9534,
+      "quadrant": "Q_CrossDisagree",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 3942,
+      "quadrant": "Q_CrossDisagree",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 2,
+        "fp": 3,
+        "fn": 2,
+        "tn": 1,
+        "precision": 0.4,
+        "recall": 0.5,
+        "f1": 0.4444444444444445,
+        "bal_acc": 0.375
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "tn": 3,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 13165,
+      "quadrant": "Q_CrossDisagree",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 9606,
+      "quadrant": "Q_CrossDisagree",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 10411,
+      "quadrant": "Q_CrossDisagree",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 4135,
+      "quadrant": "Q_CrossDisagree",
+      "monosemanticity": 4,
+      "haiku": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 11880,
+      "quadrant": "Q_CrossDisagree",
+      "monosemanticity": 3,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "bal_acc": 0.875
+      }
+    },
+    {
+      "fid": 13413,
+      "quadrant": "Q_CrossDisagree",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    },
+    {
+      "fid": 15054,
+      "quadrant": "Q_GemmaOnly",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 2,
+        "tn": 2,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "bal_acc": 0.5
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "tn": 3,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333333333333333,
+        "bal_acc": 0.5
+      }
+    },
+    {
+      "fid": 14266,
+      "quadrant": "Q_GemmaOnly",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 646,
+      "quadrant": "Q_GemmaOnly",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      },
+      "neuronpedia": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      }
+    },
+    {
+      "fid": 5738,
+      "quadrant": "Q_GemmaOnly",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      },
+      "neuronpedia": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "bal_acc": 0.625
+      }
+    },
+    {
+      "fid": 13838,
+      "quadrant": "Q_GemmaOnly",
+      "monosemanticity": 2,
+      "haiku": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "bal_acc": 1.0
+      },
+      "neuronpedia": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "bal_acc": 0.75
+      }
+    }
+  ]
+}

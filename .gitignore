@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 .DS_Store
 platonic_scope_results.zip
+universal_sae_handoff_bundle.zip
 check_hem1.py
 check_inkling_load.py
 check_inkling_readme.py

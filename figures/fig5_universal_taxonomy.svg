@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430" style="background:#ffffff;font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<text x="24" y="30" font-size="16" font-weight="700" fill="#111827">Figure 5. Full-Atlas Blinded Concept Taxonomy (N = 8,081) &amp; Held-Out Detection Audit</text>
+<text x="24" y="48" font-size="11.5" fill="#4b5563">All 8,081 active features labeled blinded to transfer scores &amp; Neuronpedia via Claude Haiku 5.5 Batch API (0 errors)</text>
+<text x="24" y="74" font-size="13" font-weight="600" fill="#111827">A. Universality Rate by Abstraction Tier</text>
+<line x1="160.0" y1="86" x2="160.0" y2="346" stroke="#e5e7eb" stroke-width="1"/>
+<text x="160.0" y="362" font-size="10" fill="#6b7280" text-anchor="middle">0%</text>
+<line x1="237.6" y1="86" x2="237.6" y2="346" stroke="#e5e7eb" stroke-width="1"/>
+<text x="237.6" y="362" font-size="10" fill="#6b7280" text-anchor="middle">20%</text>
+<line x1="315.3" y1="86" x2="315.3" y2="346" stroke="#e5e7eb" stroke-width="1"/>
+<text x="315.3" y="362" font-size="10" fill="#6b7280" text-anchor="middle">40%</text>
+<line x1="392.9" y1="86" x2="392.9" y2="346" stroke="#e5e7eb" stroke-width="1"/>
+<text x="392.9" y="362" font-size="10" fill="#6b7280" text-anchor="middle">60%</text>
+<line x1="470.6" y1="86" x2="470.6" y2="346" stroke="#e5e7eb" stroke-width="1"/>
+<text x="470.6" y="362" font-size="10" fill="#6b7280" text-anchor="middle">80%</text>
+<line x1="366.5" y1="82" x2="366.5" y2="346" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3"/>
+<text x="370.5" y="94" font-size="9.5" font-weight="600" fill="#334155">atlas avg (53.2%)</text>
+<text x="152" y="114.0" font-size="10.8" font-weight="600" fill="#1f2937" text-anchor="end">Multilingual</text>
+<rect x="160" y="102.0" width="282.5" height="17" rx="3" fill="#2563eb"/>
+<text x="447.5" y="114.0" font-size="10" font-weight="700" fill="#2563eb">72.8% (n=191)</text>
+<text x="152" y="144.8" font-size="10.8" font-weight="600" fill="#1f2937" text-anchor="end">Code &amp; Math Formal</text>
+<rect x="160" y="132.8" width="277.0" height="17" rx="3" fill="#2563eb"/>
+<text x="442.0" y="144.8" font-size="10" font-weight="700" fill="#2563eb">71.3% (n=370)</text>
+<text x="152" y="175.5" font-size="10.8" font-weight="600" fill="#1f2937" text-anchor="end">Syntax &amp; Format</text>
+<rect x="160" y="163.5" width="257.1" height="17" rx="3" fill="#2563eb"/>
+<text x="422.1" y="175.5" font-size="10" font-weight="700" fill="#2563eb">66.2% (n=1155)</text>
+<text x="152" y="206.2" font-size="10.8" font-weight="600" fill="#1f2937" text-anchor="end">Token / Surface</text>
+<rect x="160" y="194.2" width="223.2" height="17" rx="3" fill="#2563eb"/>
+<text x="388.2" y="206.2" font-size="10" font-weight="700" fill="#2563eb">57.5% (n=1759)</text>
+<text x="152" y="237.0" font-size="10.8" font-weight="600" fill="#1f2937" text-anchor="end">Discourse &amp; Pragmatic</text>
+<rect x="160" y="225.0" width="217.1" height="17" rx="3" fill="#2563eb"/>
+<text x="382.1" y="237.0" font-size="10" font-weight="700" fill="#2563eb">55.9% (n=685)</text>
+<text x="152" y="267.8" font-size="10.8" font-weight="600" fill="#1f2937" text-anchor="end">Semantic Concept</text>
+<rect x="160" y="255.8" width="177.5" height="17" rx="3" fill="#64748b"/>
+<text x="342.5" y="267.8" font-size="10" font-weight="700" fill="#64748b">45.7% (n=3279)</text>
+<text x="152" y="298.5" font-size="10.8" font-weight="600" fill="#1f2937" text-anchor="end">Concrete Entity</text>
+<rect x="160" y="286.5" width="169.8" height="17" rx="3" fill="#64748b"/>
+<text x="334.8" y="298.5" font-size="10" font-weight="700" fill="#64748b">43.7% (n=391)</text>
+<text x="152" y="329.2" font-size="10.8" font-weight="600" fill="#1f2937" text-anchor="end">Unclear / Polysemantic</text>
+<rect x="160" y="317.2" width="102.1" height="17" rx="3" fill="#dc2626"/>
+<text x="267.1" y="329.2" font-size="10" font-weight="700" fill="#dc2626">26.3% (n=251)</text>
+<text x="24" y="384" font-size="10" fill="#4b5563">Prevalence-controlled Spearman ρ(monosemanticity, min cross-family r):</text>
+<text x="24" y="399" font-size="10" font-weight="600" fill="#1d4ed8">Q1: +0.21  Q2: +0.27  Q3: +0.34  Q4: +0.36 (all p &lt; 10⁻¹⁹)</text>
+<text x="575" y="74" font-size="13" font-weight="600" fill="#111827">B. Held-Out Detection Fidelity (n = 200 Unseen)</text>
+<line x1="575" y1="304.9" x2="950" y2="304.9" stroke="#e5e7eb" stroke-width="1"/>
+<text x="567" y="308.9" font-size="10" fill="#6b7280" text-anchor="end">50%</text>
+<line x1="575" y1="262.8" x2="950" y2="262.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="567" y="266.8" font-size="10" fill="#6b7280" text-anchor="end">60%</text>
+<line x1="575" y1="220.7" x2="950" y2="220.7" stroke="#e5e7eb" stroke-width="1"/>
+<text x="567" y="224.7" font-size="10" fill="#6b7280" text-anchor="end">70%</text>
+<line x1="575" y1="178.6" x2="950" y2="178.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="567" y="182.6" font-size="10" fill="#6b7280" text-anchor="end">80%</text>
+<line x1="575" y1="136.5" x2="950" y2="136.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="567" y="140.5" font-size="10" fill="#6b7280" text-anchor="end">90%</text>
+<line x1="575" y1="94.4" x2="950" y2="94.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="567" y="98.4" font-size="10" fill="#6b7280" text-anchor="end">100%</text>
+<line x1="575" y1="86" x2="575" y2="326" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="575" y1="326" x2="950" y2="326" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="825.0" y1="86" x2="825.0" y2="326" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,3"/>
+<rect x="587.2" y="247.1" width="18" height="78.9" rx="3" fill="#2563eb"/>
+<text x="596.2" y="243.1" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">64</text>
+<rect x="607.2" y="255.8" width="18" height="70.2" rx="3" fill="#059669"/>
+<text x="616.2" y="251.8" font-size="8.8" font-weight="700" fill="#059669" text-anchor="middle">62</text>
+<text x="606.2" y="341" font-size="9.8" font-weight="600" fill="#1f2937" text-anchor="middle">Mono 1</text>
+<text x="606.2" y="353" font-size="9" fill="#6b7280" text-anchor="middle">(n=10)</text>
+<rect x="649.8" y="202.8" width="18" height="123.2" rx="3" fill="#2563eb"/>
+<text x="658.8" y="198.8" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">74</text>
+<rect x="669.8" y="166.0" width="18" height="160.0" rx="3" fill="#059669"/>
+<text x="678.8" y="162.0" font-size="8.8" font-weight="700" fill="#059669" text-anchor="middle">83</text>
+<text x="668.8" y="341" font-size="9.8" font-weight="600" fill="#1f2937" text-anchor="middle">Mono 2</text>
+<text x="668.8" y="353" font-size="9" fill="#6b7280" text-anchor="middle">(n=51)</text>
+<rect x="712.2" y="171.1" width="18" height="154.9" rx="3" fill="#2563eb"/>
+<text x="721.2" y="167.1" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">82</text>
+<rect x="732.2" y="115.4" width="18" height="210.6" rx="3" fill="#059669"/>
+<text x="741.2" y="111.4" font-size="8.8" font-weight="700" fill="#059669" text-anchor="middle">95</text>
+<text x="731.2" y="341" font-size="9.8" font-weight="600" fill="#1f2937" text-anchor="middle">Mono 3</text>
+<text x="731.2" y="353" font-size="9" fill="#6b7280" text-anchor="middle">(n=79)</text>
+<rect x="774.8" y="160.2" width="18" height="165.8" rx="3" fill="#2563eb"/>
+<text x="783.8" y="156.2" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">84</text>
+<rect x="794.8" y="103.8" width="18" height="222.2" rx="3" fill="#059669"/>
+<text x="803.8" y="99.8" font-size="8.8" font-weight="700" fill="#059669" text-anchor="middle">98</text>
+<text x="793.8" y="341" font-size="9.8" font-weight="600" fill="#1f2937" text-anchor="middle">Mono 4</text>
+<text x="793.8" y="353" font-size="9" fill="#6b7280" text-anchor="middle">(n=60)</text>
+<rect x="837.2" y="195.6" width="18" height="130.4" rx="3" fill="#2563eb"/>
+<text x="846.2" y="191.6" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">76</text>
+<rect x="857.2" y="172.0" width="18" height="154.0" rx="3" fill="#059669"/>
+<text x="866.2" y="168.0" font-size="8.8" font-weight="700" fill="#059669" text-anchor="middle">82</text>
+<text x="856.2" y="341" font-size="9.8" font-weight="600" fill="#1f2937" text-anchor="middle">NP Base</text>
+<text x="856.2" y="353" font-size="9" fill="#6b7280" text-anchor="middle">(n=180)</text>
+<rect x="899.8" y="181.0" width="18" height="145.0" rx="3" fill="#2563eb"/>
+<text x="908.8" y="177.0" font-size="8.8" font-weight="700" fill="#2563eb" text-anchor="middle">79</text>
+<rect x="919.8" y="132.5" width="18" height="193.5" rx="3" fill="#059669"/>
+<text x="928.8" y="128.5" font-size="8.8" font-weight="700" fill="#059669" text-anchor="middle">91</text>
+<text x="918.8" y="341" font-size="9.8" font-weight="600" fill="#1f2937" text-anchor="middle">Haiku 5.5</text>
+<text x="918.8" y="353" font-size="9" fill="#6b7280" text-anchor="middle">(n=180)</text>
+<rect x="575" y="368" width="10" height="10" rx="2" fill="#2563eb"/>
+<text x="589" y="377" font-size="10" fill="#1f2937">Balanced Accuracy (%)</text>
+<rect x="725" y="368" width="10" height="10" rx="2" fill="#059669"/>
+<text x="739" y="377" font-size="10" fill="#1f2937">Precision (%)</text>
+<text x="575" y="397" font-size="10" font-weight="600" fill="#047857">Paired lift vs. Neuronpedia: +3.5 pp Bal Acc, +5.4 pp F1, +9.4 pp Prec (95% CI &gt; 0)</text>
+</svg>

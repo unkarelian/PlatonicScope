@@ -110,7 +110,30 @@ The v0.3 fixes (scaling to 6,000 train and 300 held-out test passages across fou
 
 ---
 
-## 6. Practical Uses, Circuit Tracing, and Limits
+## 6. Full-Atlas Blinded Concept Taxonomy & Held-Out Fidelity Audit (`N = 8,081`)
+
+To determine what actually makes a concept universal across model families without selection bias, we labeled all 8,081 active features via Claude Haiku 5.5 (Batch API, 8,081/8,081 succeeded, 0 errors), strictly blinded to both PlatonicScope transfer scores/quadrants and Neuronpedia’s existing explanations. Each feature received 5 peak and 3 mid/boundary-quantile activating windows alongside its top positive and negative output-logit tokens, while 10 activating windows per feature were strictly held out for out-of-sample auditing (filling 796 features that had no Neuronpedia label at all).
+
+On a stratified 200-feature strictly held-out detection audit (4 unseen activating windows vs. 4 random decoys, activation highlights stripped), Haiku 5.5 achieved 79.8% balanced accuracy (80.9% on Q_Universal), 73.5% F1, and 91.1% precision. On the 180-feature paired subset with existing Neuronpedia labels, Haiku 5.5 outperformed Neuronpedia by +3.47 pp balanced accuracy (95% CI [+0.35, +6.25]), +5.44 pp F1 ([+0.56, +10.10]), and +9.38 pp precision (91.0% vs. 81.6%). Blinded monosemanticity ratings (1–5) calibrated monotonically against real held-out detection accuracy: 63.8% (Mono 1) -> 74.3% (Mono 2) -> 81.8% (Mono 3) -> 84.4% (Mono 4, 97.8% precision).
+
+Across all 8,081 features, blinded monosemanticity strongly predicts cross-family transfer even when strictly controlled for firing prevalence: global Spearman rho = +0.193 (p = 2.3e-63), strengthening inside every prevalence quartile (Q1 -> Q4: +0.212, +0.272, +0.343, +0.359; all p < 1e-19), while unclear/polysemantic features (n = 251) collapse to 26.3% universal (OR = 0.303, p = 2.0e-18). By abstraction tier, universality is highest for formal, structural, and multilingual circuits — multilingual (72.8%, med r = 0.701), code_math_formal (71.3%, 0.644), syntax_format (66.2%, 0.607), token_surface (57.5%), and discourse_pragmatic (55.9%) — while semantic_concept (45.7%, the largest raw universal pool at 1,498 concepts) and entity_concrete (43.7%) show greater cross-family divergence, directly explaining SparseNeuralese v0.3’s proper-noun bottleneck. Dual input+logit features transfer best (57.3% universal, mono 3.33), followed by next-token-logit features (52.2%, accounting for 59.3% of Layer 22) and pure input-pattern features (48.3%, mono 2.49). Clustering into 54 named sub-clusters confirms that shared formal structure (non-English verb stems 84.8%, loop indexing 78.4%, equations/LaTeX 75.4%) converges strongly, whereas alignment/post-training behaviors diverge sharply: assistant refusals of harmful requests (n = 53) sit at just 32.1% universal, and blinded labeling uncovered Gemma-only jailbreak-persona feature #646 (r_12B = 0.71 vs. Qwen 0.03 / Llama 0.16, previously mislabeled on Neuronpedia as 'imaginative descriptive language').
+
+![Figure 5: Full-Atlas Blinded Taxonomy & Held-Out Detection Audit](figures/fig5_universal_taxonomy.svg)
+
+| Abstraction Tier (`N = 8,081` Blinded) | Features (`% Atlas`) | `% Q_Universal` | Odds Ratio (`p`) | Median Cross-Family `r` | Mean Monosemanticity |
+|---|---:|---:|---:|---:|---:|
+| `multilingual` | `191` (`2.4%`) | **`72.8%`** | `2.40` (`2.6e-8`) | **`0.701`** | `2.29` |
+| `code_math_formal` | `370` (`4.6%`) | **`71.3%`** | `2.27` (`3.5e-13`) | **`0.644`** | `3.25` |
+| `syntax_format` | `1,155` (`14.3%`) | **`66.2%`** | `1.88` (`4.2e-22`) | **`0.607`** | `3.08` |
+| `token_surface` | `1,759` (`21.8%`) | `57.5%` | `1.25` (`4.5e-5`) | `0.553` | `2.81` |
+| `discourse_pragmatic` | `685` (`8.5%`) | `55.9%` | `1.13` (`0.14`) | `0.536` | `3.10` |
+| `semantic_concept` *(1,498 universal)* | `3,279` (`40.6%`) | `45.7%` | `0.60` (`1.0e-28`) | `0.459` | `3.15` |
+| `entity_concrete` | `391` (`4.8%`) | `43.7%` | `0.67` (`1.4e-4`) | `0.455` | `3.11` |
+| `unclear_polysemantic` | `251` (`3.1%`) | **`26.3%`** | **`0.30`** (`2.0e-18`) | **`0.311`** | `1.22` |
+
+---
+
+## 7. Practical Uses, Circuit Tracing, and Limits
 
 Universal SAEs give you a zero-cost way to monitor concepts across model families and architectures. A 2 minute Ridge regression maps your new model’s activations into 4,298 pre-labeled features (0.80–0.92 paraphrase AUROC). You can also use them to automatically diff models, exposing tokenizer splits and post-training behavioral scars without labels.
 

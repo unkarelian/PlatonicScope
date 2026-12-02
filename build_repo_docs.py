@@ -158,7 +158,26 @@ def build_readme():
 
 ---
 
-## 6. Practical Uses, Circuit Tracing, and Limits
+## 6. Full-Atlas Blinded Concept Taxonomy & Held-Out Fidelity Audit (`N = 8,081`)
+
+{S["sec_taxonomy"]}
+
+![Figure 5: Full-Atlas Blinded Taxonomy & Held-Out Detection Audit](figures/fig5_universal_taxonomy.svg)
+
+| Abstraction Tier (`N = 8,081` Blinded) | Features (`% Atlas`) | `% Q_Universal` | Odds Ratio (`p`) | Median Cross-Family `r` | Mean Monosemanticity |
+|---|---:|---:|---:|---:|---:|
+| `multilingual` | `191` (`2.4%`) | **`72.8%`** | `2.40` (`2.6e-8`) | **`0.701`** | `2.29` |
+| `code_math_formal` | `370` (`4.6%`) | **`71.3%`** | `2.27` (`3.5e-13`) | **`0.644`** | `3.25` |
+| `syntax_format` | `1,155` (`14.3%`) | **`66.2%`** | `1.88` (`4.2e-22`) | **`0.607`** | `3.08` |
+| `token_surface` | `1,759` (`21.8%`) | `57.5%` | `1.25` (`4.5e-5`) | `0.553` | `2.81` |
+| `discourse_pragmatic` | `685` (`8.5%`) | `55.9%` | `1.13` (`0.14`) | `0.536` | `3.10` |
+| `semantic_concept` *(1,498 universal)* | `3,279` (`40.6%`) | `45.7%` | `0.60` (`1.0e-28`) | `0.459` | `3.15` |
+| `entity_concrete` | `391` (`4.8%`) | `43.7%` | `0.67` (`1.4e-4`) | `0.455` | `3.11` |
+| `unclear_polysemantic` | `251` (`3.1%`) | **`26.3%`** | **`0.30`** (`2.0e-18`) | **`0.311`** | `1.22` |
+
+---
+
+## 7. Practical Uses, Circuit Tracing, and Limits
 
 {S["sec_discussion"]}
 
@@ -207,6 +226,7 @@ def build_index_html():
     fig2 = (ROOT / "figures/fig2_inkling_loops.svg").read_text(encoding="utf-8")
     fig3 = (ROOT / "figures/fig3_gap_filler_sae.svg").read_text(encoding="utf-8")
     fig4 = (ROOT / "figures/fig4_sparse_neuralese.svg").read_text(encoding="utf-8")
+    fig5 = (ROOT / "figures/fig5_universal_taxonomy.svg").read_text(encoding="utf-8")
 
     doc = f"""<!DOCTYPE html>
 <html lang="en">
@@ -343,7 +363,24 @@ def build_index_html():
     </tbody>
   </table>
 
-  <h2>7. Practical Uses, Circuit Tracing, and Limits</h2>
+  <h2>7. Full-Atlas Blinded Concept Taxonomy &amp; Held-Out Audit (N = 8,081)</h2>
+  {para_html(S["sec_taxonomy"])}
+  <div class="fig">{fig5}</div>
+  <table>
+    <thead><tr><th>Abstraction Tier (N = 8,081 Blinded)</th><th>Count (% Atlas)</th><th>% Q_Universal</th><th>Odds Ratio (p)</th><th>Median Cross-Family r</th><th>Mean Mono</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>multilingual</td><td>191 (2.4%)</td><td><strong>72.8%</strong></td><td>2.40 (2.6e-8)</td><td>0.701</td><td>2.29</td></tr>
+      <tr class="hl"><td>code_math_formal</td><td>370 (4.6%)</td><td><strong>71.3%</strong></td><td>2.27 (3.5e-13)</td><td>0.644</td><td>3.25</td></tr>
+      <tr><td>syntax_format</td><td>1,155 (14.3%)</td><td><strong>66.2%</strong></td><td>1.88 (4.2e-22)</td><td>0.607</td><td>3.08</td></tr>
+      <tr><td>token_surface</td><td>1,759 (21.8%)</td><td>57.5%</td><td>1.25 (4.5e-5)</td><td>0.553</td><td>2.81</td></tr>
+      <tr><td>discourse_pragmatic</td><td>685 (8.5%)</td><td>55.9%</td><td>1.13 (0.14)</td><td>0.536</td><td>3.10</td></tr>
+      <tr><td>semantic_concept (1,498 universal)</td><td>3,279 (40.6%)</td><td>45.7%</td><td>0.60 (1.0e-28)</td><td>0.459</td><td>3.15</td></tr>
+      <tr><td>entity_concrete</td><td>391 (4.8%)</td><td>43.7%</td><td>0.67 (1.4e-4)</td><td>0.455</td><td>3.11</td></tr>
+      <tr><td>unclear_polysemantic</td><td>251 (3.1%)</td><td><strong>26.3%</strong></td><td>0.30 (2.0e-18)</td><td>0.311</td><td>1.22</td></tr>
+    </tbody>
+  </table>
+
+  <h2>8. Practical Uses, Circuit Tracing, and Limits</h2>
   {para_html(S["sec_discussion"])}
 
   <footer>
