@@ -81,5 +81,6 @@
 <rect x="705.2" y="312.0" width="64.8" height="18" rx="3" fill="#b91c1c"/>
 <text x="776" y="325.0" font-size="10" fill="#1f2937">#2441 literal numeral "1"</text>
 <text x="701.2" y="325.0" font-size="10" font-weight="700" fill="#b91c1c" text-anchor="end">-0.35</text>
-<text x="545" y="396" font-size="10.2" fill="#4b5563">Green: discourse/refusal features emerging on P2–P3. Red: surface tokens fading from L5/P1→P3.</text>
+<text x="545" y="392" font-size="10" fill="#4b5563">Green: discourse/refusal features emerging on P2–P3.</text>
+<text x="545" y="406" font-size="10" fill="#4b5563">Red: surface tokens fading from L5/P1→P3.</text>
 </svg>

@@ -72,5 +72,6 @@
 <text x="672" y="299.0" font-size="11" font-weight="600" fill="#1f2937" text-anchor="end">Inkling-2-Mini L17 P3</text>
 <rect x="678" y="285.0" width="219.6" height="22" rx="4" fill="#0d9488"/>
 <text x="891.6" y="300.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="end">0.844</text>
-<text x="530" y="388" font-size="10.5" fill="#4b5563">10 token-disjoint semantic concepts (3 paraphrases vs. 3 word-overlap foils each). Cross-fold ρ(Qwen, Llama) = 0.731/0.728 (full 0.910).</text>
+<text x="530" y="384" font-size="10" fill="#4b5563">10 token-disjoint concepts (3 paraphrases vs. 3 word-overlap foils each).</text>
+<text x="530" y="398" font-size="10" fill="#4b5563">Cross-fold ρ(Qwen, Llama) = 0.731 / 0.728 (full 0.910).</text>
 </svg>

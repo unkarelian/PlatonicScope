@@ -1,7 +1,7 @@
 # PlatonicScope: Universal Sparse Autoencoder Transplantation Across Model Families, Looped MoEs, Residual Gap-Fillers, and Sparse Neuralese
 
 **Author:** Nicolas Spain-Enriquez ([@unkarelian](https://github.com/unkarelian))  
-**Paper & Figures:** [https://unkarelian.github.io/PlatonicScope/](https://unkarelian.github.io/PlatonicScope/) · **Interactive 8,081-Feature Concept Atlas:** [https://unkarelian.github.io/PlatonicScope/viewer/](https://unkarelian.github.io/PlatonicScope/viewer/)
+**Paper & Figures:** [https://unkarelian.github.io/PlatonicScope/](https://unkarelian.github.io/PlatonicScope/) ([PDF](https://unkarelian.github.io/PlatonicScope/PlatonicScope.pdf)) · **Interactive 8,081-Feature Concept Atlas:** [https://unkarelian.github.io/PlatonicScope/viewer/](https://unkarelian.github.io/PlatonicScope/viewer/)
 
 ---
 

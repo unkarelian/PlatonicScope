@@ -3,6 +3,8 @@
 import html
 import json
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
 ROOT = Path("/home/aureal/Projects/PlatonicScope")
@@ -53,7 +55,7 @@ def build_readme():
     md = f"""# PlatonicScope: Universal Sparse Autoencoder Transplantation Across Model Families, Looped MoEs, Residual Gap-Fillers, and Sparse Neuralese
 
 **Author:** Nicolas Spain-Enriquez ([@unkarelian](https://github.com/unkarelian))  
-**Paper & Figures:** [https://unkarelian.github.io/PlatonicScope/](https://unkarelian.github.io/PlatonicScope/) · **Interactive 8,081-Feature Concept Atlas:** [https://unkarelian.github.io/PlatonicScope/viewer/](https://unkarelian.github.io/PlatonicScope/viewer/)
+**Paper & Figures:** [https://unkarelian.github.io/PlatonicScope/](https://unkarelian.github.io/PlatonicScope/) ([PDF](https://unkarelian.github.io/PlatonicScope/PlatonicScope.pdf)) · **Interactive 8,081-Feature Concept Atlas:** [https://unkarelian.github.io/PlatonicScope/viewer/](https://unkarelian.github.io/PlatonicScope/viewer/)
 
 ---
 
@@ -232,10 +234,29 @@ def build_index_html():
   th {{ background:#f3f4f6; font-weight:600; color:#1f2937; }}
   tr.hl {{ background:#eff6ff; font-weight:600; }}
   .btns {{ display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 24px; font-family: Inter, -apple-system, sans-serif; }}
-  .btn {{ display:inline-block; padding:8px 14px; border-radius:6px; font-size:13px; font-weight:600; text-decoration:none; border:1px solid var(--border); color:#111827; background:#fff; }}
+  .btn {{ display:inline-block; padding:8px 14px; border-radius:6px; font-size:13px; font-weight:600; text-decoration:none; border:1px solid var(--border); color:#111827; background:#fff; cursor:pointer; }}
+  .btn:hover {{ background:#f3f4f6; }}
   .btn.primary {{ background:var(--accent); color:#fff; border-color:var(--accent); }}
+  .btn.primary:hover {{ background:#1e40af; }}
+  .print-links {{ display:none; font-size:11px; color:var(--muted); margin-top:4px; }}
   code {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.9em; background:#f3f4f6; padding:1px 4px; border-radius:3px; }}
   footer {{ margin-top:48px; padding-top:16px; border-top:1px solid var(--border); font-family: Inter, -apple-system, sans-serif; font-size:12.5px; color:var(--muted); }}
+  @page {{ size: letter; margin: 0.65in 0.7in; }}
+  @media print {{
+    body {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; line-height: 1.52; }}
+    .wrap {{ max-width: none; padding: 0; }}
+    .btns {{ display: none !important; }}
+    .print-links {{ display: block; }}
+    h1 {{ font-size: 20pt; margin-bottom: 6pt; break-after: avoid; page-break-after: avoid; }}
+    h2 {{ font-size: 13.5pt; margin: 18pt 0 8pt; break-after: avoid; page-break-after: avoid; }}
+    p {{ font-size: 10.5pt; margin-bottom: 8pt; orphans: 3; widows: 3; }}
+    .meta {{ font-size: 9.5pt; margin-bottom: 12pt; }}
+    .abstract {{ font-size: 10pt; padding: 10pt 14pt; margin: 10pt 0 16pt; break-inside: avoid; page-break-inside: avoid; }}
+    .fig {{ margin: 12pt 0; padding: 8pt; break-inside: avoid; page-break-inside: avoid; overflow: visible; }}
+    table {{ font-size: 8.8pt; margin: 10pt 0 14pt; break-inside: avoid; page-break-inside: avoid; }}
+    th, td {{ padding: 5pt 6pt; }}
+    footer {{ margin-top: 20pt; padding-top: 8pt; font-size: 8.5pt; }}
+  }}
 </style>
 </head>
 <body>
@@ -243,9 +264,11 @@ def build_index_html():
   <h1>PlatonicScope: Universal Sparse Autoencoder Transplantation Across Model Families, Looped MoEs, Residual Gap-Fillers, and Sparse Neuralese</h1>
   <div class="meta">
     <strong>Nicolas Spain-Enriquez</strong> (<a href="https://github.com/unkarelian">@unkarelian</a>) · December 2026
+    <div class="print-links">Code &amp; Data: https://github.com/unkarelian/PlatonicScope · Interactive Atlas: https://unkarelian.github.io/PlatonicScope/viewer/</div>
   </div>
   <div class="btns">
     <a class="btn primary" href="./viewer/">Launch Interactive 8,081-Feature Concept Atlas ↗</a>
+    <a class="btn" href="./PlatonicScope.pdf" download="PlatonicScope.pdf">Download PDF ↓</a>
     <a class="btn" href="https://github.com/unkarelian/PlatonicScope">GitHub Repository</a>
     <a class="btn" href="./PREREG_PLATONIC_SCOPE_LOCKED.md">Preregistrations</a>
   </div>
@@ -334,6 +357,26 @@ def build_index_html():
     print(f"Wrote clean index.html ({len(doc)/1024:.1f} KB)", flush=True)
 
 
+def build_pdf():
+    browser = shutil.which("chromium") or shutil.which("google-chrome") or shutil.which("chromium-browser")
+    if not browser:
+        raise RuntimeError("No Chromium/Chrome binary found for PDF rendering")
+    html_path = (ROOT / "index.html").resolve()
+    pdf_path = (ROOT / "PlatonicScope.pdf").resolve()
+    cmd = [
+        browser,
+        "--headless=new",
+        "--disable-gpu",
+        "--no-sandbox",
+        "--no-pdf-header-footer",
+        f"--print-to-pdf={pdf_path}",
+        html_path.as_uri(),
+    ]
+    subprocess.run(cmd, check=True)
+    print(f"Wrote {pdf_path.name} ({pdf_path.stat().st_size/1024:.1f} KB)", flush=True)
+
+
 if __name__ == "__main__":
     build_readme()
     build_index_html()
+    build_pdf()

@@ -99,7 +99,8 @@ def make_fig1():
         p.append(f'<text x="{rx+142}" y="{yy+17:.1f}" font-size="11" font-weight="600" fill="#1f2937" text-anchor="end">{esc(mname)}</text>')
         p.append(f'<rect x="{rx+148}" y="{yy+3:.1f}" width="{bw2:.1f}" height="22" rx="4" fill="{col}"/>')
         p.append(f'<text x="{rx+148+bw2-6:.1f}" y="{yy+18:.1f}" font-size="11" font-weight="700" fill="#ffffff" text-anchor="end">{val:.3f}</text>')
-    p.append(f'<text x="{rx}" y="388" font-size="10.5" fill="#4b5563">10 token-disjoint semantic concepts (3 paraphrases vs. 3 word-overlap foils each). Cross-fold ρ(Qwen, Llama) = 0.731/0.728 (full 0.910).</text>')
+    p.append(f'<text x="{rx}" y="384" font-size="10" fill="#4b5563">10 token-disjoint concepts (3 paraphrases vs. 3 word-overlap foils each).</text>')
+    p.append(f'<text x="{rx}" y="398" font-size="10" fill="#4b5563">Cross-fold ρ(Qwen, Llama) = 0.731 / 0.728 (full 0.910).</text>')
 
     (FIG_DIR / "fig1_universal_transplant.svg").write_text(svg_wrap(W, H, "\n".join(p)))
 
@@ -200,7 +201,8 @@ def make_fig2():
             p.append(f'<rect x="{x0-bw2:.1f}" y="{yy:.1f}" width="{bw2:.1f}" height="18" rx="3" fill="{col}"/>')
             p.append(f'<text x="{x0+6}" y="{yy+13:.1f}" font-size="10" fill="#1f2937">{esc(fname)}</text>')
             p.append(f'<text x="{x0-bw2-4:.1f}" y="{yy+13:.1f}" font-size="10" font-weight="700" fill="{col}" text-anchor="end">{dv:.2f}</text>')
-    p.append(f'<text x="{rx}" y="396" font-size="10.2" fill="#4b5563">Green: discourse/refusal features emerging on P2–P3. Red: surface tokens fading from L5/P1→P3.</text>')
+    p.append(f'<text x="{rx}" y="392" font-size="10" fill="#4b5563">Green: discourse/refusal features emerging on P2–P3.</text>')
+    p.append(f'<text x="{rx}" y="406" font-size="10" fill="#4b5563">Red: surface tokens fading from L5/P1→P3.</text>')
 
     (FIG_DIR / "fig2_inkling_loops.svg").write_text(svg_wrap(W, H, "\n".join(p)))
 
