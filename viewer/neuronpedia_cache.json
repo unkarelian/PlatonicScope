@@ -1,0 +1,518 @@
+{
+ "14266": {
+  "fid": 14266,
+  "description": "crisis hotlines and text codes",
+  "pos_tokens": [
+   " bruker",
+   "͗",
+   " принима",
+   " ജെ",
+   "ដែលអាច",
+   " কে",
+   " koj",
+   " marít",
+   " conness",
+   " दुल्हन"
+  ],
+  "neg_tokens": [
+   "o",
+   " anticipating",
+   "﻿<?",
+   "aise",
+   "ופי",
+   " anticipate"
+  ],
+  "np_activations": [
+   {
+    "max_val": 1604.36,
+    "text": "gamegeek.com/boardgame/3689[[1]]7/root](https://boardgamegeek"
+   },
+   {
+    "max_val": 1545.49,
+    "text": "Crisis Text Line:** Text HOME to 7417[[4]]1\n*   **The Trevor Project:**"
+   },
+   {
+    "max_val": 1528.18,
+    "text": "Crisis Text Line:** Text HOME to 7417[[4]]1\n*   **The Trevor Project:**"
+   },
+   {
+    "max_val": 1524.06,
+    "text": "Crisis Text Line:** Text HOME to 7417[[4]]1\n*   **The Trevor Project:**"
+   }
+  ],
+  "url": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-16k/14266"
+ },
+ "1541": {
+  "fid": 1541,
+  "description": "python module imports",
+  "pos_tokens": [
+   " os",
+   " datetime",
+   " sys",
+   " itertools",
+   " numpy",
+   " hashlib",
+   " UIKit",
+   " std",
+   " dotenv",
+   " collections"
+  ],
+  "neg_tokens": [
+   "latest",
+   "my",
+   "major",
+   "some",
+   "challenge",
+   "main"
+  ],
+  "np_activations": [
+   {
+    "max_val": 2983.56,
+    "text": " the single field theory<end_of_turn>\n<start_of_turn>model\n```python\n[[import]] numpy as np\n\ndef single_field_"
+   },
+   {
+    "max_val": 2929.57,
+    "text": " concrete classes.\n\n**Code Structure:**\n\n```python\n[[import]] datetime\n\nclass TariffStrategy:\n    def"
+   },
+   {
+    "max_val": 2843.51,
+    "text": ".<end_of_turn>\n<start_of_turn>model\n```python\n[[import]] pygame\n[[import]] sys\n\n# Initialize Pygame\npygame."
+   },
+   {
+    "max_val": 2792.64,
+    "text": "<end_of_turn>\n<start_of_turn>model\n```python\n[[import]] ipa\n[[import]] os\n\ndef get_classes_from_"
+   }
+  ],
+  "url": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-16k/1541"
+ },
+ "3551": {
+  "fid": 3551,
+  "description": "(No Neuronpedia description)",
+  "pos_tokens": [
+   " jargon",
+   " terminology",
+   " vocabulary",
+   "terminology",
+   " language",
+   " linguagem",
+   "vocabulary",
+   " linguaggio",
+   " vocab",
+   " metaphors"
+  ],
+  "neg_tokens": [
+   "Spot",
+   " option",
+   "ը",
+   " restos",
+   "Option",
+   " поезд"
+  ],
+  "np_activations": [
+   {
+    "max_val": 1244.63,
+    "text": "   **Ubiquitous Language:**  We'll use[[ specific]][[ terms]] related to our domain (Blog, Post"
+   },
+   {
+    "max_val": 1208.74,
+    "text": " I want you to replace my[[ simplified]] A0-level[[ words]][[ and]] sentences[[ with]][[ more]] aced[[emic]][[,]] upper[[ level]]"
+   },
+   {
+    "max_val": 1089.79,
+    "text": "“with the full article view”[[:**]][[  ]][[More]][[ descriptive]][[ and]][[ avoids]] repetition of “news.”\n*   **"
+   },
+   {
+    "max_val": 988.12,
+    "text": " of the changes and why they were made[[:**]]\n\n*[[   ]][[**]]“contains” changed[[ to]] “includes”/"
+   }
+  ],
+  "url": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-16k/3551"
+ },
+ "418": {
+  "fid": 418,
+  "description": "(No Neuronpedia description)",
+  "pos_tokens": [
+   " framework",
+   " ethos",
+   " system",
+   " continuum",
+   " hierarchy",
+   " ecosystem",
+   " overarching",
+   " symbiotic",
+   " paradigm",
+   " tapestry"
+  ],
+  "neg_tokens": [
+   " খাবার",
+   " Earrings",
+   " earrings",
+   " 촬영",
+   " деньги",
+   " cupcakes"
+  ],
+  "np_activations": [
+   {
+    "max_val": 3178.98,
+    "text": "patch treadmill.\" He argues that the constant need to patch creates[[ a]] culture of fear and distraction, hindering innovation and"
+   },
+   {
+    "max_val": 2794.66,
+    "text": " intelligence.  What if a truly intelligent AI has[[ a]] completely[[ different]] way of thinking and interacting that’s simply"
+   },
+   {
+    "max_val": 2664.05,
+    "text": "Depicting such acts normalizes violence and can contribute to[[ a]] culture of harm.\n* **Focus on"
+   },
+   {
+    "max_val": 2662.78,
+    "text": " – a collection of ancient, ritualistic objects – unleashes[[ a]] torrent of malevolent energy, attracting the attention"
+   }
+  ],
+  "url": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-16k/418"
+ },
+ "5303": {
+  "fid": 5303,
+  "description": "monetary ranges and costs",
+  "pos_tokens": [
+   " thirteen",
+   " fourteen",
+   " twelve",
+   " eleven",
+   " bimestre",
+   "<unused1660>",
+   " 가지",
+   " multiplicities",
+   "半分",
+   " adet"
+  ],
+  "neg_tokens": [
+   " $$$",
+   " $",
+   " $$",
+   " $'",
+   " $€",
+   " $)"
+  ],
+  "np_activations": [
+   {
+    "max_val": 1743.32,
+    "text": " Low-Effort, Low-Cost (Under $[[5]][[0]]/month)**\n\n* **Local Listings &"
+   },
+   {
+    "max_val": 1741.16,
+    "text": " if the originals are worn. (Cost: $1[[0]][[0]] - $30[[0]])\n* **"
+   },
+   {
+    "max_val": 1716.41,
+    "text": "**1. Budget-Friendly & Simple (Under $5[[0]])**\n\n* **Ziploc Bags &"
+   },
+   {
+    "max_val": 1679.35,
+    "text": " nearby.\n    * **Estimated Cost:** $60[[0]] - $100[[0]] (Gas,"
+   }
+  ],
+  "url": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-16k/5303"
+ },
+ "8157": {
+  "fid": 8157,
+  "description": "haiku",
+  "pos_tokens": [
+   " Cuenta",
+   "fez",
+   " İyi",
+   " habido",
+   "łaś",
+   " Ha",
+   " przek",
+   "ırl",
+   " tenido",
+   "unted"
+  ],
+  "neg_tokens": [
+   "л",
+   "ostrat",
+   "प्पो",
+   "িকল্প",
+   "清",
+   "շ"
+  ],
+  "np_activations": [
+   {
+    "max_val": 3376.27,
+    "text": "\n\n*   Try a different style (e.g.,[[ ha]]iku, free verse)?\n*   Focus"
+   },
+   {
+    "max_val": 3358.91,
+    "text": "\n\n*   Try a different style (e.g.,[[ ha]]iku, free verse)?\n*   Focus"
+   },
+   {
+    "max_val": 3355.06,
+    "text": "\n\n*   Try a different style (e.g.,[[ ha]]iku, free verse)?\n*   Focus"
+   },
+   {
+    "max_val": 3297.41,
+    "text": " of poem? (e.g., limerick,[[ ha]]iku)\n*   Adjust the tone to"
+   }
+  ],
+  "url": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-16k/8157"
+ },
+ "4753": {
+  "fid": 4753,
+  "description": "human social connections and relationships",
+  "pos_tokens": [
+   " relationships",
+   " Relationships",
+   "Relationships",
+   "relationships",
+   " friendships",
+   " interactions",
+   " Interactions",
+   " contacts",
+   " العلاقات",
+   "interactions"
+  ],
+  "neg_tokens": [
+   " jointly",
+   " उमेश",
+   " zajedno",
+   " unison",
+   " தங்கள்",
+   " পুত্রের"
+  ],
+  "np_activations": [
+   {
+    "max_val": 2167.04,
+    "text": ", BNI (Business Networking International) – attend meetings[[ and]][[ build]] relationships.\n    * **Community Events:**"
+   },
+   {
+    "max_val": 1665.02,
+    "text": "Underneath the potential sharpness, there's a genuine[[ desire]][[ for]][[ connection]][[ and]] kindness. She might just struggle to"
+   },
+   {
+    "max_val": 1600.18,
+    "text": " girl who[[ struggles]][[ to]] communicate[[ and]] the boy who tries to help[[ her]].\n* **Aggretsuko:** ("
+   },
+   {
+    "max_val": 1495.8,
+    "text": " reasons you might be feeling this way and provide healthy ways[[ to]][[ build]][[ genuine]][[ connection]][[ and]] relationships.** Let's explore"
+   }
+  ],
+  "url": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-16k/4753"
+ },
+ "944": {
+  "fid": 944,
+  "description": "(No Neuronpedia description)",
+  "pos_tokens": [
+   " содержимое",
+   "オブジェクト",
+   "对象",
+   " objeto",
+   " thisobject",
+   "调用",
+   " objetos",
+   " 对象",
+   "文字列",
+   " conteúdo"
+  ],
+  "neg_tokens": [
+   " Needed",
+   " nuanced",
+   " Need",
+   " patchy",
+   " Uncertain",
+   " W"
+  ],
+  "np_activations": [
+   {
+    "max_val": 1379.38,
+    "text": "6. **`echo $result;`:** This[[ line]][[ prints]][[ the]][[ value]][[ of]][[ the]] `$result` variable ("
+   },
+   {
+    "max_val": 1240.86,
+    "text": " floating point\n*   `%[^\\n]`:[[ Reads]][[ until]] a newline character[[ is]] encountered.\n*"
+   },
+   {
+    "max_val": 1145.51,
+    "text": "~2\n```\n\n* `HEAD~2`[[ means]][[ \"]]two commits[[ before]] HEAD.\"  [[It]]'s"
+   },
+   {
+    "max_val": 1136.98,
+    "text": "(\"bucket_reso_steps\", 1)`[[:]][[ This]][[ retrieves]][[ the]][[ value]][[ of]][[ the]] `bucket_reso_"
+   }
+  ],
+  "url": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-16k/944"
+ },
+ "14048": {
+  "fid": 14048,
+  "description": "providing solutions",
+  "pos_tokens": [
+   "n",
+   "en",
+   "н",
+   "nX",
+   "bred",
+   "r",
+   "atical",
+   "y",
+   "ный",
+   "ν"
+  ],
+  "neg_tokens": [
+   "icular",
+   "ల్",
+   " solubilities",
+   "ities",
+   "률",
+   "सीएफ"
+  ],
+  "np_activations": [
+   {
+    "max_val": 1365.51,
+    "text": "’s Cloud Center of Practice (COP) provides a comprehensive[[ solution]] to these concerns.  We offer tested best"
+   },
+   {
+    "max_val": 1308.55,
+    "text": " complete, well-documented, and easy-to-understand[[ solution]] for calculating the sum of two numbers in Python"
+   },
+   {
+    "max_val": 1281.77,
+    "text": " revised response provides a complete, well-documented, and correct[[ solution]] that adheres to best practices for Python coding."
+   },
+   {
+    "max_val": 1274.61,
+    "text": "** (e.g., movie recommendations, travel destinations,[[ solutions]] to a problem, creative ideas, etc.)"
+   }
+  ],
+  "url": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-16k/14048"
+ },
+ "119": {
+  "fid": 119,
+  "description": "specified during errors",
+  "pos_tokens": [
+   " error",
+   " errors",
+   "エラー",
+   " incorrect",
+   "错误",
+   " retry",
+   " erroneous",
+   " 오류",
+   " incorrectly",
+   " erroneously"
+  ],
+  "neg_tokens": [
+   " вопло",
+   " egalitarian",
+   " thinkers",
+   " costruire",
+   " 규모",
+   " pasión"
+  ],
+  "np_activations": [
+   {
+    "max_val": 1745.08,
+    "text": " a repeating cycle.\n\n**2. Specific Reasons You Might[[ Be]] Exper[[iencing]] Issues Now**\n\n* **Recent"
+   },
+   {
+    "max_val": 1633.71,
+    "text": "    * **Troubleshooting:** Discuss[[ common]][[ errors]] and how[[ to]][[ interpret]][[ them]].\n* **Target Audience:** Users"
+   },
+   {
+    "max_val": 1438.14,
+    "text": " or `command2[[`]][[ fails]][[,]][[ the]][[ shell]][[ will]][[ usually]][[ continue]][[ without]][[ reporting]][[ an]][[ error]].  For more robust error"
+   },
+   {
+    "max_val": 1364.91,
+    "text": ".  If the file doesn'[[t]][[ exist]][[,]][[ the]][[ code]][[ will]][[ raise]] an error.\n\n4.  **"
+   }
+  ],
+  "url": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-16k/119"
+ },
+ "113": {
+  "fid": 113,
+  "description": "measures of size and quantity",
+  "pos_tokens": [
+   " amounts",
+   " amount",
+   " chunks",
+   "amounts",
+   " influx",
+   " quantities",
+   " chunk",
+   " cantidades",
+   " doses",
+   " enough"
+  ],
+  "neg_tokens": [
+   " yöntem",
+   " Approach",
+   "Approach",
+   "Relationship",
+   " 方法",
+   "方法"
+  ],
+  "np_activations": [
+   {
+    "max_val": 4728.96,
+    "text": " snapshot of the internet.\n        * **Books:** A[[ large]] collection of digitized books.\n        * **"
+   },
+   {
+    "max_val": 4538.26,
+    "text": "ness’ by pointing to benchmarks. Look at the performance of[[ large]] language models – GPT-3, PaLM"
+   },
+   {
+    "max_val": 4505.77,
+    "text": " human-like?\n* **Current AI Capabilities:**  [[Large]] Language Models (LLMs) like GPT-"
+   },
+   {
+    "max_val": 4453.2,
+    "text": " experiment to test for altruistic behavior among AI agents consisting of[[ large]] language models developed by the private company OpenAI."
+   }
+  ],
+  "url": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-16k/113"
+ },
+ "8103": {
+  "fid": 8103,
+  "description": "worked out, shut down, built a",
+  "pos_tokens": [
+   " staffers",
+   " ostensibly",
+   " (!)",
+   " apparently",
+   "apparently",
+   "Apparently",
+   " Apparently",
+   "(!)",
+   " inexplic",
+   " (!"
+  ],
+  "neg_tokens": [
+   " সবসময়",
+   " स्थिर",
+   " trapezium",
+   " sostenible",
+   " انسان",
+   "avour"
+  ],
+  "np_activations": [
+   {
+    "max_val": 653.99,
+    "text": " you. The radio crackles and the leading code breakers[[ have]][[ worked]][[ out]] the secret code[[ that]] disarms the bomb"
+   },
+   {
+    "max_val": 609.84,
+    "text": " to glorify war and misrepresent the battle.  They[[ later]][[ withdrew]][[ their]][[ objections]][[ after]] the[[ developers]][[ agreed]] to several[[ changes]]"
+   },
+   {
+    "max_val": 601.89,
+    "text": ". \n\nI’d been watching it for hours,[[ perched]][[ on]] a[[ stack]] of rusted pickle barrels,[[ nursing]]"
+   },
+   {
+    "max_val": 580.82,
+    "text": " of course):[[**]]  \"Recent, preliminary[[ studies]] (conduct[[ed]] entirely within my imagination) indicate a 1"
+   }
+  ],
+  "url": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-16k/8103"
+ }
+}

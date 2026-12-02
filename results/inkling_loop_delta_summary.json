@@ -1,0 +1,1295 @@
+{
+  "n_aligned_docs": 1200,
+  "n_total_anchors": 95977,
+  "ckpt_metrics": {
+    "L5": {
+      "ridge_lam": 10.0,
+      "val_mse": 12067.03522237742,
+      "n_active": 9311,
+      "median_r_within_all": 0.29227566719055176,
+      "median_r_within_QUniv": 0.47096776962280273,
+      "median_ap_pre_all": 0.19987189769744873,
+      "median_ap_pre_QUniv": 0.37099939584732056,
+      "median_f1_all": 0.2209944725036621,
+      "mean_l0": 66.67475891113281,
+      "spearman_vs_qwen": 0.7518191390307128,
+      "spearman_vs_llama": 0.728418777164455,
+      "per_domain_QUniv_r": {
+        "code": 0.4574,
+        "dialogue": 0.4595,
+        "encyclopedic": 0.4068,
+        "fiction": 0.3889,
+        "math": 0.448,
+        "multilingual": 0.339
+      }
+    },
+    "L17_P1": {
+      "ridge_lam": 1.0,
+      "val_mse": 11245.618715824094,
+      "n_active": 8730,
+      "median_r_within_all": 0.2756943106651306,
+      "median_r_within_QUniv": 0.46989426016807556,
+      "median_ap_pre_all": 0.18707264959812164,
+      "median_ap_pre_QUniv": 0.3692910969257355,
+      "median_f1_all": 0.22013959288597107,
+      "mean_l0": 66.56890106201172,
+      "spearman_vs_qwen": 0.6410098871146694,
+      "spearman_vs_llama": 0.6515457709369231,
+      "per_domain_QUniv_r": {
+        "code": 0.4293,
+        "dialogue": 0.4689,
+        "encyclopedic": 0.4094,
+        "fiction": 0.3842,
+        "math": 0.4326,
+        "multilingual": 0.3477
+      }
+    },
+    "L17_P2": {
+      "ridge_lam": 1.0,
+      "val_mse": 10633.56631868512,
+      "n_active": 8945,
+      "median_r_within_all": 0.34454345703125,
+      "median_r_within_QUniv": 0.5381562113761902,
+      "median_ap_pre_all": 0.2439190149307251,
+      "median_ap_pre_QUniv": 0.4325009882450104,
+      "median_f1_all": 0.2661290466785431,
+      "mean_l0": 58.00151062011719,
+      "spearman_vs_qwen": 0.6354923152760263,
+      "spearman_vs_llama": 0.6494431917804065,
+      "per_domain_QUniv_r": {
+        "code": 0.4838,
+        "dialogue": 0.5412,
+        "encyclopedic": 0.491,
+        "fiction": 0.476,
+        "math": 0.4934,
+        "multilingual": 0.4271
+      }
+    },
+    "L17_P3": {
+      "ridge_lam": 1.0,
+      "val_mse": 9942.380932741058,
+      "n_active": 9506,
+      "median_r_within_all": 0.43809619545936584,
+      "median_r_within_QUniv": 0.6216874718666077,
+      "median_ap_pre_all": 0.3255441188812256,
+      "median_ap_pre_QUniv": 0.5117769241333008,
+      "median_f1_all": 0.3261640667915344,
+      "mean_l0": 60.24131393432617,
+      "spearman_vs_qwen": 0.6636552775821122,
+      "spearman_vs_llama": 0.676317559617079,
+      "per_domain_QUniv_r": {
+        "code": 0.5438,
+        "dialogue": 0.5948,
+        "encyclopedic": 0.561,
+        "fiction": 0.5655,
+        "math": 0.5634,
+        "multilingual": 0.5116
+      }
+    },
+    "L22": {
+      "ridge_lam": 1.0,
+      "val_mse": 11662.56349643753,
+      "n_active": 8485,
+      "median_r_within_all": 0.2557404041290283,
+      "median_r_within_QUniv": 0.4466744661331177,
+      "median_ap_pre_all": 0.1725040078163147,
+      "median_ap_pre_QUniv": 0.3552241325378418,
+      "median_f1_all": 0.20253165066242218,
+      "mean_l0": 65.29070281982422,
+      "spearman_vs_qwen": 0.6300112750117612,
+      "spearman_vs_llama": 0.6823360535197492,
+      "per_domain_QUniv_r": {
+        "code": 0.3711,
+        "dialogue": 0.3985,
+        "encyclopedic": 0.3643,
+        "fiction": 0.4235,
+        "math": 0.4084,
+        "multilingual": 0.243
+      }
+    }
+  },
+  "shared_loop_geometry": {
+    "P1_to_L17_P2": {
+      "zs_r_all": 0.2843223214149475,
+      "refit_r_all": 0.34454345703125,
+      "retention_all": 0.8252146880535872,
+      "zs_r_QUniv": 0.4779592752456665,
+      "refit_r_QUniv": 0.5381562113761902,
+      "retention_QUniv": 0.8881422626776226
+    },
+    "P1_to_L17_P3": {
+      "zs_r_all": 0.1413145512342453,
+      "refit_r_all": 0.43809619545936584,
+      "retention_all": 0.3225651185718924,
+      "zs_r_QUniv": 0.343077689409256,
+      "refit_r_QUniv": 0.6216874718666077,
+      "retention_QUniv": 0.5518491282752894
+    }
+  },
+  "paraphrase_vs_foil": {
+    "mean_auroc_by_ckpt": {
+      "L5": 0.9222222222222222,
+      "L17_P1": 0.7888888888888889,
+      "L17_P2": 0.8,
+      "L17_P3": 0.8444444444444444,
+      "L22": 0.8111111111111111
+    },
+    "per_concept": [
+      {
+        "fid": 14883,
+        "concept": "mixing and stirring ingredients",
+        "aurocs": {
+          "L5": 1.0,
+          "L17_P1": 1.0,
+          "L17_P2": 1.0,
+          "L17_P3": 1.0,
+          "L22": 1.0
+        }
+      },
+      {
+        "fid": 497,
+        "concept": "afternoon and evening times",
+        "aurocs": {
+          "L5": 0.8889,
+          "L17_P1": 0.7778,
+          "L17_P2": 0.7778,
+          "L17_P3": 0.6667,
+          "L22": 0.6667
+        }
+      },
+      {
+        "fid": 1450,
+        "concept": "spatial positioning and relationships",
+        "aurocs": {
+          "L5": 1.0,
+          "L17_P1": 1.0,
+          "L17_P2": 0.8889,
+          "L17_P3": 1.0,
+          "L22": 0.7778
+        }
+      },
+      {
+        "fid": 6804,
+        "concept": "dollar amounts and monetary prices",
+        "aurocs": {
+          "L5": 1.0,
+          "L17_P1": 1.0,
+          "L17_P2": 1.0,
+          "L17_P3": 1.0,
+          "L22": 1.0
+        }
+      },
+      {
+        "fid": 10190,
+        "concept": "how-to / method explanation",
+        "aurocs": {
+          "L5": 0.7778,
+          "L17_P1": 0.7778,
+          "L17_P2": 0.6667,
+          "L17_P3": 0.6667,
+          "L22": 0.6667
+        }
+      },
+      {
+        "fid": 5534,
+        "concept": "potential for something to happen",
+        "aurocs": {
+          "L5": 1.0,
+          "L17_P1": 0.3333,
+          "L17_P2": 0.4444,
+          "L17_P3": 0.5556,
+          "L22": 0.4444
+        }
+      },
+      {
+        "fid": 4512,
+        "concept": "Spanish scientific study",
+        "aurocs": {
+          "L5": 1.0,
+          "L17_P1": 0.6667,
+          "L17_P2": 0.7778,
+          "L17_P3": 1.0,
+          "L22": 1.0
+        }
+      },
+      {
+        "fid": 1541,
+        "concept": "Python module imports",
+        "aurocs": {
+          "L5": 1.0,
+          "L17_P1": 1.0,
+          "L17_P2": 1.0,
+          "L17_P3": 1.0,
+          "L22": 1.0
+        }
+      },
+      {
+        "fid": 886,
+        "concept": "mathematical equality and operations",
+        "aurocs": {
+          "L5": 1.0,
+          "L17_P1": 1.0,
+          "L17_P2": 1.0,
+          "L17_P3": 1.0,
+          "L22": 1.0
+        }
+      },
+      {
+        "fid": 6452,
+        "concept": "introductions, explanations, conclusions",
+        "aurocs": {
+          "L5": 0.5556,
+          "L17_P1": 0.3333,
+          "L17_P2": 0.4444,
+          "L17_P3": 0.5556,
+          "L22": 0.5556
+        }
+      }
+    ]
+  },
+  "top_p3_gainers": [
+    {
+      "fid": 508,
+      "r_L5": 0.943,
+      "r_P1": 0.0,
+      "r_P2": 0.7342,
+      "r_P3": 0.7838,
+      "r_L22": 0.4133,
+      "gain_P3_minus_P1": 0.7838
+    },
+    {
+      "fid": 572,
+      "r_L5": 0.5881,
+      "r_P1": -0.0007,
+      "r_P2": 0.6156,
+      "r_P3": 0.7796,
+      "r_L22": 0.7309,
+      "gain_P3_minus_P1": 0.7803
+    },
+    {
+      "fid": 1566,
+      "r_L5": 0.0054,
+      "r_P1": 0.0152,
+      "r_P2": 0.409,
+      "r_P3": 0.7698,
+      "r_L22": 0.5139,
+      "gain_P3_minus_P1": 0.7545
+    },
+    {
+      "fid": 8148,
+      "r_L5": 0.5967,
+      "r_P1": 0.0208,
+      "r_P2": 0.5201,
+      "r_P3": 0.7693,
+      "r_L22": 0.6749,
+      "gain_P3_minus_P1": 0.7485
+    },
+    {
+      "fid": 8917,
+      "r_L5": 0.8103,
+      "r_P1": 0.1961,
+      "r_P2": 0.7254,
+      "r_P3": 0.8919,
+      "r_L22": 0.6982,
+      "gain_P3_minus_P1": 0.6957
+    },
+    {
+      "fid": 14149,
+      "r_L5": 0.8392,
+      "r_P1": 0.1543,
+      "r_P2": 0.5678,
+      "r_P3": 0.8318,
+      "r_L22": 0.3822,
+      "gain_P3_minus_P1": 0.6775
+    },
+    {
+      "fid": 152,
+      "r_L5": 0.8345,
+      "r_P1": 0.2116,
+      "r_P2": 0.7785,
+      "r_P3": 0.889,
+      "r_L22": 0.8485,
+      "gain_P3_minus_P1": 0.6775
+    },
+    {
+      "fid": 294,
+      "r_L5": 0.3874,
+      "r_P1": 0.1346,
+      "r_P2": 0.6815,
+      "r_P3": 0.7901,
+      "r_L22": 0.6426,
+      "gain_P3_minus_P1": 0.6555
+    },
+    {
+      "fid": 13632,
+      "r_L5": 0.6798,
+      "r_P1": 0.0823,
+      "r_P2": 0.5047,
+      "r_P3": 0.7369,
+      "r_L22": 0.4814,
+      "gain_P3_minus_P1": 0.6546
+    },
+    {
+      "fid": 352,
+      "r_L5": 0.8255,
+      "r_P1": 0.2574,
+      "r_P2": 0.7589,
+      "r_P3": 0.9036,
+      "r_L22": 0.8333,
+      "gain_P3_minus_P1": 0.6462
+    },
+    {
+      "fid": 336,
+      "r_L5": 0.7933,
+      "r_P1": 0.173,
+      "r_P2": 0.5569,
+      "r_P3": 0.8111,
+      "r_L22": 0.4114,
+      "gain_P3_minus_P1": 0.6381
+    },
+    {
+      "fid": 462,
+      "r_L5": 0.3879,
+      "r_P1": 0.1388,
+      "r_P2": 0.4025,
+      "r_P3": 0.7737,
+      "r_L22": 0.7089,
+      "gain_P3_minus_P1": 0.6349
+    },
+    {
+      "fid": 3183,
+      "r_L5": NaN,
+      "r_P1": 0.0836,
+      "r_P2": 0.5196,
+      "r_P3": 0.7169,
+      "r_L22": NaN,
+      "gain_P3_minus_P1": 0.6333
+    },
+    {
+      "fid": 438,
+      "r_L5": 0.6961,
+      "r_P1": 0.2179,
+      "r_P2": 0.6272,
+      "r_P3": 0.8288,
+      "r_L22": 0.7006,
+      "gain_P3_minus_P1": 0.6108
+    },
+    {
+      "fid": 5018,
+      "r_L5": 0.4773,
+      "r_P1": 0.0491,
+      "r_P2": 0.212,
+      "r_P3": 0.6595,
+      "r_L22": 0.2642,
+      "gain_P3_minus_P1": 0.6104
+    },
+    {
+      "fid": 1219,
+      "r_L5": 0.736,
+      "r_P1": 0.2174,
+      "r_P2": 0.4535,
+      "r_P3": 0.825,
+      "r_L22": 0.4879,
+      "gain_P3_minus_P1": 0.6077
+    },
+    {
+      "fid": 163,
+      "r_L5": 0.8848,
+      "r_P1": 0.1896,
+      "r_P2": 0.6735,
+      "r_P3": 0.7934,
+      "r_L22": 0.4752,
+      "gain_P3_minus_P1": 0.6038
+    },
+    {
+      "fid": 795,
+      "r_L5": 0.586,
+      "r_P1": 0.1408,
+      "r_P2": 0.5296,
+      "r_P3": 0.7415,
+      "r_L22": 0.3213,
+      "gain_P3_minus_P1": 0.6007
+    },
+    {
+      "fid": 13381,
+      "r_L5": 0.5088,
+      "r_P1": 0.2047,
+      "r_P2": 0.5499,
+      "r_P3": 0.7994,
+      "r_L22": 0.5319,
+      "gain_P3_minus_P1": 0.5947
+    },
+    {
+      "fid": 6923,
+      "r_L5": 0.595,
+      "r_P1": 0.1864,
+      "r_P2": 0.5297,
+      "r_P3": 0.773,
+      "r_L22": 0.724,
+      "gain_P3_minus_P1": 0.5867
+    },
+    {
+      "fid": 1561,
+      "r_L5": -0.0008,
+      "r_P1": 0.0725,
+      "r_P2": 0.3959,
+      "r_P3": 0.6537,
+      "r_L22": 0.3112,
+      "gain_P3_minus_P1": 0.5812
+    },
+    {
+      "fid": 15617,
+      "r_L5": 0.6146,
+      "r_P1": 0.1586,
+      "r_P2": 0.5256,
+      "r_P3": 0.7395,
+      "r_L22": 0.7196,
+      "gain_P3_minus_P1": 0.5809
+    },
+    {
+      "fid": 7468,
+      "r_L5": 0.0922,
+      "r_P1": -0.0036,
+      "r_P2": 0.2461,
+      "r_P3": 0.5682,
+      "r_L22": 0.0257,
+      "gain_P3_minus_P1": 0.5718
+    },
+    {
+      "fid": 6987,
+      "r_L5": 0.169,
+      "r_P1": 0.1422,
+      "r_P2": 0.4542,
+      "r_P3": 0.7058,
+      "r_L22": 0.6243,
+      "gain_P3_minus_P1": 0.5636
+    },
+    {
+      "fid": 167,
+      "r_L5": 0.6743,
+      "r_P1": 0.3398,
+      "r_P2": 0.7927,
+      "r_P3": 0.9023,
+      "r_L22": 0.3855,
+      "gain_P3_minus_P1": 0.5625
+    }
+  ],
+  "top_p1_early": [
+    {
+      "fid": 2441,
+      "r_L5": 0.6321,
+      "r_P1": 0.5603,
+      "r_P3": 0.2137,
+      "gain_P3_minus_P1": -0.3466
+    },
+    {
+      "fid": 5946,
+      "r_L5": 0.7749,
+      "r_P1": 0.2988,
+      "r_P3": -0.0092,
+      "gain_P3_minus_P1": -0.308
+    },
+    {
+      "fid": 2194,
+      "r_L5": 0.8331,
+      "r_P1": 0.5434,
+      "r_P3": 0.2703,
+      "gain_P3_minus_P1": -0.2732
+    },
+    {
+      "fid": 13008,
+      "r_L5": 0.8069,
+      "r_P1": 0.3118,
+      "r_P3": 0.071,
+      "gain_P3_minus_P1": -0.2408
+    },
+    {
+      "fid": 1417,
+      "r_L5": 0.8656,
+      "r_P1": 0.5151,
+      "r_P3": 0.2753,
+      "gain_P3_minus_P1": -0.2398
+    },
+    {
+      "fid": 742,
+      "r_L5": 0.2244,
+      "r_P1": 0.3955,
+      "r_P3": 0.1724,
+      "gain_P3_minus_P1": -0.2231
+    },
+    {
+      "fid": 5400,
+      "r_L5": 0.7157,
+      "r_P1": 0.419,
+      "r_P3": 0.1994,
+      "gain_P3_minus_P1": -0.2195
+    },
+    {
+      "fid": 7760,
+      "r_L5": NaN,
+      "r_P1": 0.4249,
+      "r_P3": 0.2231,
+      "gain_P3_minus_P1": -0.2017
+    },
+    {
+      "fid": 1703,
+      "r_L5": 0.7108,
+      "r_P1": 0.3306,
+      "r_P3": 0.1417,
+      "gain_P3_minus_P1": -0.1889
+    },
+    {
+      "fid": 2117,
+      "r_L5": 0.7625,
+      "r_P1": 0.3774,
+      "r_P3": 0.1895,
+      "gain_P3_minus_P1": -0.1879
+    },
+    {
+      "fid": 6909,
+      "r_L5": 0.9271,
+      "r_P1": 0.5427,
+      "r_P3": 0.3549,
+      "gain_P3_minus_P1": -0.1878
+    },
+    {
+      "fid": 14380,
+      "r_L5": 0.8497,
+      "r_P1": 0.5781,
+      "r_P3": 0.3936,
+      "gain_P3_minus_P1": -0.1845
+    },
+    {
+      "fid": 2795,
+      "r_L5": 0.7677,
+      "r_P1": 0.5826,
+      "r_P3": 0.4074,
+      "gain_P3_minus_P1": -0.1752
+    },
+    {
+      "fid": 6117,
+      "r_L5": 0.7436,
+      "r_P1": 0.2028,
+      "r_P3": 0.0278,
+      "gain_P3_minus_P1": -0.175
+    },
+    {
+      "fid": 3343,
+      "r_L5": 0.6731,
+      "r_P1": 0.2871,
+      "r_P3": 0.1122,
+      "gain_P3_minus_P1": -0.1749
+    },
+    {
+      "fid": 9112,
+      "r_L5": 0.8862,
+      "r_P1": 0.7956,
+      "r_P3": 0.6232,
+      "gain_P3_minus_P1": -0.1724
+    },
+    {
+      "fid": 1536,
+      "r_L5": 0.836,
+      "r_P1": 0.5592,
+      "r_P3": 0.389,
+      "gain_P3_minus_P1": -0.1701
+    },
+    {
+      "fid": 475,
+      "r_L5": 0.8858,
+      "r_P1": 0.7271,
+      "r_P3": 0.5589,
+      "gain_P3_minus_P1": -0.1682
+    },
+    {
+      "fid": 873,
+      "r_L5": 0.843,
+      "r_P1": 0.5302,
+      "r_P3": 0.3621,
+      "gain_P3_minus_P1": -0.1681
+    },
+    {
+      "fid": 2591,
+      "r_L5": 0.8806,
+      "r_P1": 0.5303,
+      "r_P3": 0.3629,
+      "gain_P3_minus_P1": -0.1674
+    }
+  ],
+  "gap_filler_r2": {
+    "Univ4k_only": {
+      "r2": 0.4868984701688236,
+      "nmse": 0.5131015298311764,
+      "mse": 1.0411851297688914
+    },
+    "Scratch_2k_k32": {
+      "r2": 0.5839509000879297,
+      "nmse": 0.4160490999120703,
+      "mse": 0.8442464325232243
+    },
+    "Scratch_6k_k64": {
+      "r2": 0.6313427989025472,
+      "nmse": 0.3686572010974528,
+      "mse": 0.7480788371283577
+    },
+    "Grafted_Univ4k_Plus_Delta2k": {
+      "r2": 0.5869047262521245,
+      "nmse": 0.41309527374787547,
+      "mse": 0.8382525313179524
+    },
+    "Delta2k_residual_explained_R2": {
+      "r2": 0.19415617150071096,
+      "nmse": 0.805843828499289,
+      "mse": 0.8382525313145384
+    }
+  },
+  "live_splice_kl_ce": {
+    "clean_ce": 1.5805419175765882,
+    "n_eval_tokens": 14234,
+    "arms": {
+      "Mean_Ablation": {
+        "ce": 6.561399120284179,
+        "delta_ce": 4.980857202707591,
+        "kl_from_clean": 5.012016644785373
+      },
+      "Univ4k_only": {
+        "ce": 2.7950902298057247,
+        "delta_ce": 1.2145483122291365,
+        "kl_from_clean": 1.2563190082326539
+      },
+      "Scratch_2k_k32": {
+        "ce": 2.3669078977519713,
+        "delta_ce": 0.7863659801753831,
+        "kl_from_clean": 0.8011641862168981
+      },
+      "Scratch_6k_k64": {
+        "ce": 2.115010923895086,
+        "delta_ce": 0.5344690063184978,
+        "kl_from_clean": 0.5454155290932472
+      },
+      "Grafted_Univ4k_Plus_Delta2k": {
+        "ce": 2.247377006227387,
+        "delta_ce": 0.6668350886507985,
+        "kl_from_clean": 0.695991266338246
+      }
+    }
+  },
+  "top_gap_filler_features": [
+    {
+      "delta_fid": 1110,
+      "energy": 17.6907,
+      "fire_rate": 0.3818,
+      "top_contexts": [
+        {
+          "domain": "dialogue",
+          "act": 30.428,
+          "ctx": "- categories (beginner, intermediate, advance, business,[[ etc]].)\\n- search bar\\n\\n2."
+        },
+        {
+          "domain": "fiction",
+          "act": 25.84,
+          "ctx": " My fic. It \u2019 s giving me this weird error.[[ Error]] number yadda-yadda-yadda"
+        },
+        {
+          "domain": "code",
+          "act": 25.222,
+          "ctx": ": \\n            print('1', end=[[\"]] \") \\n        print() \\n        \\n"
+        },
+        {
+          "domain": "multilingual",
+          "act": 24.302,
+          "ctx": " Elisabeth von Ulmann (Elisabeth Meyer-Runge; [[192]]9\u20132005), D\\n Karl"
+        },
+        {
+          "domain": "code",
+          "act": 23.709,
+          "ctx": "table(num):\\n    # Iterate over numbers[[ from]] 1 to 10\\n    for i"
+        }
+      ]
+    },
+    {
+      "delta_fid": 903,
+      "energy": 14.0405,
+      "fire_rate": 0.277,
+      "top_contexts": [
+        {
+          "domain": "multilingual",
+          "act": 38.907,
+          "ctx": " En: Kubitzki, K., Rohwer,[[ J]].G. & Bittrich, V."
+        },
+        {
+          "domain": "multilingual",
+          "act": 31.662,
+          "ctx": " Elemente steht es in der 4. Periode und der[[ ]]5. Hauptgruppe, bzw. 15"
+        },
+        {
+          "domain": "fiction",
+          "act": 31.608,
+          "ctx": "bled to, Taek, his first officer, \u201c They[[ \u2019]] re getting a lot more accurate, they used"
+        },
+        {
+          "domain": "fiction",
+          "act": 30.715,
+          "ctx": "ed to a bed or whatever.'' \\n \\n Dean [[smirk]]ed. `` Yeah, that's"
+        },
+        {
+          "domain": "multilingual",
+          "act": 29.878,
+          "ctx": "Amon avec qui elle forme un des couples de l'og[[do]]ade d'Hermopolis.\\n\\nElle"
+        }
+      ]
+    },
+    {
+      "delta_fid": 2042,
+      "energy": 5.3236,
+      "fire_rate": 0.239,
+      "top_contexts": [
+        {
+          "domain": "multilingual",
+          "act": 16.808,
+          "ctx": "historiographie occidentale, l'Antiquit\u00e9 pr\u00e9[[c\u00e8de]] le Moyen \u00c2ge qui pr\u00e9c\u00e8de lui"
+        },
+        {
+          "domain": "fiction",
+          "act": 15.36,
+          "ctx": "* to me,'' Erzabet pinched the[[ bridge]] of her nose with spidery fingers,"
+        },
+        {
+          "domain": "dialogue",
+          "act": 14.596,
+          "ctx": " and dangerous worlds?\\nWell, plenty of readers,[[ it]] seems, because the British girls\u2019 boarding"
+        },
+        {
+          "domain": "fiction",
+          "act": 14.528,
+          "ctx": "74 % of the data currently clogging the internet is[[ something]] called \u201c Hello Kitty: Friendship is"
+        },
+        {
+          "domain": "multilingual",
+          "act": 13.131,
+          "ctx": " tal como se usa en ingl\u00e9s moderno. Fue creado en [[196]]3 por el Comit\u00e9 Estadounidense de Est"
+        }
+      ]
+    },
+    {
+      "delta_fid": 680,
+      "energy": 2.8688,
+      "fire_rate": 0.1595,
+      "top_contexts": [
+        {
+          "domain": "code",
+          "act": 15.635,
+          "ctx": "cur = conn.cursor()\\n\\nsql = \"SELECT name[[ FROM]] sqlite_master WHERE type='table"
+        },
+        {
+          "domain": "dialogue",
+          "act": 13.766,
+          "ctx": "'s wins, losses, and ties.\\n3.[[ A]] sound system that plays sound effects when the player"
+        },
+        {
+          "domain": "dialogue",
+          "act": 13.328,
+          "ctx": " as his elder counterpart in GENIUS, Brian Grazer[[ and]] Ron Howard\u2019s new series premiering Tuesday"
+        },
+        {
+          "domain": "dialogue",
+          "act": 12.618,
+          "ctx": " tips for parents\" book in Spanish?\\nAssistant: \u00a1[[Por]] supuesto! Aqu\u00ed te proporciono algunos consejos"
+        },
+        {
+          "domain": "encyclopedic",
+          "act": 12.11,
+          "ctx": " and adolescence at the family property at Poleymieux[[-]]au-Mont-d'Or near Lyon"
+        }
+      ]
+    },
+    {
+      "delta_fid": 867,
+      "energy": 2.6739,
+      "fire_rate": 0.154,
+      "top_contexts": [
+        {
+          "domain": "dialogue",
+          "act": 14.729,
+          "ctx": " displayed on the screen at all times. The app should also[[ keep]] track of the player's current balance and"
+        },
+        {
+          "domain": "dialogue",
+          "act": 13.8,
+          "ctx": ", Siegel, J.H., & Bever[[sdorf]], D.Q. (2011)"
+        },
+        {
+          "domain": "dialogue",
+          "act": 13.609,
+          "ctx": ": \u00a1Por supuesto! Aqu\u00ed te proporciono algunos consejos[[ para]] lidiar con los berrinches de un"
+        },
+        {
+          "domain": "multilingual",
+          "act": 11.533,
+          "ctx": "), CZ\\n Ludwig Uhland (1787\u2013[[186]]2), D\\n Marie Ulfers ("
+        },
+        {
+          "domain": "dialogue",
+          "act": 10.745,
+          "ctx": ". The Amber Fort in Jaipur\\n9. The[[ Gateway]] of India in Mumbai\\n10. The"
+        }
+      ]
+    },
+    {
+      "delta_fid": 382,
+      "energy": 2.6046,
+      "fire_rate": 0.1604,
+      "top_contexts": [
+        {
+          "domain": "code",
+          "act": 15.287,
+          "ctx": " 0\\nfor table in tables:\\n    sql =[[ f]]\"SELECT COUNT(*) FROM {table"
+        },
+        {
+          "domain": "dialogue",
+          "act": 14.857,
+          "ctx": ", Siegel, J.H., & Bever[[sdorf]], D.Q. (2011)"
+        },
+        {
+          "domain": "math",
+          "act": 12.463,
+          "ctx": " shop and every sixth customer gets a free ice cream cone.[[ Con]]es cost $2 each. If he sold"
+        },
+        {
+          "domain": "code",
+          "act": 11.97,
+          "ctx": "\\n    # ...\\n    insurance_price = 0[[.]]00\\n\\n    # Return the calculated insurance price"
+        },
+        {
+          "domain": "code",
+          "act": 11.513,
+          "ctx": ")\\n        log_file.write(str([[self]].mark) + \": \" + str"
+        }
+      ]
+    },
+    {
+      "delta_fid": 500,
+      "energy": 2.4414,
+      "fire_rate": 0.1513,
+      "top_contexts": [
+        {
+          "domain": "multilingual",
+          "act": 16.656,
+          "ctx": "9\u20131699)\\nAnn Radcliffe (1764[[\u2013]]1823)\\nFritz J. Radd"
+        },
+        {
+          "domain": "dialogue",
+          "act": 13.295,
+          "ctx": " $500 Thousand. His first acting job was in a [[Jell]]-O Pudding Pops commercial opposite"
+        },
+        {
+          "domain": "code",
+          "act": 11.317,
+          "ctx": "html.parser\")\\n\\n# Find title\\ntitle =[[ html]].find('title')\\nprint"
+        },
+        {
+          "domain": "fiction",
+          "act": 11.115,
+          "ctx": " he held in a pouch around his neck. `` [[021]]339, a botanist. Or 021"
+        },
+        {
+          "domain": "code",
+          "act": 10.288,
+          "ctx": "\\n        if prime[p]:\\n           [[ prime]]_numbers.append(p)\\n\\n   "
+        }
+      ]
+    },
+    {
+      "delta_fid": 718,
+      "energy": 2.1984,
+      "fire_rate": 0.1447,
+      "top_contexts": [
+        {
+          "domain": "dialogue",
+          "act": 13.888,
+          "ctx": " are all incredible structures! I'm especially interested in[[ learning]] more about the Brihadeeswarar Temple"
+        },
+        {
+          "domain": "dialogue",
+          "act": 11.981,
+          "ctx": " often presents conflicting views on the topic, which can con[[fuse]]"
+        },
+        {
+          "domain": "encyclopedic",
+          "act": 11.107,
+          "ctx": " description of the metalloid in the West was written in [[154]]0 by Vannoccio Biringuccio"
+        },
+        {
+          "domain": "dialogue",
+          "act": 10.762,
+          "ctx": " campaigns with reporting tied to your social accounts from the office or[[ on]] our mobile app.\\nWatch for fresh topics"
+        },
+        {
+          "domain": "dialogue",
+          "act": 10.362,
+          "ctx": " budget. This may mean cutting out some features or functionalities[[ from]] the project plan.\\n\\n2. Resource allocation"
+        }
+      ]
+    },
+    {
+      "delta_fid": 838,
+      "energy": 1.9521,
+      "fire_rate": 0.1361,
+      "top_contexts": [
+        {
+          "domain": "code",
+          "act": 10.843,
+          "ctx": " = parsed_url.netloc\\n\\n# Get the path[[\\n]]path = parsed_url.path\\n\\n#"
+        },
+        {
+          "domain": "fiction",
+          "act": 10.516,
+          "ctx": " set the steak on the pan. \\n ________________________[[________]]________________________________ \\n \\n `` Allison"
+        },
+        {
+          "domain": "fiction",
+          "act": 10.492,
+          "ctx": " the glass and his angry arm waving sent tiny orb[[s]] of the green liquid onto uniform of the person"
+        },
+        {
+          "domain": "code",
+          "act": 10.466,
+          "ctx": " 0\\nfor table in tables:\\n    sql =[[ f]]\"SELECT COUNT(*) FROM {table"
+        },
+        {
+          "domain": "code",
+          "act": 9.848,
+          "ctx": "(str):\\n    words = str.split([[']] ')\\n    capitalized_words ="
+        }
+      ]
+    },
+    {
+      "delta_fid": 445,
+      "energy": 1.7997,
+      "fire_rate": 0.0676,
+      "top_contexts": [
+        {
+          "domain": "dialogue",
+          "act": 25.098,
+          "ctx": " is a Hindu temple in Thanjavur, [[Tamil]] Nadu, and was built in the "
+        },
+        {
+          "domain": "encyclopedic",
+          "act": 24.751,
+          "ctx": " Inc. is an American multinational technology company headquartered[[ in]] Cupertino, California. , Apple is the"
+        },
+        {
+          "domain": "encyclopedic",
+          "act": 20.778,
+          "ctx": " understanding of nature that modern physics accomplished in the first decades of[[ the]] twentieth century. His mass\u2013energy"
+        },
+        {
+          "domain": "multilingual",
+          "act": 19.216,
+          "ctx": "in Lara Croft in Lara Croft: [[Tomb]] Raider (2001) international bekannt"
+        },
+        {
+          "domain": "encyclopedic",
+          "act": 19.198,
+          "ctx": " voluntary muscles of the body. They include amyotrophic[[ lateral]] sclerosis (ALS), progressive bul"
+        }
+      ]
+    },
+    {
+      "delta_fid": 1072,
+      "energy": 1.7715,
+      "fire_rate": 0.0339,
+      "top_contexts": [
+        {
+          "domain": "multilingual",
+          "act": 23.641,
+          "ctx": "yme, wie sonst auch, ohne Punkte gebildet. Fol[[gende]] Liste von Abk\u00fcrzungen aus der"
+        },
+        {
+          "domain": "multilingual",
+          "act": 20.843,
+          "ctx": " Jolie Pitt.\\n\\nSie wurde mit der Darstellung[[ der]] Videospielheldin Lara Croft in"
+        },
+        {
+          "domain": "multilingual",
+          "act": 20.654,
+          "ctx": "4. Periode und der 5. Hauptgruppe,[[ bzw]]. 15.\u00a0IUPAC-"
+        },
+        {
+          "domain": "multilingual",
+          "act": 17.94,
+          "ctx": "-)Spie\u00dfglanz\u2018) und der Ordnungsz[[ahl]] 51. Im Periodensystem steht es"
+        }
+      ]
+    },
+    {
+      "delta_fid": 921,
+      "energy": 1.6889,
+      "fire_rate": 0.1079,
+      "top_contexts": [
+        {
+          "domain": "multilingual",
+          "act": 14.721,
+          "ctx": ".\u00a0R., mit idR abbreviert. Un[[ge]]achtet dessen werden Akronyme, wie sonst"
+        },
+        {
+          "domain": "math",
+          "act": 12.146,
+          "ctx": " shop and every sixth customer gets a free ice cream cone.[[ Con]]es cost $2 each. If he sold"
+        },
+        {
+          "domain": "fiction",
+          "act": 11.438,
+          "ctx": " the HomoSapiens had only discovered their FTL travel[[ ]]20 years ago. The Kantian \u2019 s"
+        },
+        {
+          "domain": "code",
+          "act": 11.021,
+          "ctx": ".translation import ugettext as _\\nfrom django[[.]]utils.encoding import force_unicode, smart"
+        },
+        {
+          "domain": "encyclopedic",
+          "act": 10.449,
+          "ctx": "An American in Paris is a jazz[[-]]influenced symphonic poem (or tone poem"
+        }
+      ]
+    },
+    {
+      "delta_fid": 826,
+      "energy": 1.6482,
+      "fire_rate": 0.1212,
+      "top_contexts": [
+        {
+          "domain": "code",
+          "act": 14.034,
+          "ctx": "\\nimport requests\\nimport bs4\\n\\nurl = '[[https]]://www.example.com'\\n"
+        },
+        {
+          "domain": "dialogue",
+          "act": 13.742,
+          "ctx": ". The Journal of Developmental and Physical Disabilities, [[23]] (3), 267-276."
+        },
+        {
+          "domain": "multilingual",
+          "act": 13.108,
+          "ctx": ", Rohwer, J.G. & Bittrich,[[ V]]. (Editores). The Families"
+        },
+        {
+          "domain": "code",
+          "act": 9.631,
+          "ctx": "])\\ndef minmax():\\n data = request[[.]]get_json()\\n nums = data["
+        },
+        {
+          "domain": "code",
+          "act": 9.566,
+          "ctx": "\\n\\n# Main Program \\nlist = [3, 4[[,]] 5, 6, 21,"
+        }
+      ]
+    },
+    {
+      "delta_fid": 1261,
+      "energy": 1.6141,
+      "fire_rate": 0.1118,
+      "top_contexts": [
+        {
+          "domain": "multilingual",
+          "act": 11.103,
+          "ctx": " () - \u30b9\u30bf\u30fc\u30fb\u30a6\u30a9\u30fc\u30ba\u306e\u30b9\u30d4[[\u30f3]]\u30aa\u30d5\u4f5c\u54c1\u7fa4\u3002\\n \u5927\u5b66\\n"
+        },
+        {
+          "domain": "dialogue",
+          "act": 9.973,
+          "ctx": " with Sara Lawrence\u2019s High Jinx. Carmen Reid[[\u2019]]s St Jude\u2019s series about "
+        },
+        {
+          "domain": "code",
+          "act": 9.901,
+          "ctx": ".\\n\"\"\"\\nWrite an algorithm to implement a trie[[ data]] structure in Python\\n\"\"\"\\n\\nclass Trie"
+        },
+        {
+          "domain": "encyclopedic",
+          "act": 9.845,
+          "ctx": " Koine Greek \u03b1\u03bc\u03ad\u03b8\u03c5\u03c3\u03c4\u03bf\u03c2 amethystos from[[ \u03b1]]- a-, \"not\" and \u03bc\u03b5"
+        },
+        {
+          "domain": "dialogue",
+          "act": 9.423,
+          "ctx": " The player's current hand and the dealer's[[ face]]-up card should be displayed on the screen"
+        }
+      ]
+    },
+    {
+      "delta_fid": 1365,
+      "energy": 1.5461,
+      "fire_rate": 0.1082,
+      "top_contexts": [
+        {
+          "domain": "dialogue",
+          "act": 11.933,
+          "ctx": " and dangerous worlds?\\nWell, plenty of readers,[[ it]] seems, because the British girls\u2019 boarding"
+        },
+        {
+          "domain": "fiction",
+          "act": 11.686,
+          "ctx": " laugh. \\n \\n `` Thanks, man. I know sometimes[[ public]] defenders get a hard rap, but you"
+        },
+        {
+          "domain": "dialogue",
+          "act": 11.176,
+          "ctx": "based practices and research to support its recommendations.\\nAssistant:[[ Executive]] Summary:\\n\\nThe proposal aims to introduce a"
+        },
+        {
+          "domain": "code",
+          "act": 11.005,
+          "ctx": "_string = capitalize_string(\"this is an[[ example]]\")\\nprint(capitalized_string"
+        },
+        {
+          "domain": "encyclopedic",
+          "act": 9.91,
+          "ctx": " have led to discoveries of various genes (e.g[[.]] SOD1) that are thought to be"
+        }
+      ]
+    },
+    {
+      "delta_fid": 711,
+      "energy": 1.4929,
+      "fire_rate": 0.0563,
+      "top_contexts": [
+        {
+          "domain": "code",
+          "act": 19.415,
+          "ctx": " words]\\n    return \" \".join(capitalized[[_]]words)\\n\\ncapitalized_string = "
+        },
+        {
+          "domain": "code",
+          "act": 19.199,
+          "ctx": " protocol)\\nprint('Domain name:', domain[[_]]name)\\nprint('Path:'"
+        },
+        {
+          "domain": "code",
+          "act": 18.483,
+          "ctx": ") FROM {table[0]};\"\\n   [[ cur]].execute(sql)\\n    count +="
+        },
+        {
+          "domain": "code",
+          "act": 18.079,
+          "ctx": ":\\n        return generate_password()\\n\\nprint([[generate]]_password())"
+        },
+        {
+          "domain": "code",
+          "act": 16.707,
+          "ctx": "7), 6)\\n\\n    def test_type[[(]]self):\\n        self.assert"
+        }
+      ]
+    },
+    {
+      "delta_fid": 1535,
+      "energy": 1.4602,
+      "fire_rate": 0.0378,
+      "top_contexts": [
+        {
+          "domain": "multilingual",
+          "act": 19.273,
+          "ctx": "ense de Est\u00e1ndares Nacionales, o ANSI)[[ como]] una evoluci\u00f3n de los conjuntos de c\u00f3digos utilizados entonces"
+        },
+        {
+          "domain": "dialogue",
+          "act": 17.546,
+          "ctx": ".\\nAssistant: Lo siento, soy una inteligencia artificial[[ y]] no tengo acceso al contenido del libro \"100"
+        }
+      ]
+    },
+    {
+      "delta_fid": 1504,
+      "energy": 1.4131,
+      "fire_rate": 0.0975,
+      "top_contexts": [
+        {
+          "domain": "multilingual",
+          "act": 16.141,
+          "ctx": " En: Kubitzki, K., Rohwer,[[ J]].G. & Bittrich, V."
+        },
+        {
+          "domain": "multilingual",
+          "act": 13.8,
+          "ctx": " sistema de clasificaci\u00f3n APG III (2009) y el[[ AP]]Web (2001 en adelante). Su"
+        },
+        {
+          "domain": "encyclopedic",
+          "act": 12.578,
+          "ctx": " In many areas of the world, the most common bacteria present[[ is]] methicillin-resistant Staphylococcus aure"
+        },
+        {
+          "domain": "encyclopedic",
+          "act": 10.849,
+          "ctx": " Theosophical Society.\\n\\nIn 1908, [[15]] years after his death, the Mills Commission"
+        },
+        {
+          "domain": "fiction",
+          "act": 10.316,
+          "ctx": " did n't expect was that President Ford would buy it[[ hook]], line, and sinker. To save"
+        }
+      ]
+    },
+    {
+      "delta_fid": 923,
+      "energy": 1.3614,
+      "fire_rate": 0.1013,
+      "top_contexts": [
+        {
+          "domain": "encyclopedic",
+          "act": 10.221,
+          "ctx": " Byzantines at the Battle of Manzikert, in[[ ]]1071, ushered in the "
+        },
+        {
+          "domain": "encyclopedic",
+          "act": 9.099,
+          "ctx": " in nature mainly as the sulfide mineral stibnite ([[Sb]]2S3). Antimony compounds"
+        },
+        {
+          "domain": "encyclopedic",
+          "act": 9.093,
+          "ctx": ": 168\\n\\nTelephones \u2013 mobile cellular: 110[[,]]200 (2006) (APUA PC"
+        },
+        {
+          "domain": "multilingual",
+          "act": 9.049,
+          "ctx": ". (Editores). The Families and Genera[[ of]] Vascular Plants. II. "
+        },
+        {
+          "domain": "math",
+          "act": 8.743,
+          "ctx": "s to replace his car.  He sold his $20[[,]]000 car for 80% of its value"
+        }
+      ]
+    },
+    {
+      "delta_fid": 172,
+      "energy": 1.314,
+      "fire_rate": 0.0631,
+      "top_contexts": [
+        {
+          "domain": "dialogue",
+          "act": 20.325,
+          "ctx": "It leaned to one side\\nBut folks still abide[[\\n]]To see it and take pics offhand"
+        },
+        {
+          "domain": "dialogue",
+          "act": 16.249,
+          "ctx": " any source to see what your fans and industry are saying.[[\\n]]Gain relevant feedback across your marketing, service,"
+        },
+        {
+          "domain": "code",
+          "act": 15.375,
+          "ctx": "    def search(self, word):\\n       [[ \"\"\"]]Searches if the given word is present in"
+        },
+        {
+          "domain": "dialogue",
+          "act": 13.897,
+          "ctx": "ar\u00eda m\u00e1s informaci\u00f3n o detalles espec\u00edficos para poder proporcionar un resumen.[[ \u00bf]]En qu\u00e9 \u00e1rea se enfocan los consejos"
+        }
+      ]
+    }
+  ],
+  "elapsed_min": 6.37
+}

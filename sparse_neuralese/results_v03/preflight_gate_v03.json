@@ -1,0 +1,54 @@
+{
+  "gate8": {
+    "gate_pass": true,
+    "finite_ok": true,
+    "gemma_empty_slot_rate": 0.01875,
+    "llama_empty_slot_rate": 0.01375,
+    "gemma_mean_nnz_per_slot": 62.741875,
+    "llama_mean_nnz_per_slot": 63.081875,
+    "same_slot_cosine_mean": 0.5918915271759033,
+    "wrong_slot_cosine_mean": 0.10957155376672745,
+    "cosine_advantage": {
+      "mean": 0.4823199979960918,
+      "ci_lo": 0.4703949999436736,
+      "ci_hi": 0.49246867016330365,
+      "p_two": 0.0,
+      "n": 200
+    },
+    "same_slot_jaccard_mean": 0.3823212038382586,
+    "wrong_slot_jaccard_mean": 0.058267012934485996,
+    "jaccard_advantage": {
+      "mean": 0.32405419090377263,
+      "ci_lo": 0.3155873951902367,
+      "ci_hi": 0.3318277137680396,
+      "p_two": 0.0,
+      "n": 200
+    }
+  },
+  "gate24": {
+    "gate_pass": true,
+    "finite_ok": true,
+    "gemma_empty_slot_rate": 0.03833333333333333,
+    "llama_empty_slot_rate": 0.034375,
+    "gemma_mean_nnz_per_slot": 61.3425,
+    "llama_mean_nnz_per_slot": 61.164375,
+    "same_slot_cosine_mean": 0.6370804309844971,
+    "wrong_slot_cosine_mean": 0.11007353663444519,
+    "cosine_advantage": {
+      "mean": 0.5270068849623203,
+      "ci_lo": 0.5158541387394071,
+      "ci_hi": 0.5364442232586444,
+      "p_two": 0.0,
+      "n": 200
+    },
+    "same_slot_jaccard_mean": 0.4166329192436842,
+    "wrong_slot_jaccard_mean": 0.05960681008754935,
+    "jaccard_advantage": {
+      "mean": 0.35702610915613475,
+      "ci_lo": 0.34901812887841277,
+      "ci_hi": 0.3641371334108712,
+      "p_two": 0.0,
+      "n": 200
+    }
+  }
+}

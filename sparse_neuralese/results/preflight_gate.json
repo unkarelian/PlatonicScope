@@ -1,0 +1,98 @@
+{
+  "upstream_refit_verify": {
+    "n_valid": 4276,
+    "median_r_within": 0.6633833646774292,
+    "mean_r_within": 0.6631675362586975,
+    "native_l0_sub": 43.691761511955725,
+    "hat_l0_sub": 42.1765166544847
+  },
+  "ridge_lam": 0.1,
+  "scales_gemma_meta": {
+    "global_fallback_scale": 392.61822509765625,
+    "n_supported": 4916,
+    "d": 4923
+  },
+  "scales_llama_meta": {
+    "global_fallback_scale": 184.91107177734375,
+    "n_supported": 4757,
+    "d": 4923
+  },
+  "dev_gate_Q_Universal": {
+    "gate_pass": true,
+    "finite_ok": true,
+    "gemma_empty_slot_rate": 0.01,
+    "llama_empty_slot_rate": 0.008125,
+    "gemma_mean_nnz_per_slot": 63.335625,
+    "llama_mean_nnz_per_slot": 63.3975,
+    "same_slot_cosine_mean": 0.5937202572822571,
+    "wrong_slot_cosine_mean": 0.11489467322826385,
+    "cosine_advantage": {
+      "mean": 0.4788255919516087,
+      "ci_lo": 0.4685119118243456,
+      "ci_hi": 0.48857188891246917,
+      "p_two": 0.0,
+      "n": 200
+    },
+    "same_slot_jaccard_mean": 0.3826473389750717,
+    "wrong_slot_jaccard_mean": 0.06168771077065048,
+    "jaccard_advantage": {
+      "mean": 0.32095962820442125,
+      "ci_lo": 0.3138719579843294,
+      "ci_hi": 0.3279300786679401,
+      "p_two": 0.0,
+      "n": 200
+    }
+  },
+  "dev_gate_H3_Univ625": {
+    "gate_pass": true,
+    "finite_ok": true,
+    "gemma_empty_slot_rate": 0.01,
+    "llama_empty_slot_rate": 0.00875,
+    "gemma_mean_nnz_per_slot": 40.423125,
+    "llama_mean_nnz_per_slot": 35.096875,
+    "same_slot_cosine_mean": 0.6651063561439514,
+    "wrong_slot_cosine_mean": 0.17231589555740356,
+    "cosine_advantage": {
+      "mean": 0.4927905151993036,
+      "ci_lo": 0.4804663853943348,
+      "ci_hi": 0.5048187592960894,
+      "p_two": 0.0,
+      "n": 200
+    },
+    "same_slot_jaccard_mean": 0.3958524608304469,
+    "wrong_slot_jaccard_mean": 0.1026276680304159,
+    "jaccard_advantage": {
+      "mean": 0.29322479280003094,
+      "ci_lo": 0.2826788159288201,
+      "ci_hi": 0.303347351477104,
+      "p_two": 0.0,
+      "n": 200
+    }
+  },
+  "dev_gate_H3_NonUniv625": {
+    "gate_pass": true,
+    "finite_ok": true,
+    "gemma_empty_slot_rate": 0.010625,
+    "llama_empty_slot_rate": 0.01125,
+    "gemma_mean_nnz_per_slot": 43.666875,
+    "llama_mean_nnz_per_slot": 31.163125,
+    "same_slot_cosine_mean": 0.353931725025177,
+    "wrong_slot_cosine_mean": 0.14113233983516693,
+    "cosine_advantage": {
+      "mean": 0.21279939699918032,
+      "ci_lo": 0.203264873043634,
+      "ci_hi": 0.2219384429389611,
+      "p_two": 0.0,
+      "n": 200
+    },
+    "same_slot_jaccard_mean": 0.18483292547263985,
+    "wrong_slot_jaccard_mean": 0.0758205808007067,
+    "jaccard_advantage": {
+      "mean": 0.10901234467193317,
+      "ci_lo": 0.10280786295124644,
+      "ci_hi": 0.11519167273775177,
+      "p_two": 0.0,
+      "n": 200
+    }
+  }
+}

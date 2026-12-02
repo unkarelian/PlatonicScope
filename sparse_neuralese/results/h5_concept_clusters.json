@@ -1,0 +1,938 @@
+{
+  "python_code": {
+    "description": "Python programming syntax, functions, imports, loops, or software code",
+    "n_verified": 90,
+    "top5": [
+      {
+        "local_idx": 204,
+        "fid": 228,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 3936.706298828125,
+        "score": 1.0084949506610195
+      },
+      {
+        "local_idx": 87,
+        "fid": 101,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 2221.631103515625,
+        "score": 1.0029528699481396
+      },
+      {
+        "local_idx": 169,
+        "fid": 192,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 2168.736572265625,
+        "score": 1.0031333096008024
+      },
+      {
+        "local_idx": 472,
+        "fid": 556,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 1928.9344482421875,
+        "score": 1.0041497807994428
+      },
+      {
+        "local_idx": 297,
+        "fid": 341,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 1733.6307373046875,
+        "score": 1.0045160875189523
+      }
+    ],
+    "full_cluster": [
+      {
+        "local_idx": 204,
+        "fid": 228,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 3936.706298828125,
+        "score": 1.0084949506610195
+      },
+      {
+        "local_idx": 87,
+        "fid": 101,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 2221.631103515625,
+        "score": 1.0029528699481396
+      },
+      {
+        "local_idx": 169,
+        "fid": 192,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 2168.736572265625,
+        "score": 1.0031333096008024
+      },
+      {
+        "local_idx": 472,
+        "fid": 556,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 1928.9344482421875,
+        "score": 1.0041497807994428
+      },
+      {
+        "local_idx": 297,
+        "fid": 341,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 1733.6307373046875,
+        "score": 1.0045160875189523
+      },
+      {
+        "local_idx": 236,
+        "fid": 269,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 1695.1590576171875,
+        "score": 1.0047667873002775
+      },
+      {
+        "local_idx": 123,
+        "fid": 142,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 1513.8851318359375,
+        "score": 1.0033399140120223
+      },
+      {
+        "local_idx": 13,
+        "fid": 15,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 1508.2108154296875,
+        "score": 1.0037384355109018
+      },
+      {
+        "local_idx": 182,
+        "fid": 205,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 1413.2120361328125,
+        "score": 1.0020957727585618
+      },
+      {
+        "local_idx": 489,
+        "fid": 574,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 1371.7132568359375,
+        "score": 1.0039210091340725
+      },
+      {
+        "local_idx": 737,
+        "fid": 868,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 1369.9373779296875,
+        "score": 1.0037890149217954
+      },
+      {
+        "local_idx": 110,
+        "fid": 127,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 1360.6004638671875,
+        "score": 1.0042946697212685
+      },
+      {
+        "local_idx": 4,
+        "fid": 4,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 1331.1649169921875,
+        "score": 1.003487802457811
+      },
+      {
+        "local_idx": 101,
+        "fid": 116,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 1185.071533203125,
+        "score": 1.0043618302683364
+      },
+      {
+        "local_idx": 70,
+        "fid": 81,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 1041.69580078125,
+        "score": 1.0040835519208706
+      },
+      {
+        "local_idx": 77,
+        "fid": 90,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 971.1041870117188,
+        "score": 1.0021400416681154
+      },
+      {
+        "local_idx": 762,
+        "fid": 898,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 962.104736328125,
+        "score": 1.0026883029894706
+      },
+      {
+        "local_idx": 157,
+        "fid": 180,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 870.4412231445312,
+        "score": 1.0049329513125902
+      },
+      {
+        "local_idx": 770,
+        "fid": 906,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 676.5845336914062,
+        "score": 1.0023454939663388
+      },
+      {
+        "local_idx": 2137,
+        "fid": 3451,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 567.2044067382812,
+        "score": 1.0078326896401464
+      }
+    ]
+  },
+  "money_finance": {
+    "description": "Money, dollar amounts, prices, revenue, stock markets, banking, or financial costs",
+    "n_verified": 27,
+    "top5": [
+      {
+        "local_idx": 461,
+        "fid": 544,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 1281.8978271484375,
+        "score": 1.003324909536118
+      },
+      {
+        "local_idx": 52,
+        "fid": 60,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 712.7240600585938,
+        "score": 1.003452019862917
+      },
+      {
+        "local_idx": 387,
+        "fid": 453,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 639.0162963867188,
+        "score": 1.001531522013966
+      },
+      {
+        "local_idx": 3055,
+        "fid": 7211,
+        "auroc_gemma": 0.9583333333333334,
+        "auroc_llama": 1.0,
+        "gap_llama": 95.19376373291016,
+        "score": 0.9609397970609443
+      },
+      {
+        "local_idx": 469,
+        "fid": 552,
+        "auroc_gemma": 0.9548611111111112,
+        "auroc_llama": 1.0,
+        "gap_llama": 926.416015625,
+        "score": 0.9576417760513732
+      }
+    ],
+    "full_cluster": [
+      {
+        "local_idx": 461,
+        "fid": 544,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 1281.8978271484375,
+        "score": 1.003324909536118
+      },
+      {
+        "local_idx": 52,
+        "fid": 60,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 712.7240600585938,
+        "score": 1.003452019862917
+      },
+      {
+        "local_idx": 387,
+        "fid": 453,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 639.0162963867188,
+        "score": 1.001531522013966
+      },
+      {
+        "local_idx": 3055,
+        "fid": 7211,
+        "auroc_gemma": 0.9583333333333334,
+        "auroc_llama": 1.0,
+        "gap_llama": 95.19376373291016,
+        "score": 0.9609397970609443
+      },
+      {
+        "local_idx": 469,
+        "fid": 552,
+        "auroc_gemma": 0.9548611111111112,
+        "auroc_llama": 1.0,
+        "gap_llama": 926.416015625,
+        "score": 0.9576417760513732
+      },
+      {
+        "local_idx": 130,
+        "fid": 149,
+        "auroc_gemma": 0.9166666666666666,
+        "auroc_llama": 1.0,
+        "gap_llama": 519.7642211914062,
+        "score": 0.920378816721657
+      },
+      {
+        "local_idx": 6,
+        "fid": 6,
+        "auroc_gemma": 0.9930555555555556,
+        "auroc_llama": 0.9930555555555556,
+        "gap_llama": 567.7700805664062,
+        "score": 0.9960831031173628
+      },
+      {
+        "local_idx": 964,
+        "fid": 1162,
+        "auroc_gemma": 0.9930555555555556,
+        "auroc_llama": 0.9930555555555556,
+        "gap_llama": 451.7597351074219,
+        "score": 0.9959038612930301
+      },
+      {
+        "local_idx": 20,
+        "fid": 22,
+        "auroc_gemma": 0.9861111111111112,
+        "auroc_llama": 0.9930555555555556,
+        "gap_llama": 1342.66357421875,
+        "score": 0.9893555089602238
+      },
+      {
+        "local_idx": 104,
+        "fid": 120,
+        "auroc_gemma": 0.9930555555555556,
+        "auroc_llama": 0.9791666666666666,
+        "gap_llama": 1329.5172119140625,
+        "score": 0.9821121200000658
+      },
+      {
+        "local_idx": 681,
+        "fid": 797,
+        "auroc_gemma": 0.9930555555555556,
+        "auroc_llama": 0.9791666666666666,
+        "gap_llama": 345.94781494140625,
+        "score": 0.9808008607688585
+      },
+      {
+        "local_idx": 248,
+        "fid": 284,
+        "auroc_gemma": 0.9583333333333334,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 908.5744018554688,
+        "score": 0.9609262142028268
+      },
+      {
+        "local_idx": 2971,
+        "fid": 6804,
+        "auroc_gemma": 0.9583333333333334,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 477.7130432128906,
+        "score": 0.9610523589468389
+      },
+      {
+        "local_idx": 2421,
+        "fid": 4328,
+        "auroc_gemma": 0.9583333333333334,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 330.0520935058594,
+        "score": 0.9609895300036648
+      },
+      {
+        "local_idx": 2657,
+        "fid": 5303,
+        "auroc_gemma": 0.9583333333333334,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 278.56683349609375,
+        "score": 0.9602076127234175
+      },
+      {
+        "local_idx": 3651,
+        "fid": 10753,
+        "auroc_gemma": 0.9583333333333334,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 239.45042419433594,
+        "score": 0.9606254415173625
+      },
+      {
+        "local_idx": 900,
+        "fid": 1080,
+        "auroc_gemma": 0.9583333333333334,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 235.8302001953125,
+        "score": 0.9607947783941286
+      },
+      {
+        "local_idx": 1361,
+        "fid": 1752,
+        "auroc_gemma": 0.9930555555555556,
+        "auroc_llama": 0.9479166666666666,
+        "gap_llama": 220.98004150390625,
+        "score": 0.9498540374678492
+      },
+      {
+        "local_idx": 0,
+        "fid": 0,
+        "auroc_gemma": 0.9791666666666666,
+        "auroc_llama": 0.9236111111111112,
+        "gap_llama": 1170.6368408203125,
+        "score": 0.9285072770216221
+      },
+      {
+        "local_idx": 4097,
+        "fid": 14302,
+        "auroc_gemma": 0.9791666666666666,
+        "auroc_llama": 0.9201388888888888,
+        "gap_llama": 228.976318359375,
+        "score": 0.9225327926960581
+      }
+    ]
+  },
+  "sports_athletics": {
+    "description": "Sports, athletic competitions, tournaments, players, teams, scores, or championships",
+    "n_verified": 7,
+    "top5": [
+      {
+        "local_idx": 833,
+        "fid": 986,
+        "auroc_gemma": 0.9583333333333334,
+        "auroc_llama": 1.0,
+        "gap_llama": 388.2130126953125,
+        "score": 0.9603978568126682
+      },
+      {
+        "local_idx": 1084,
+        "fid": 1314,
+        "auroc_gemma": 0.9583333333333334,
+        "auroc_llama": 1.0,
+        "gap_llama": 286.0281066894531,
+        "score": 0.961658249284263
+      },
+      {
+        "local_idx": 1061,
+        "fid": 1280,
+        "auroc_gemma": 0.8611111111111112,
+        "auroc_llama": 0.9375,
+        "gap_llama": 261.23779296875,
+        "score": 0.8635214977842992
+      },
+      {
+        "local_idx": 104,
+        "fid": 120,
+        "auroc_gemma": 0.9166666666666666,
+        "auroc_llama": 0.9166666666666666,
+        "gap_llama": 1064.8907470703125,
+        "score": 0.918346149529216
+      },
+      {
+        "local_idx": 432,
+        "fid": 506,
+        "auroc_gemma": 0.8888888888888888,
+        "auroc_llama": 0.9027777777777778,
+        "gap_llama": 394.27972412109375,
+        "score": 0.8901796282896168
+      }
+    ],
+    "full_cluster": [
+      {
+        "local_idx": 833,
+        "fid": 986,
+        "auroc_gemma": 0.9583333333333334,
+        "auroc_llama": 1.0,
+        "gap_llama": 388.2130126953125,
+        "score": 0.9603978568126682
+      },
+      {
+        "local_idx": 1084,
+        "fid": 1314,
+        "auroc_gemma": 0.9583333333333334,
+        "auroc_llama": 1.0,
+        "gap_llama": 286.0281066894531,
+        "score": 0.961658249284263
+      },
+      {
+        "local_idx": 1061,
+        "fid": 1280,
+        "auroc_gemma": 0.8611111111111112,
+        "auroc_llama": 0.9375,
+        "gap_llama": 261.23779296875,
+        "score": 0.8635214977842992
+      },
+      {
+        "local_idx": 104,
+        "fid": 120,
+        "auroc_gemma": 0.9166666666666666,
+        "auroc_llama": 0.9166666666666666,
+        "gap_llama": 1064.8907470703125,
+        "score": 0.918346149529216
+      },
+      {
+        "local_idx": 432,
+        "fid": 506,
+        "auroc_gemma": 0.8888888888888888,
+        "auroc_llama": 0.9027777777777778,
+        "gap_llama": 394.27972412109375,
+        "score": 0.8901796282896168
+      },
+      {
+        "local_idx": 681,
+        "fid": 797,
+        "auroc_gemma": 0.875,
+        "auroc_llama": 0.8958333333333334,
+        "gap_llama": 315.75286865234375,
+        "score": 0.8763904003744434
+      },
+      {
+        "local_idx": 0,
+        "fid": 0,
+        "auroc_gemma": 0.9166666666666666,
+        "auroc_llama": 0.875,
+        "gap_llama": 516.0831909179688,
+        "score": 0.8764084587912251
+      }
+    ]
+  },
+  "medicine_biology": {
+    "description": "Medicine, biology, diseases, cells, anatomy, clinical treatment, or living organisms",
+    "n_verified": 6,
+    "top5": [
+      {
+        "local_idx": 318,
+        "fid": 365,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 432.8219299316406,
+        "score": 0.9600740151464804
+      },
+      {
+        "local_idx": 1521,
+        "fid": 2011,
+        "auroc_gemma": 0.9861111111111112,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 181.92828369140625,
+        "score": 0.960279522803588
+      },
+      {
+        "local_idx": 37,
+        "fid": 40,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 0.9444444444444444,
+        "gap_llama": 501.3165283203125,
+        "score": 0.9475499852362929
+      },
+      {
+        "local_idx": 1584,
+        "fid": 2123,
+        "auroc_gemma": 0.8576388888888888,
+        "auroc_llama": 0.9375,
+        "gap_llama": 139.13153076171875,
+        "score": 0.8599073411931696
+      },
+      {
+        "local_idx": 796,
+        "fid": 938,
+        "auroc_gemma": 0.9791666666666666,
+        "auroc_llama": 0.9027777777777778,
+        "gap_llama": 305.8692932128906,
+        "score": 0.9044299554177101
+      }
+    ],
+    "full_cluster": [
+      {
+        "local_idx": 318,
+        "fid": 365,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 432.8219299316406,
+        "score": 0.9600740151464804
+      },
+      {
+        "local_idx": 1521,
+        "fid": 2011,
+        "auroc_gemma": 0.9861111111111112,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 181.92828369140625,
+        "score": 0.960279522803588
+      },
+      {
+        "local_idx": 37,
+        "fid": 40,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 0.9444444444444444,
+        "gap_llama": 501.3165283203125,
+        "score": 0.9475499852362929
+      },
+      {
+        "local_idx": 1584,
+        "fid": 2123,
+        "auroc_gemma": 0.8576388888888888,
+        "auroc_llama": 0.9375,
+        "gap_llama": 139.13153076171875,
+        "score": 0.8599073411931696
+      },
+      {
+        "local_idx": 796,
+        "fid": 938,
+        "auroc_gemma": 0.9791666666666666,
+        "auroc_llama": 0.9027777777777778,
+        "gap_llama": 305.8692932128906,
+        "score": 0.9044299554177101
+      },
+      {
+        "local_idx": 635,
+        "fid": 745,
+        "auroc_gemma": 0.9513888888888888,
+        "auroc_llama": 0.8611111111111112,
+        "gap_llama": 192.36973571777344,
+        "score": 0.8626653250332187
+      }
+    ]
+  },
+  "politics_law": {
+    "description": "Politics, government, elections, legislation, courts, presidents, treaties, or law",
+    "n_verified": 8,
+    "top5": [
+      {
+        "local_idx": 1076,
+        "fid": 1302,
+        "auroc_gemma": 0.9097222222222222,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 186.41612243652344,
+        "score": 0.9117614274124366
+      },
+      {
+        "local_idx": 702,
+        "fid": 823,
+        "auroc_gemma": 0.8958333333333334,
+        "auroc_llama": 0.9409722222222222,
+        "gap_llama": 261.16998291015625,
+        "score": 0.8976187073374204
+      },
+      {
+        "local_idx": 758,
+        "fid": 894,
+        "auroc_gemma": 0.8819444444444444,
+        "auroc_llama": 0.9236111111111112,
+        "gap_llama": 225.3633270263672,
+        "score": 0.8854505113155449
+      },
+      {
+        "local_idx": 689,
+        "fid": 806,
+        "auroc_gemma": 0.9583333333333334,
+        "auroc_llama": 0.9166666666666666,
+        "gap_llama": 330.5982360839844,
+        "score": 0.9181450133676828
+      },
+      {
+        "local_idx": 1492,
+        "fid": 1962,
+        "auroc_gemma": 0.875,
+        "auroc_llama": 0.9166666666666666,
+        "gap_llama": 147.62686157226562,
+        "score": 0.8766179924440859
+      }
+    ],
+    "full_cluster": [
+      {
+        "local_idx": 1076,
+        "fid": 1302,
+        "auroc_gemma": 0.9097222222222222,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 186.41612243652344,
+        "score": 0.9117614274124366
+      },
+      {
+        "local_idx": 702,
+        "fid": 823,
+        "auroc_gemma": 0.8958333333333334,
+        "auroc_llama": 0.9409722222222222,
+        "gap_llama": 261.16998291015625,
+        "score": 0.8976187073374204
+      },
+      {
+        "local_idx": 758,
+        "fid": 894,
+        "auroc_gemma": 0.8819444444444444,
+        "auroc_llama": 0.9236111111111112,
+        "gap_llama": 225.3633270263672,
+        "score": 0.8854505113155449
+      },
+      {
+        "local_idx": 689,
+        "fid": 806,
+        "auroc_gemma": 0.9583333333333334,
+        "auroc_llama": 0.9166666666666666,
+        "gap_llama": 330.5982360839844,
+        "score": 0.9181450133676828
+      },
+      {
+        "local_idx": 1492,
+        "fid": 1962,
+        "auroc_gemma": 0.875,
+        "auroc_llama": 0.9166666666666666,
+        "gap_llama": 147.62686157226562,
+        "score": 0.8766179924440859
+      },
+      {
+        "local_idx": 25,
+        "fid": 27,
+        "auroc_gemma": 0.9722222222222222,
+        "auroc_llama": 0.875,
+        "gap_llama": 253.10116577148438,
+        "score": 0.876454299213101
+      },
+      {
+        "local_idx": 331,
+        "fid": 381,
+        "auroc_gemma": 0.9166666666666666,
+        "auroc_llama": 0.875,
+        "gap_llama": 277.1474304199219,
+        "score": 0.8762512376917987
+      },
+      {
+        "local_idx": 171,
+        "fid": 194,
+        "auroc_gemma": 0.8506944444444444,
+        "auroc_llama": 0.8680555555555556,
+        "gap_llama": 404.0864562988281,
+        "score": 0.8516166182836644
+      }
+    ]
+  },
+  "food_cooking": {
+    "description": "Food, cooking, recipes, ingredients, baking, restaurants, or culinary preparation",
+    "n_verified": 27,
+    "top5": [
+      {
+        "local_idx": 613,
+        "fid": 721,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 895.5858764648438,
+        "score": 1.0027518219948408
+      },
+      {
+        "local_idx": 1205,
+        "fid": 1482,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 821.8147583007812,
+        "score": 1.003395258038517
+      },
+      {
+        "local_idx": 170,
+        "fid": 193,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 814.7763061523438,
+        "score": 1.0041291601455613
+      },
+      {
+        "local_idx": 1402,
+        "fid": 1815,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 498.6847229003906,
+        "score": 1.0041754216649508
+      },
+      {
+        "local_idx": 1087,
+        "fid": 1318,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 453.750244140625,
+        "score": 1.0073986826940486
+      }
+    ],
+    "full_cluster": [
+      {
+        "local_idx": 613,
+        "fid": 721,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 895.5858764648438,
+        "score": 1.0027518219948408
+      },
+      {
+        "local_idx": 1205,
+        "fid": 1482,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 821.8147583007812,
+        "score": 1.003395258038517
+      },
+      {
+        "local_idx": 170,
+        "fid": 193,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 814.7763061523438,
+        "score": 1.0041291601455613
+      },
+      {
+        "local_idx": 1402,
+        "fid": 1815,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 498.6847229003906,
+        "score": 1.0041754216649508
+      },
+      {
+        "local_idx": 1087,
+        "fid": 1318,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 1.0,
+        "gap_llama": 453.750244140625,
+        "score": 1.0073986826940486
+      },
+      {
+        "local_idx": 53,
+        "fid": 61,
+        "auroc_gemma": 0.9861111111111112,
+        "auroc_llama": 1.0,
+        "gap_llama": 928.2557983398438,
+        "score": 0.988471947066812
+      },
+      {
+        "local_idx": 24,
+        "fid": 26,
+        "auroc_gemma": 0.9722222222222222,
+        "auroc_llama": 1.0,
+        "gap_llama": 796.6478881835938,
+        "score": 0.974760860207483
+      },
+      {
+        "local_idx": 3327,
+        "fid": 8593,
+        "auroc_gemma": 0.9583333333333334,
+        "auroc_llama": 1.0,
+        "gap_llama": 173.12940979003906,
+        "score": 0.962509047582245
+      },
+      {
+        "local_idx": 3940,
+        "fid": 12929,
+        "auroc_gemma": 0.9548611111111112,
+        "auroc_llama": 1.0,
+        "gap_llama": 304.3583679199219,
+        "score": 0.9593370277162557
+      },
+      {
+        "local_idx": 1000,
+        "fid": 1206,
+        "auroc_gemma": 0.9340277777777778,
+        "auroc_llama": 1.0,
+        "gap_llama": 363.8493347167969,
+        "score": 0.9363663020062046
+      },
+      {
+        "local_idx": 4156,
+        "fid": 14883,
+        "auroc_gemma": 0.9166666666666666,
+        "auroc_llama": 1.0,
+        "gap_llama": 398.4024963378906,
+        "score": 0.9194682226368271
+      },
+      {
+        "local_idx": 3456,
+        "fid": 9384,
+        "auroc_gemma": 1.0,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 403.7695007324219,
+        "score": 0.9605091009733194
+      },
+      {
+        "local_idx": 3995,
+        "fid": 13406,
+        "auroc_gemma": 0.9861111111111112,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 197.2081298828125,
+        "score": 0.9604787242866325
+      },
+      {
+        "local_idx": 2249,
+        "fid": 3739,
+        "auroc_gemma": 0.9583333333333334,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 281.6039123535156,
+        "score": 0.960111454645312
+      },
+      {
+        "local_idx": 3710,
+        "fid": 11233,
+        "auroc_gemma": 0.9583333333333334,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 229.0000457763672,
+        "score": 0.960991189269198
+      },
+      {
+        "local_idx": 1199,
+        "fid": 1475,
+        "auroc_gemma": 0.9513888888888888,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 222.09703063964844,
+        "score": 0.9534474405788935
+      },
+      {
+        "local_idx": 3915,
+        "fid": 12782,
+        "auroc_gemma": 0.9166666666666666,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 217.2493133544922,
+        "score": 0.9185590035114133
+      },
+      {
+        "local_idx": 1281,
+        "fid": 1596,
+        "auroc_gemma": 0.9166666666666666,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 164.5765380859375,
+        "score": 0.919129573398559
+      },
+      {
+        "local_idx": 2199,
+        "fid": 3609,
+        "auroc_gemma": 0.875,
+        "auroc_llama": 0.9583333333333334,
+        "gap_llama": 456.6788024902344,
+        "score": 0.8767417192266552
+      },
+      {
+        "local_idx": 1046,
+        "fid": 1263,
+        "auroc_gemma": 0.9097222222222222,
+        "auroc_llama": 0.9548611111111112,
+        "gap_llama": 331.75592041015625,
+        "score": 0.9120646026078119
+      }
+    ]
+  }
+}

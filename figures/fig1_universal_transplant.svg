@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 410" width="980" height="410" style="background:#ffffff;font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<text x="24" y="30" font-size="16" font-weight="700" fill="#111827">Figure 1. Cross-Family Universal SAE Transplant &amp; Semantic Paraphrase Gate</text>
+<text x="24" y="48" font-size="11.5" fill="#4b5563">Frozen Gemma Scope 2 (L22, 16k JumpReLU, 8,081 active features) mapped via closed-form translators onto four target models</text>
+<text x="56" y="72" font-size="13" font-weight="600" fill="#111827">A. Translator Comparison (Median r_within)</text>
+<line x1="56" y1="344.0" x2="466" y2="344.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="348.0" font-size="10.5" fill="#6b7280" text-anchor="end">0.0</text>
+<line x1="56" y1="271.8" x2="466" y2="271.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="275.8" font-size="10.5" fill="#6b7280" text-anchor="end">0.2</text>
+<line x1="56" y1="199.6" x2="466" y2="199.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="203.6" font-size="10.5" fill="#6b7280" text-anchor="end">0.4</text>
+<line x1="56" y1="127.3" x2="466" y2="127.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="131.3" font-size="10.5" fill="#6b7280" text-anchor="end">0.6</text>
+<line x1="56" y1="91.2" x2="466" y2="91.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="95.2" font-size="10.5" fill="#6b7280" text-anchor="end">0.7</text>
+<line x1="56" y1="84" x2="56" y2="344" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="56" y1="344" x2="466" y2="344" stroke="#9ca3af" stroke-width="1.2"/>
+<rect x="75.3" y="138.5" width="30" height="205.5" rx="3" fill="#94a3b8"/>
+<text x="90.3" y="133.5" font-size="10" font-weight="600" fill="#94a3b8" text-anchor="middle">0.569</text>
+<rect x="109.3" y="116.9" width="30" height="227.1" rx="3" fill="#2563eb"/>
+<text x="124.3" y="111.9" font-size="10" font-weight="600" fill="#2563eb" text-anchor="middle">0.629</text>
+<rect x="143.3" y="116.1" width="30" height="227.9" rx="3" fill="#0f766e"/>
+<text x="158.3" y="111.1" font-size="10" font-weight="600" fill="#0f766e" text-anchor="middle">0.631</text>
+<text x="124.3" y="360" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Gemma-3-12B</text>
+<text x="124.3" y="374" font-size="10" fill="#6b7280" text-anchor="middle">(Cross-Scale)</text>
+<rect x="212.0" y="155.1" width="30" height="188.9" rx="3" fill="#94a3b8"/>
+<text x="227.0" y="150.1" font-size="10" font-weight="600" fill="#94a3b8" text-anchor="middle">0.523</text>
+<rect x="246.0" y="136.4" width="30" height="207.6" rx="3" fill="#2563eb"/>
+<text x="261.0" y="131.4" font-size="10" font-weight="600" fill="#2563eb" text-anchor="middle">0.575</text>
+<rect x="280.0" y="134.6" width="30" height="209.4" rx="3" fill="#0f766e"/>
+<text x="295.0" y="129.6" font-size="10" font-weight="600" fill="#0f766e" text-anchor="middle">0.580</text>
+<text x="261.0" y="360" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Qwen2.5-7B</text>
+<text x="261.0" y="374" font-size="10" fill="#6b7280" text-anchor="middle">(Cross-Family)</text>
+<rect x="348.7" y="175.0" width="30" height="169.0" rx="3" fill="#94a3b8"/>
+<text x="363.7" y="170.0" font-size="10" font-weight="600" fill="#94a3b8" text-anchor="middle">0.468</text>
+<rect x="382.7" y="154.8" width="30" height="189.2" rx="3" fill="#2563eb"/>
+<text x="397.7" y="149.8" font-size="10" font-weight="600" fill="#2563eb" text-anchor="middle">0.524</text>
+<rect x="416.7" y="153.3" width="30" height="190.7" rx="3" fill="#0f766e"/>
+<text x="431.7" y="148.3" font-size="10" font-weight="600" fill="#0f766e" text-anchor="middle">0.528</text>
+<text x="397.7" y="360" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Llama-3.1-8B</text>
+<text x="397.7" y="374" font-size="10" fill="#6b7280" text-anchor="middle">(Cross-Family)</text>
+<rect x="56" y="384" width="10" height="10" rx="2" fill="#94a3b8"/>
+<text x="70" y="393" font-size="10.2" fill="#374151">M1_FullOrtho (Atlas)</text>
+<rect x="196" y="384" width="10" height="10" rx="2" fill="#2563eb"/>
+<text x="210" y="393" font-size="10.2" fill="#374151">M3_Ridge (Closed-Form)</text>
+<rect x="336" y="384" width="10" height="10" rx="2" fill="#0f766e"/>
+<text x="350" y="393" font-size="10.2" fill="#374151">M4_ResMLP (Nonlinear)</text>
+<text x="530" y="72" font-size="13" font-weight="600" fill="#111827">B. Adversarial Paraphrase vs. Surface-Foil AUROC</text>
+<line x1="678.0" y1="84" x2="678.0" y2="324" stroke="#e5e7eb" stroke-width="1"/>
+<text x="678.0" y="340" font-size="10.5" fill="#6b7280" text-anchor="middle">0.00</text>
+<line x1="743.0" y1="84" x2="743.0" y2="324" stroke="#e5e7eb" stroke-width="1"/>
+<text x="743.0" y="340" font-size="10.5" fill="#6b7280" text-anchor="middle">0.25</text>
+<line x1="808.0" y1="84" x2="808.0" y2="324" stroke="#e5e7eb" stroke-width="1"/>
+<text x="808.0" y="340" font-size="10.5" fill="#6b7280" text-anchor="middle">0.50</text>
+<line x1="873.0" y1="84" x2="873.0" y2="324" stroke="#e5e7eb" stroke-width="1"/>
+<text x="873.0" y="340" font-size="10.5" fill="#6b7280" text-anchor="middle">0.75</text>
+<line x1="938.0" y1="84" x2="938.0" y2="324" stroke="#e5e7eb" stroke-width="1"/>
+<text x="938.0" y="340" font-size="10.5" fill="#6b7280" text-anchor="middle">1.00</text>
+<line x1="808.0" y1="84" x2="808.0" y2="324" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="811.0" y="95" font-size="9.5" fill="#dc2626">chance (0.50)</text>
+<text x="672" y="119.0" font-size="11" font-weight="600" fill="#1f2937" text-anchor="end">Gemma-3-4B (Native)</text>
+<rect x="678" y="105.0" width="213.8" height="22" rx="4" fill="#475569"/>
+<text x="885.8" y="120.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="end">0.822</text>
+<text x="672" y="164.0" font-size="11" font-weight="600" fill="#1f2937" text-anchor="end">Qwen2.5-7B (Ridge)</text>
+<rect x="678" y="150.0" width="228.2" height="22" rx="4" fill="#2563eb"/>
+<text x="900.2" y="165.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="end">0.878</text>
+<text x="672" y="209.0" font-size="11" font-weight="600" fill="#1f2937" text-anchor="end">Llama-3.1-8B (Ridge)</text>
+<rect x="678" y="195.0" width="208.0" height="22" rx="4" fill="#7c3aed"/>
+<text x="880.0" y="210.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="end">0.800</text>
+<text x="672" y="254.0" font-size="11" font-weight="600" fill="#1f2937" text-anchor="end">Inkling-2-Mini L5 (MoE)</text>
+<rect x="678" y="240.0" width="239.8" height="22" rx="4" fill="#059669"/>
+<text x="911.8" y="255.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="end">0.922</text>
+<text x="672" y="299.0" font-size="11" font-weight="600" fill="#1f2937" text-anchor="end">Inkling-2-Mini L17 P3</text>
+<rect x="678" y="285.0" width="219.6" height="22" rx="4" fill="#0d9488"/>
+<text x="891.6" y="300.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="end">0.844</text>
+<text x="530" y="388" font-size="10.5" fill="#4b5563">10 token-disjoint semantic concepts (3 paraphrases vs. 3 word-overlap foils each). Cross-fold ρ(Qwen, Llama) = 0.731/0.728 (full 0.910).</text>
+</svg>

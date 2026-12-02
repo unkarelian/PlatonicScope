@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+platonic_scope_results.zip
+check_hem1.py
+check_inkling_load.py
+check_inkling_readme.py
+inspect_inkling.py
+launch_inkling_neu1.py
+sanity_gen_inkling.py
+setup_inkling.py
+smoke_inkling.py
+verify_inkling_env.py
+*.log

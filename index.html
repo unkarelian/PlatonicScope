@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlatonicScope — Universal SAE Transplantation Across Families, Looped MoEs, Residual Gap-Fillers &amp; Sparse Neuralese</title>
+<style>
+  :root { --fg:#111827; --muted:#4b5563; --border:#e5e7eb; --accent:#1d4ed8; --bg:#ffffff; --card:#f9fafb; }
+  body { font-family: Georgia, 'Times New Roman', serif; color:var(--fg); background:var(--bg); margin:0; line-height:1.68; }
+  .wrap { max-width:960px; margin:0 auto; padding:42px 24px 80px; }
+  h1 { font-family: Inter, -apple-system, sans-serif; font-size:28px; line-height:1.25; margin:0 0 10px; letter-spacing:-0.02em; }
+  h2 { font-family: Inter, -apple-system, sans-serif; font-size:19px; margin:38px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+  .meta { font-family: Inter, -apple-system, sans-serif; font-size:13.5px; color:var(--muted); margin-bottom:22px; }
+  .meta a { color:var(--accent); text-decoration:none; font-weight:600; }
+  .meta a:hover { text-decoration:underline; }
+  .abstract { background:var(--card); border-left:4px solid var(--accent); padding:16px 20px; border-radius:4px; margin:20px 0 28px; font-size:15.5px; }
+  .abstract-title { font-family: Inter, -apple-system, sans-serif; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); margin-bottom:6px; }
+  p { margin:0 0 14px; font-size:16px; }
+  .fig { margin:24px 0; padding:12px; border:1px solid var(--border); border-radius:8px; background:#fff; overflow-x:auto; }
+  .fig svg { max-width:100%; height:auto; display:block; margin:0 auto; }
+  table { width:100%; border-collapse:collapse; margin:18px 0 24px; font-family: Inter, -apple-system, sans-serif; font-size:13px; }
+  th, td { border-bottom:1px solid var(--border); padding:8px 10px; text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  th { background:#f3f4f6; font-weight:600; color:#1f2937; }
+  tr.hl { background:#eff6ff; font-weight:600; }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 24px; font-family: Inter, -apple-system, sans-serif; }
+  .btn { display:inline-block; padding:8px 14px; border-radius:6px; font-size:13px; font-weight:600; text-decoration:none; border:1px solid var(--border); color:#111827; background:#fff; }
+  .btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.9em; background:#f3f4f6; padding:1px 4px; border-radius:3px; }
+  footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--border); font-family: Inter, -apple-system, sans-serif; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>PlatonicScope: Universal Sparse Autoencoder Transplantation Across Model Families, Looped MoEs, Residual Gap-Fillers, and Sparse Neuralese</h1>
+  <div class="meta">
+    <strong>Nicolas Spain-Enriquez</strong> (<a href="https://github.com/unkarelian">@unkarelian</a>) · December 2026
+  </div>
+  <div class="btns">
+    <a class="btn primary" href="./viewer/">Launch Interactive 8,081-Feature Concept Atlas ↗</a>
+    <a class="btn" href="https://github.com/unkarelian/PlatonicScope">GitHub Repository</a>
+    <a class="btn" href="./PREREG_PLATONIC_SCOPE_LOCKED.md">Preregistrations</a>
+  </div>
+
+  <div class="abstract">
+    <div class="abstract-title">Abstract</div>
+    <p>We freeze Gemma Scope 2 (Gemma-3-4B-IT Layer 22, 16,384 JumpReLU latents, 8,081 active features) and show that across 1,200 documents spanning six domains (76,787 cross-tokenizer anchors), closed-form Ridge regression with validation-calibrated threshold recalibration outperforms orthogonal Procrustes alignment on Gemma-3-12B (0.629 vs 0.569), Qwen2.5-7B-Instruct (0.575 vs 0.523), and Llama-3.1-8B-Instruct (0.524 vs 0.468), isolating 4,298 Q_Universal features (53.2%; cross-fold Spearman rho 0.731/0.728, full 0.910). Transplanted features achieve AUROC 0.878 (Qwen) and 0.800 (Llama) on 10 adversarial paraphrase-vs-word-overlap foil suites versus 0.822 for native Gemma, while single-layer reverse-Ridge steering fails cleanly (0% lift). On the looped MoE Inkling-2-Mini (26.4B, layers 6-17 looped 3x), Q_Universal alignment improves monotonically across passes (0.470 -&gt; 0.538 -&gt; 0.622; L5 paraphrase AUROC 0.922) before rotating on Pass 3 (Pass-1 zero-shot retention drops 88.8% -&gt; 55.2%). Grafting a 4.7s 2,048-feature TopK residual Delta-SAE onto frozen Q_Universal features at L22 improves live cross-entropy recovery from 75.6% to 86.6% (Delta-CE +0.667 nats, KL 0.696), outperforming a matched-cost from-scratch 2k SAE (+0.786 nats). Finally, a Qwen2.5-7B LoRA reader trained solely on Gemma-3-4B packets reads unseen Llama-3.1-8B packets zero-shot at 47.3% raw / 35.7% PMI 16-way retrieval at 24 slots (95.2% retention, statistically matching adapted 8-keyword English at 45.7% / 32.7%) and 27.7% blinded topic match (vs 0.0% shuffled), while trailing 8 keywords (62.0%) on proper nouns and exhibiting a clean null on mid-flight concept erasure (62.5% vs 62.5%).</p>
+  </div>
+
+  <h2>1. Introduction</h2>
+  <p>Training a Sparse Autoencoder (SAE) from scratch for each new model family is expensive and yields feature IDs that cannot be compared across architectures. The Platonic Representation Hypothesis suggests that independently trained models may organize shared semantic concepts within linearly related subspaces. We freeze a single publicly labeled SAE (Gemma Scope 2 on Gemma-3-4B-IT Layer 22, 16,384 JumpReLU latents, Gate 0 verified: L0 = 62.86, R^2 = 0.773, 8,081 active features) and ask four escalating questions: (1) Can we read out features and build a concept taxonomy in other model families? (2) Do these features disambiguate semantics but fail at causal steering? (3) Can we transfer to a looped Mixture-of-Experts architecture and fill residual gaps? (4) Can we achieve zero-shot cross-family latent communication (SparseNeuralese)? Each stage is preregistered prior to execution, with all code and frozen result summaries released alongside the paper.</p>
+
+  <h2>2. Cross-Family &amp; Cross-Scale Universal SAE Transplantation</h2>
+  <p>We transplant Gemma Scope 2’s sparse autoencoder (SAE) onto Gemma-3-12B, Qwen2.5-7B, and Llama-3.1-8B using only closed-form linear maps. The Gemma Scope 2 SAE (Gemma-3-4B-IT Layer 22, 8,081 active features) is strictly frozen; only the translators are fitted on a 1,200-document corpus balanced across encyclopedic, code, math, dialogue, fiction, and multilingual text, with strict five-way document-disjoint splits and 76,787 exact cross-tokenizer character-end anchors (token indices &lt; 8 skipped). Full-width closed-form Ridge (M3_Ridge) with per-feature JumpReLU threshold recalibration on val_calib beats rectangular orthogonal Procrustes (M1_FullOrtho, “Atlas-Alignment”) on all three dense targets: Gemma-3-12B L28 (median r_within 0.629 vs 0.569), Qwen2.5-7B L22 (0.575 vs 0.523), and Llama-3.1-8B L26 (0.524 vs 0.468). On common finite support, Ridge improves r_within by +0.0404 (Qwen) and +0.0378 (Llama), AP_pre from 0.405→0.453 (Qwen) and 0.338→0.391 (Llama), and captures &gt;99% of a nonlinear residual MLP (M4_ResMLP). Across 8,081 active features, 4,298 (53.2%) are Q_Universal (r ≥ 0.45 on all three targets), 2,916 Q_Partial, 678 Q_Uncertain, 112 Q_LocalNone, 58 Q_CrossDisagree, 16 Q_GemmaOnly, and 3 Q_ScaleSplit. Independent cross-fold Spearman rank correlation between Qwen fold_A and Llama fold_B is 0.7314 and 0.7277 (full 0.9096), stable across all four prevalence quartiles (0.56 → 0.61 → 0.74 → 0.89), passing PS-H2. Automatic divergence discovery: 55/58 Q_CrossDisagree features are Qwen-high/Llama-low, traced to 1-digit number tokenization in Gemma/Qwen vs 3-digit chunking in Llama. Q_GemmaOnly isolates post-training artifacts (e.g., crisis-hotline feature #14266, Gemma’s “At its core” phrasing feature #14448). See Figure 1A.</p>
+  <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 410" width="980" height="410" style="background:#ffffff;font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<text x="24" y="30" font-size="16" font-weight="700" fill="#111827">Figure 1. Cross-Family Universal SAE Transplant &amp; Semantic Paraphrase Gate</text>
+<text x="24" y="48" font-size="11.5" fill="#4b5563">Frozen Gemma Scope 2 (L22, 16k JumpReLU, 8,081 active features) mapped via closed-form translators onto four target models</text>
+<text x="56" y="72" font-size="13" font-weight="600" fill="#111827">A. Translator Comparison (Median r_within)</text>
+<line x1="56" y1="344.0" x2="466" y2="344.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="348.0" font-size="10.5" fill="#6b7280" text-anchor="end">0.0</text>
+<line x1="56" y1="271.8" x2="466" y2="271.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="275.8" font-size="10.5" fill="#6b7280" text-anchor="end">0.2</text>
+<line x1="56" y1="199.6" x2="466" y2="199.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="203.6" font-size="10.5" fill="#6b7280" text-anchor="end">0.4</text>
+<line x1="56" y1="127.3" x2="466" y2="127.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="131.3" font-size="10.5" fill="#6b7280" text-anchor="end">0.6</text>
+<line x1="56" y1="91.2" x2="466" y2="91.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="95.2" font-size="10.5" fill="#6b7280" text-anchor="end">0.7</text>
+<line x1="56" y1="84" x2="56" y2="344" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="56" y1="344" x2="466" y2="344" stroke="#9ca3af" stroke-width="1.2"/>
+<rect x="75.3" y="138.5" width="30" height="205.5" rx="3" fill="#94a3b8"/>
+<text x="90.3" y="133.5" font-size="10" font-weight="600" fill="#94a3b8" text-anchor="middle">0.569</text>
+<rect x="109.3" y="116.9" width="30" height="227.1" rx="3" fill="#2563eb"/>
+<text x="124.3" y="111.9" font-size="10" font-weight="600" fill="#2563eb" text-anchor="middle">0.629</text>
+<rect x="143.3" y="116.1" width="30" height="227.9" rx="3" fill="#0f766e"/>
+<text x="158.3" y="111.1" font-size="10" font-weight="600" fill="#0f766e" text-anchor="middle">0.631</text>
+<text x="124.3" y="360" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Gemma-3-12B</text>
+<text x="124.3" y="374" font-size="10" fill="#6b7280" text-anchor="middle">(Cross-Scale)</text>
+<rect x="212.0" y="155.1" width="30" height="188.9" rx="3" fill="#94a3b8"/>
+<text x="227.0" y="150.1" font-size="10" font-weight="600" fill="#94a3b8" text-anchor="middle">0.523</text>
+<rect x="246.0" y="136.4" width="30" height="207.6" rx="3" fill="#2563eb"/>
+<text x="261.0" y="131.4" font-size="10" font-weight="600" fill="#2563eb" text-anchor="middle">0.575</text>
+<rect x="280.0" y="134.6" width="30" height="209.4" rx="3" fill="#0f766e"/>
+<text x="295.0" y="129.6" font-size="10" font-weight="600" fill="#0f766e" text-anchor="middle">0.580</text>
+<text x="261.0" y="360" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Qwen2.5-7B</text>
+<text x="261.0" y="374" font-size="10" fill="#6b7280" text-anchor="middle">(Cross-Family)</text>
+<rect x="348.7" y="175.0" width="30" height="169.0" rx="3" fill="#94a3b8"/>
+<text x="363.7" y="170.0" font-size="10" font-weight="600" fill="#94a3b8" text-anchor="middle">0.468</text>
+<rect x="382.7" y="154.8" width="30" height="189.2" rx="3" fill="#2563eb"/>
+<text x="397.7" y="149.8" font-size="10" font-weight="600" fill="#2563eb" text-anchor="middle">0.524</text>
+<rect x="416.7" y="153.3" width="30" height="190.7" rx="3" fill="#0f766e"/>
+<text x="431.7" y="148.3" font-size="10" font-weight="600" fill="#0f766e" text-anchor="middle">0.528</text>
+<text x="397.7" y="360" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Llama-3.1-8B</text>
+<text x="397.7" y="374" font-size="10" fill="#6b7280" text-anchor="middle">(Cross-Family)</text>
+<rect x="56" y="384" width="10" height="10" rx="2" fill="#94a3b8"/>
+<text x="70" y="393" font-size="10.2" fill="#374151">M1_FullOrtho (Atlas)</text>
+<rect x="196" y="384" width="10" height="10" rx="2" fill="#2563eb"/>
+<text x="210" y="393" font-size="10.2" fill="#374151">M3_Ridge (Closed-Form)</text>
+<rect x="336" y="384" width="10" height="10" rx="2" fill="#0f766e"/>
+<text x="350" y="393" font-size="10.2" fill="#374151">M4_ResMLP (Nonlinear)</text>
+<text x="530" y="72" font-size="13" font-weight="600" fill="#111827">B. Adversarial Paraphrase vs. Surface-Foil AUROC</text>
+<line x1="678.0" y1="84" x2="678.0" y2="324" stroke="#e5e7eb" stroke-width="1"/>
+<text x="678.0" y="340" font-size="10.5" fill="#6b7280" text-anchor="middle">0.00</text>
+<line x1="743.0" y1="84" x2="743.0" y2="324" stroke="#e5e7eb" stroke-width="1"/>
+<text x="743.0" y="340" font-size="10.5" fill="#6b7280" text-anchor="middle">0.25</text>
+<line x1="808.0" y1="84" x2="808.0" y2="324" stroke="#e5e7eb" stroke-width="1"/>
+<text x="808.0" y="340" font-size="10.5" fill="#6b7280" text-anchor="middle">0.50</text>
+<line x1="873.0" y1="84" x2="873.0" y2="324" stroke="#e5e7eb" stroke-width="1"/>
+<text x="873.0" y="340" font-size="10.5" fill="#6b7280" text-anchor="middle">0.75</text>
+<line x1="938.0" y1="84" x2="938.0" y2="324" stroke="#e5e7eb" stroke-width="1"/>
+<text x="938.0" y="340" font-size="10.5" fill="#6b7280" text-anchor="middle">1.00</text>
+<line x1="808.0" y1="84" x2="808.0" y2="324" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="811.0" y="95" font-size="9.5" fill="#dc2626">chance (0.50)</text>
+<text x="672" y="119.0" font-size="11" font-weight="600" fill="#1f2937" text-anchor="end">Gemma-3-4B (Native)</text>
+<rect x="678" y="105.0" width="213.8" height="22" rx="4" fill="#475569"/>
+<text x="885.8" y="120.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="end">0.822</text>
+<text x="672" y="164.0" font-size="11" font-weight="600" fill="#1f2937" text-anchor="end">Qwen2.5-7B (Ridge)</text>
+<rect x="678" y="150.0" width="228.2" height="22" rx="4" fill="#2563eb"/>
+<text x="900.2" y="165.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="end">0.878</text>
+<text x="672" y="209.0" font-size="11" font-weight="600" fill="#1f2937" text-anchor="end">Llama-3.1-8B (Ridge)</text>
+<rect x="678" y="195.0" width="208.0" height="22" rx="4" fill="#7c3aed"/>
+<text x="880.0" y="210.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="end">0.800</text>
+<text x="672" y="254.0" font-size="11" font-weight="600" fill="#1f2937" text-anchor="end">Inkling-2-Mini L5 (MoE)</text>
+<rect x="678" y="240.0" width="239.8" height="22" rx="4" fill="#059669"/>
+<text x="911.8" y="255.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="end">0.922</text>
+<text x="672" y="299.0" font-size="11" font-weight="600" fill="#1f2937" text-anchor="end">Inkling-2-Mini L17 P3</text>
+<rect x="678" y="285.0" width="219.6" height="22" rx="4" fill="#0d9488"/>
+<text x="891.6" y="300.0" font-size="11" font-weight="700" fill="#ffffff" text-anchor="end">0.844</text>
+<text x="530" y="388" font-size="10.5" fill="#4b5563">10 token-disjoint semantic concepts (3 paraphrases vs. 3 word-overlap foils each). Cross-fold ρ(Qwen, Llama) = 0.731/0.728 (full 0.910).</text>
+</svg>
+</div>
+  <table>
+    <thead><tr><th>Target Model</th><th>Layer</th><th>M1_FullOrtho</th><th>M3_Ridge</th><th>M4_ResMLP</th><th>AP_pre (M1 → M3)</th><th>Paraphrase AUROC</th></tr></thead>
+    <tbody>
+      <tr><td>Gemma-3-4B-IT (source)</td><td>L22</td><td>—</td><td>Gate 0: L0 62.86, R² 0.773</td><td>—</td><td>—</td><td>0.822</td></tr>
+      <tr><td>Gemma-3-12B-IT (scale)</td><td>L28</td><td>0.569</td><td><strong>0.629</strong></td><td>0.631</td><td>0.459 → 0.520</td><td>—</td></tr>
+      <tr><td>Qwen2.5-7B-Instruct</td><td>L22</td><td>0.523</td><td><strong>0.575</strong></td><td>0.580</td><td>0.405 → 0.453</td><td><strong>0.878</strong></td></tr>
+      <tr><td>Llama-3.1-8B-Instruct</td><td>L26</td><td>0.468</td><td><strong>0.524</strong></td><td>0.528</td><td>0.338 → 0.391</td><td><strong>0.800</strong></td></tr>
+      <tr class="hl"><td>Inkling-2-Mini (looped MoE)</td><td>L17 P3 (L5)</td><td>—</td><td>0.438 (Q_Univ 0.622)</td><td>—</td><td>0.326</td><td>0.844 (L5 0.922)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Semantic Paraphrase Gate vs. Single-Layer Steering Null</h2>
+  <p>To rule out mere lexical overlap, we tested 10 Q_Universal features on token-disjoint semantic paraphrases versus adversarial word-overlap foils (e.g., “folding flour with a spatula” vs. “a crowd mixing in a lobby”) (Figure 1B). Transplanted Ridge features reached mean AUROC 0.878 on Qwen2.5-7B and 0.800 on Llama-3.1-8B, matching or exceeding native Gemma-3-4B (0.822), with 6 of 10 concepts hitting 1.00 on both Qwen and Llama. Single-layer causal steering via reverse-Ridge projection (PS-H4) was a clean null: 0% lift at 0.20*RMS on both Qwen and Llama, while Gemma overdosed at 0.25*RMS due to Layer 22 outlier channels (RMS = 38,558). Linear transplantation thus exhibits a sharp read-write asymmetry: it reads shared semantic concepts reliably, but inverting the linear map at a single layer does not yield causal control.</p>
+
+  <h2>4. Watching a Looped MoE Think (Inkling-2-Mini, Pass 1 → Pass 3)</h2>
+  <p>We test the frozen universal SAE on thinkingmachines/Inkling-2-Mini, a 26.4B-parameter mixture-of-experts model with 128 experts per layer (8 active per token), 24 physical layers, and hidden size 2,304. The middle layers (6–17) are looped three times per token with shared weights and attention residuals.</p>
+<p>Across 1,200 aligned documents, Q_Universal alignment rises monotonically across the three loop passes at layer 17: median r_within climbs from 0.470 (L17_P1) to 0.538 (L17_P2) to 0.622 (L17_P3, r_all = 0.438), and AP_pre nearly doubles from 0.187 to 0.326 before dropping to 0.447 at post-loop exit L22 as states prepare for unembedding. Every domain improves from Pass 1 to Pass 3: fiction (+0.181), multilingual (+0.164), encyclopedic (+0.152), math (+0.131), dialogue (+0.126), and code (+0.115), passing IK-H2. On the paraphrase-vs-foil benchmark, Inkling hits 0.922 AUROC at pre-loop L5 (7/10 at 1.00) and rises across the loop from 0.789 (P1) to 0.800 (P2) to 0.844 (P3; 6/10 at 1.00).</p>
+<p>Applying the Ridge map fitted strictly on L17_P1 zero-shot to L17_P2 retains 88.8% of refit alignment (0.478 vs. 0.538), but drops to 55.2% on L17_P3 (0.343 vs. 0.622) even as true Pass-3 alignment peaks, indicating a geometric rotation on the final pass. Ranking Q_Universal features by r_P3 minus r_P1 shows surface tokens and numerals fading (such as #2441 numeral ‘1’ at −0.35, #2194 numbers with punctuation at −0.27, and #1417 ‘world’ at −0.24), while discourse and policy circuits emerge across passes — led by refusal feature #572 (“cannot fulfill requests”), jumping from 0.00 on Pass 1 to 0.62 on Pass 2 and 0.78 on Pass 3.</p>
+  <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" style="background:#ffffff;font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<text x="24" y="30" font-size="16" font-weight="700" fill="#111827">Figure 2. Watching a Looped MoE Think: Inkling-2-Mini Concept Crystallization (Pass 1 → Pass 3)</text>
+<text x="24" y="48" font-size="11.5" fill="#4b5563">Frozen Gemma Scope 2 Q_Universal features (4,298) mapped onto Inkling-2-Mini (26.4B MoE, layers 6–17 looped 3×)</text>
+<text x="60" y="74" font-size="13" font-weight="600" fill="#111827">A. Universal Alignment &amp; Pass-1 Zero-Shot Transfer</text>
+<line x1="60" y1="341.0" x2="505" y2="341.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="52" y="345.0" font-size="10.5" fill="#6b7280" text-anchor="end">0.20</text>
+<line x1="60" y1="290.0" x2="505" y2="290.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="52" y="294.0" font-size="10.5" fill="#6b7280" text-anchor="end">0.30</text>
+<line x1="60" y1="239.0" x2="505" y2="239.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="52" y="243.0" font-size="10.5" fill="#6b7280" text-anchor="end">0.40</text>
+<line x1="60" y1="188.0" x2="505" y2="188.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="52" y="192.0" font-size="10.5" fill="#6b7280" text-anchor="end">0.50</text>
+<line x1="60" y1="137.0" x2="505" y2="137.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="52" y="141.0" font-size="10.5" fill="#6b7280" text-anchor="end">0.60</text>
+<line x1="60" y1="86.0" x2="505" y2="86.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="52" y="90.0" font-size="10.5" fill="#6b7280" text-anchor="end">0.70</text>
+<rect x="168.2" y="86" width="228.5" height="255" fill="#eff6ff" opacity="0.65"/>
+<text x="282.5" y="101" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">Looped Core (Layers 6–17 × 3 Passes)</text>
+<polyline fill="none" stroke="#f59e0b" stroke-width="1.3" opacity="0.45" points="90.0,244.7 186.2,247.1 282.5,200.2 378.8,154.6 475.0,227.0"/>
+<polyline fill="none" stroke="#ec4899" stroke-width="1.3" opacity="0.45" points="90.0,208.7 186.2,203.9 282.5,167.0 378.8,139.7 475.0,239.8"/>
+<polyline fill="none" stroke="#8b5cf6" stroke-width="1.3" opacity="0.45" points="90.0,235.5 186.2,234.2 282.5,192.6 378.8,156.9 475.0,257.2"/>
+<polyline fill="none" stroke="#10b981" stroke-width="1.3" opacity="0.45" points="90.0,214.5 186.2,222.4 282.5,191.4 378.8,155.7 475.0,234.7"/>
+<polyline fill="none" stroke="#06b6d4" stroke-width="1.3" opacity="0.45" points="90.0,209.7 186.2,224.1 282.5,196.3 378.8,165.7 475.0,253.7"/>
+<polyline fill="none" stroke="#94a3b8" stroke-width="1.3" opacity="0.45" points="90.0,270.1 186.2,265.7 282.5,225.2 378.8,182.1 475.0,319.1"/>
+<polyline fill="none" stroke="#1d4ed8" stroke-width="3" points="90.0,202.8 186.2,203.4 282.5,168.5 378.8,125.9 475.0,215.2"/>
+<circle cx="90.0" cy="202.8" r="5" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/>
+<text x="90.0" y="192.8" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">0.471</text>
+<circle cx="186.2" cy="203.4" r="5" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/>
+<text x="186.2" y="193.4" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">0.470</text>
+<circle cx="282.5" cy="168.5" r="5" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/>
+<text x="282.5" y="158.5" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">0.538</text>
+<circle cx="378.8" cy="125.9" r="5" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/>
+<text x="378.8" y="115.9" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">0.622</text>
+<circle cx="475.0" cy="215.2" r="5" fill="#1d4ed8" stroke="#fff" stroke-width="1.5"/>
+<text x="475.0" y="205.2" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">0.447</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6,4" points="186.2,203.4 282.5,199.2 378.8,268.0"/>
+<circle cx="282.5" cy="199.2" r="4.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+<text x="282.5" y="215.2" font-size="10" font-weight="700" fill="#b91c1c" text-anchor="middle">0.478 (89%)</text>
+<circle cx="378.8" cy="268.0" r="4.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+<text x="378.8" y="284.0" font-size="10" font-weight="700" fill="#b91c1c" text-anchor="middle">0.343 (55%)</text>
+<text x="90.0" y="357" font-size="10.8" font-weight="600" fill="#1f2937" text-anchor="middle">L5</text>
+<text x="90.0" y="370" font-size="9.5" fill="#6b7280" text-anchor="middle">(Pre-loop)</text>
+<text x="186.2" y="357" font-size="10.8" font-weight="600" fill="#1f2937" text-anchor="middle">L17 P1</text>
+<text x="186.2" y="370" font-size="9.5" fill="#6b7280" text-anchor="middle">(Pass 1)</text>
+<text x="282.5" y="357" font-size="10.8" font-weight="600" fill="#1f2937" text-anchor="middle">L17 P2</text>
+<text x="282.5" y="370" font-size="9.5" fill="#6b7280" text-anchor="middle">(Pass 2)</text>
+<text x="378.8" y="357" font-size="10.8" font-weight="600" fill="#1f2937" text-anchor="middle">L17 P3</text>
+<text x="378.8" y="370" font-size="9.5" fill="#6b7280" text-anchor="middle">(Pass 3)</text>
+<text x="475.0" y="357" font-size="10.8" font-weight="600" fill="#1f2937" text-anchor="middle">L22</text>
+<text x="475.0" y="370" font-size="9.5" fill="#6b7280" text-anchor="middle">(Exit)</text>
+<line x1="60" y1="392" x2="82" y2="392" stroke="#1d4ed8" stroke-width="3"/>
+<text x="88" y="396" font-size="10.5" fill="#1f2937">Per-pass Ridge (Q_Universal)</text>
+<line x1="260" y1="392" x2="282" y2="392" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,3"/>
+<text x="288" y="396" font-size="10.5" fill="#b91c1c">Zero-shot P1 Ridge (Pass-3 rotation)</text>
+<text x="545" y="74" font-size="13" font-weight="600" fill="#111827">B. Concept Shift Across Loop Passes (r_P3 − r_P1)</text>
+<line x1="770" y1="86" x2="770" y2="346" stroke="#374151" stroke-width="1.2"/>
+<rect x="770" y="92.0" width="144.3" height="18" rx="3" fill="#059669"/>
+<text x="764" y="105.0" font-size="10" fill="#1f2937" text-anchor="end">#572 "cannot fulfill requests" (policy)</text>
+<text x="918.3" y="105.0" font-size="10" font-weight="700" fill="#059669">+0.78</text>
+<rect x="770" y="119.5" width="144.3" height="18" rx="3" fill="#059669"/>
+<text x="764" y="132.5" font-size="10" fill="#1f2937" text-anchor="end">#508 "We" + auxiliary verbs</text>
+<text x="918.3" y="132.5" font-size="10" font-weight="700" fill="#059669">+0.78</text>
+<rect x="770" y="147.0" width="138.8" height="18" rx="3" fill="#10b981"/>
+<text x="764" y="160.0" font-size="10" fill="#1f2937" text-anchor="end">#1566 auxiliary-verb questions</text>
+<text x="912.8" y="160.0" font-size="10" font-weight="700" fill="#10b981">+0.75</text>
+<rect x="770" y="174.5" width="138.8" height="18" rx="3" fill="#10b981"/>
+<text x="764" y="187.5" font-size="10" fill="#1f2937" text-anchor="end">#8148 3rd-person pronouns after verbs</text>
+<text x="912.8" y="187.5" font-size="10" font-weight="700" fill="#10b981">+0.75</text>
+<rect x="770" y="202.0" width="129.5" height="18" rx="3" fill="#34d399"/>
+<text x="764" y="215.0" font-size="10" fill="#1f2937" text-anchor="end">#8917 possessive determiners</text>
+<text x="903.5" y="215.0" font-size="10" font-weight="700" fill="#34d399">+0.70</text>
+<rect x="725.6" y="229.5" width="44.4" height="18" rx="3" fill="#f97316"/>
+<text x="776" y="242.5" font-size="10" fill="#1f2937">#1417 literal token "world"</text>
+<text x="721.6" y="242.5" font-size="10" font-weight="700" fill="#f97316" text-anchor="end">-0.24</text>
+<rect x="720.0" y="257.0" width="50.0" height="18" rx="3" fill="#ea580c"/>
+<text x="776" y="270.0" font-size="10" fill="#1f2937">#2194 numbers + punctuation</text>
+<text x="716.0" y="270.0" font-size="10" font-weight="700" fill="#ea580c" text-anchor="end">-0.27</text>
+<rect x="712.6" y="284.5" width="57.4" height="18" rx="3" fill="#dc2626"/>
+<text x="776" y="297.5" font-size="10" fill="#1f2937">#5946 text classification label</text>
+<text x="708.6" y="297.5" font-size="10" font-weight="700" fill="#dc2626" text-anchor="end">-0.31</text>
+<rect x="705.2" y="312.0" width="64.8" height="18" rx="3" fill="#b91c1c"/>
+<text x="776" y="325.0" font-size="10" fill="#1f2937">#2441 literal numeral "1"</text>
+<text x="701.2" y="325.0" font-size="10" font-weight="700" fill="#b91c1c" text-anchor="end">-0.35</text>
+<text x="545" y="396" font-size="10.2" fill="#4b5563">Green: discourse/refusal features emerging on P2–P3. Red: surface tokens fading from L5/P1→P3.</text>
+</svg>
+</div>
+  <table>
+    <thead><tr><th>Checkpoint</th><th>r_within (all)</th><th>r_within (Q_Universal)</th><th>AP_pre</th><th>ρ(Qwen)</th><th>P1 Zero-Shot Retention</th><th>Paraphrase AUROC</th></tr></thead>
+    <tbody>
+      <tr><td>L5 (pre-loop entry)</td><td>0.292</td><td>0.471</td><td>0.200</td><td><strong>0.752</strong></td><td>—</td><td><strong>0.922</strong> (7/10 = 1.00)</td></tr>
+      <tr><td>L17_P1 (Loop Pass 1)</td><td>0.276</td><td>0.470</td><td>0.187</td><td>0.641</td><td>100.0%</td><td>0.789</td></tr>
+      <tr><td>L17_P2 (Loop Pass 2)</td><td>0.345</td><td>0.538</td><td>0.244</td><td>0.636</td><td><strong>88.8%</strong> (0.478)</td><td>0.800</td></tr>
+      <tr class="hl"><td>L17_P3 (Loop Pass 3)</td><td>0.438</td><td>0.622</td><td>0.326</td><td>0.664</td><td>55.2% (0.343)</td><td>0.844 (6/10 = 1.00)</td></tr>
+      <tr><td>L22 (post-loop exit)</td><td>0.256</td><td>0.447</td><td>0.173</td><td>0.630</td><td>—</td><td>0.811</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Filling in the Gaps: Residual Delta-SAE Grafted Onto Frozen Universal Features</h2>
+  <p>We test whether model-specific gaps can be filled cheaply without training a full SAE from scratch. We reconstruct Inkling-2-Mini L22 (d = 2,304) from the 4,298 frozen labeled Q_Universal features using a closed-form Ridge decoder. On held-out test_eval, Univ4k_only explains R^2 = 0.487 and recovers 75.6% of clean next-token cross-entropy when spliced live into Inkling (64 held-out docs, 14,234 tokens; clean CE = 1.5805 nats, mean ablation Delta-CE = +4.9809, Univ4k_only Delta-CE = +1.2145, KL = 1.2563). Training a compact 2,048-feature TopK (k = 32) residual Delta-SAE strictly on the unexplained residual (h minus h_univ) takes 4.7 seconds on one G4 GPU and lifts the grafted model (Univ4k + Delta_2k) to R^2 = 0.587, Delta-CE = +0.6668 nats, and KL = 0.6960 (86.6% CE recovered). The grafted Univ4k + Delta_2k beats a matched-cost from-scratch 2,048-feature SAE (Scratch_2k: 4.6s, R^2 = 0.584, Delta-CE = +0.7864, KL = 0.8012, 84.2% recovered) by -0.120 nats and -0.105 KL while preserving 4,298 pre-labeled features. A 3x-budget from-scratch 6,346-feature SAE (Scratch_6k, k = 64, 13.0s) still leads at R^2 = 0.631 and Delta-CE = +0.5345 (89.3% recovered). Auditing top-energy Delta_2k features on the disjoint annot_pool reveals late-layer delimiters, multilingual subwords, and named locations such as Tamil Nadu and Cupertino.</p>
+  <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 385" width="960" height="385" style="background:#ffffff;font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<text x="24" y="30" font-size="16" font-weight="700" fill="#111827">Figure 3. Filling the Gaps: Residual Delta-SAE Grafted Onto Frozen Universal Features</text>
+<text x="24" y="48" font-size="11.5" fill="#4b5563">Live downstream L22 splice into Inkling-2-Mini (64 held-out test docs, 14,234 tokens; Clean CE = 1.5805 nats)</text>
+<text x="56" y="74" font-size="13" font-weight="600" fill="#111827">A. Live Cross-Entropy Recovered (%) (↑ higher better)</text>
+<line x1="56" y1="311.0" x2="461" y2="311.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="315.0" font-size="10.5" fill="#6b7280" text-anchor="end">50%</text>
+<line x1="56" y1="267.7" x2="461" y2="267.7" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="271.7" font-size="10.5" fill="#6b7280" text-anchor="end">60%</text>
+<line x1="56" y1="224.5" x2="461" y2="224.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="228.5" font-size="10.5" fill="#6b7280" text-anchor="end">70%</text>
+<line x1="56" y1="181.2" x2="461" y2="181.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="185.2" font-size="10.5" fill="#6b7280" text-anchor="end">80%</text>
+<line x1="56" y1="137.9" x2="461" y2="137.9" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="141.9" font-size="10.5" fill="#6b7280" text-anchor="end">90%</text>
+<line x1="56" y1="94.7" x2="461" y2="94.7" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="98.7" font-size="10.5" fill="#6b7280" text-anchor="end">100%</text>
+<rect x="80.6" y="200.2" width="52" height="110.8" rx="4" fill="#64748b"/>
+<text x="106.6" y="194.2" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">75.6%</text>
+<text x="106.6" y="216.2" font-size="9.5" fill="#ffffff" text-anchor="middle">R²=0.487</text>
+<text x="106.6" y="327" font-size="10.2" font-weight="600" fill="#1f2937" text-anchor="middle">Univ4k_only</text>
+<text x="106.6" y="340" font-size="9.3" fill="#6b7280" text-anchor="middle">(0s, labeled)</text>
+<rect x="181.9" y="163.0" width="52" height="148.0" rx="4" fill="#f59e0b"/>
+<text x="207.9" y="157.0" font-size="11" font-weight="700" fill="#f59e0b" text-anchor="middle">84.2%</text>
+<text x="207.9" y="179.0" font-size="9.5" fill="#ffffff" text-anchor="middle">R²=0.584</text>
+<text x="207.9" y="327" font-size="10.2" font-weight="600" fill="#1f2937" text-anchor="middle">Scratch_2k</text>
+<text x="207.9" y="340" font-size="9.3" fill="#6b7280" text-anchor="middle">(4.6s, unlabeled)</text>
+<rect x="283.1" y="152.6" width="52" height="158.4" rx="4" fill="#2563eb"/>
+<text x="309.1" y="146.6" font-size="11" font-weight="700" fill="#2563eb" text-anchor="middle">86.6%</text>
+<text x="309.1" y="168.6" font-size="9.5" fill="#ffffff" text-anchor="middle">R²=0.587</text>
+<text x="309.1" y="327" font-size="10.2" font-weight="600" fill="#1f2937" text-anchor="middle">Grafted Univ4k+Delta2k</text>
+<text x="309.1" y="340" font-size="9.3" fill="#6b7280" text-anchor="middle">(4.7s, 4k labeled!)</text>
+<rect x="384.4" y="141.0" width="52" height="170.0" rx="4" fill="#0f766e"/>
+<text x="410.4" y="135.0" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">89.3%</text>
+<text x="410.4" y="157.0" font-size="9.5" fill="#ffffff" text-anchor="middle">R²=0.631</text>
+<text x="410.4" y="327" font-size="10.2" font-weight="600" fill="#1f2937" text-anchor="middle">Scratch_6k</text>
+<text x="410.4" y="340" font-size="9.3" fill="#6b7280" text-anchor="middle">(13.0s, 3× budget)</text>
+<text x="520" y="74" font-size="13" font-weight="600" fill="#111827">B. Downstream ΔCE &amp; Logit KL (↓ lower better)</text>
+<line x1="520" y1="311.0" x2="930" y2="311.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="512" y="315.0" font-size="10.5" fill="#6b7280" text-anchor="end">0.0</text>
+<line x1="520" y1="264.4" x2="930" y2="264.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="512" y="268.4" font-size="10.5" fill="#6b7280" text-anchor="end">0.3</text>
+<line x1="520" y1="217.9" x2="930" y2="217.9" stroke="#e5e7eb" stroke-width="1"/>
+<text x="512" y="221.9" font-size="10.5" fill="#6b7280" text-anchor="end">0.6</text>
+<line x1="520" y1="171.3" x2="930" y2="171.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="512" y="175.3" font-size="10.5" fill="#6b7280" text-anchor="end">0.9</text>
+<line x1="520" y1="124.8" x2="930" y2="124.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="512" y="128.8" font-size="10.5" fill="#6b7280" text-anchor="end">1.2</text>
+<line x1="520" y1="93.8" x2="930" y2="93.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="512" y="97.8" font-size="10.5" fill="#6b7280" text-anchor="end">1.4</text>
+<rect x="546.2" y="122.5" width="23" height="188.5" rx="3" fill="#64748b" opacity="1.0"/>
+<text x="557.8" y="118.5" font-size="9.5" font-weight="600" fill="#1f2937" text-anchor="middle">1.21</text>
+<rect x="573.2" y="116.1" width="23" height="194.9" rx="3" fill="#64748b" opacity="0.48"/>
+<text x="584.8" y="112.1" font-size="9.5" font-weight="600" fill="#1f2937" text-anchor="middle">1.26</text>
+<text x="571.2" y="327" font-size="10.2" font-weight="600" fill="#1f2937" text-anchor="middle">Univ4k_only</text>
+<text x="571.2" y="340" font-size="9.3" fill="#6b7280" text-anchor="middle">(0s, labeled)</text>
+<rect x="648.8" y="189.0" width="23" height="122.0" rx="3" fill="#f59e0b" opacity="1.0"/>
+<text x="660.2" y="185.0" font-size="9.5" font-weight="600" fill="#1f2937" text-anchor="middle">0.79</text>
+<rect x="675.8" y="186.7" width="23" height="124.3" rx="3" fill="#f59e0b" opacity="0.48"/>
+<text x="687.2" y="182.7" font-size="9.5" font-weight="600" fill="#1f2937" text-anchor="middle">0.80</text>
+<text x="673.8" y="327" font-size="10.2" font-weight="600" fill="#1f2937" text-anchor="middle">Scratch_2k</text>
+<text x="673.8" y="340" font-size="9.3" fill="#6b7280" text-anchor="middle">(4.6s, unlabeled)</text>
+<rect x="751.2" y="207.5" width="23" height="103.5" rx="3" fill="#2563eb" opacity="1.0"/>
+<text x="762.8" y="203.5" font-size="9.5" font-weight="600" fill="#1f2937" text-anchor="middle">0.67</text>
+<rect x="778.2" y="203.0" width="23" height="108.0" rx="3" fill="#2563eb" opacity="0.48"/>
+<text x="789.8" y="199.0" font-size="9.5" font-weight="600" fill="#1f2937" text-anchor="middle">0.70</text>
+<text x="776.2" y="327" font-size="10.2" font-weight="600" fill="#1f2937" text-anchor="middle">Grafted Univ4k+Delta2k</text>
+<text x="776.2" y="340" font-size="9.3" fill="#6b7280" text-anchor="middle">(4.7s, 4k labeled!)</text>
+<rect x="853.8" y="228.1" width="23" height="82.9" rx="3" fill="#0f766e" opacity="1.0"/>
+<text x="865.2" y="224.1" font-size="9.5" font-weight="600" fill="#1f2937" text-anchor="middle">0.53</text>
+<rect x="880.8" y="226.4" width="23" height="84.6" rx="3" fill="#0f766e" opacity="0.48"/>
+<text x="892.2" y="222.4" font-size="9.5" font-weight="600" fill="#1f2937" text-anchor="middle">0.55</text>
+<text x="878.8" y="327" font-size="10.2" font-weight="600" fill="#1f2937" text-anchor="middle">Scratch_6k</text>
+<text x="878.8" y="340" font-size="9.3" fill="#6b7280" text-anchor="middle">(13.0s, 3× budget)</text>
+<text x="56" y="366" font-size="10.5" fill="#374151">Solid bar = ΔCE (nats); shaded bar = KL(p_clean || p_recon). Adding a 4.7s residual Delta-SAE beats matched-cost Scratch_2k by −0.120 nats &amp; −0.105 KL.</text>
+</svg>
+</div>
+  <table>
+    <thead><tr><th>Inkling-2-Mini L22 Model</th><th>Train Time</th><th>Held-Out R² (↑)</th><th>Live CE (↓)</th><th>ΔCE vs Clean (↓)</th><th>Live KL (↓)</th><th>CE Recovered</th></tr></thead>
+    <tbody>
+      <tr><td>Clean Inkling-2-Mini (14,234 tok)</td><td>—</td><td>1.0000</td><td>1.5805</td><td>0.0000</td><td>0.0000</td><td>100.0%</td></tr>
+      <tr><td>Mean_Ablation (floor)</td><td>—</td><td>0.0000</td><td>6.5614</td><td>+4.9809</td><td>5.0120</td><td>0.0%</td></tr>
+      <tr><td>Univ4k_only (frozen labeled)</td><td>0s</td><td>0.4869</td><td>2.7951</td><td>+1.2145</td><td>1.2563</td><td>75.6%</td></tr>
+      <tr><td>Scratch_2k (2,048, k=32)</td><td>4.6s</td><td>0.5840</td><td>2.3669</td><td>+0.7864</td><td>0.8012</td><td>84.2%</td></tr>
+      <tr class="hl"><td>Grafted (Univ4k + Delta_2k)</td><td>4.7s</td><td>0.5869</td><td>2.2474</td><td>+0.6668</td><td>0.6960</td><td>86.6%</td></tr>
+      <tr><td>Scratch_6k (6,346, k=64, 3× budget)</td><td>13.0s</td><td>0.6313</td><td>2.1150</td><td>+0.5345</td><td>0.5454</td><td>89.3%</td></tr>
+    </tbody>
+  </table>
+
+  <h2>6. Zero-Shot-at-Reader Cross-Family SparseNeuralese (v0.2 &amp; v0.3)</h2>
+  <p>SparseNeuralese v0.2 failed all seven locked hypotheses (0/7). The goal was to test if a Qwen2.5-7B-Instruct reader trained strictly on Gemma-3-4B universal SAE packets could understand 8-slot sparse packets emitted zero-shot at the reader by unseen Llama-3.1-8B. Gemma and Llama packets passed the preflight correspondence gate (same-slot cosine 0.594 vs 0.115 wrong-passage) and retained 90.2% of teacher-forced NLL lift (+0.284 vs +0.315 nats), but blinded free-running topic_match collapsed to 1.3% (Gemma) and 1.0% (Llama). The adapted lexical control isolated the failure in the reader: passing 8 plain English keywords through the unconstrained Layer-0 residual adapter lowered NLL from 5.943 to 1.735 while collapsing topic_match from 60.7% to 0.0%, because heterogeneous dataset templates hijacked the Layer-0 soft prompt.</p>
+<p>The v0.3 fixes (scaling to 6,000 train and 300 held-out test passages across four single-format domains with uniform Qwen self-summaries, an RMS-clamped Layer-0 adapter, an r=16 Qwen LoRA, and free-running dev-F1 checkpoint selection) cured the collapse: A2_Keywords8_LoRA rose from 55.0% raw to 62.0% topic_match (SN3-Canary PASS; overall 2/9 locked bars passed - SN3-Canary and SN3-G3). Figure 4A: On 16-way same-domain hard-negative retrieval (chance 6.25%, shuffled null 4.7%-5.7%), zero-shot Llama reached 33.7% raw / 27.7% PMI at 8 slots (88.6%/94.5% retention) and 47.3% raw / 35.7% PMI at 24 slots (95.2%/93.2% retention), matching A2_Keywords8_LoRA in statistical parity (45.7% raw, p=0.583; 32.7% PMI, p=0.150). Free-running blinded topic_match jumped from 16.0% at 8 slots to 27.7% at 24 slots (+11.7pp, p&lt;0.0005, SN3-G3 PASS; vs 0.0% shuffled), yielding exact zero-shot decodes like Walter Gropius&#x27;s Bauhaus (1919-1933) and binary_search returning -1, yet still trailing 8 English keywords (62.0%) because a 16k SAE blurs long-tail proper nouns (ranking the true PlayStation summary first while generating Xbox; decoding an Irish gold discovery as a South African diamond). Figure 4B: On an exact 1:1 prevalence- and doc-coverage-matched 625-feature 2x2 cohort, NonUniv625 started higher on Gemma (27.0% vs 24.7% retrieval) but dropped 3.4x harder on zero-shot Llama (-10.3pp to 16.7% vs -3.0pp to 21.7%; raw interaction +7.3pp, p=0.004; direct Llama +5.0pp, p=0.005), though the interaction shrank to +1.3pp on PMI (p=0.448) and topic_match (p=0.653). Non-circular concept surgery (SN3-H5, n=80) stayed a clean null (62.5% cluster-ablated vs 62.5% matched random, 95% CI +/-6.25pp) due to feature redundancy.</p>
+  <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 405" width="980" height="405" style="background:#ffffff;font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<text x="24" y="30" font-size="16" font-weight="700" fill="#111827">Figure 4. SparseNeuralese v0.3: Zero-Shot Llama → Qwen Retrieval, Generation, &amp; 2×2 Universal Mask Crossover</text>
+<text x="24" y="48" font-size="11.5" fill="#4b5563">Reader trained strictly on Gemma-3-4B packets (6,000 uniform self-summaries); tested zero-shot on unseen Llama-3.1-8B (n = 300)</text>
+<text x="56" y="74" font-size="13" font-weight="600" fill="#111827">A. 16-Way Retrieval Top-1 vs. Blinded Topic Match (%)</text>
+<line x1="56" y1="321.0" x2="536" y2="321.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="325.0" font-size="10.5" fill="#6b7280" text-anchor="end">0%</text>
+<line x1="56" y1="255.7" x2="536" y2="255.7" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="259.7" font-size="10.5" fill="#6b7280" text-anchor="end">20%</text>
+<line x1="56" y1="190.4" x2="536" y2="190.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="194.4" font-size="10.5" fill="#6b7280" text-anchor="end">40%</text>
+<line x1="56" y1="125.2" x2="536" y2="125.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="129.2" font-size="10.5" fill="#6b7280" text-anchor="end">60%</text>
+<line x1="56" y1="92.5" x2="536" y2="92.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="48" y="96.5" font-size="10.5" fill="#6b7280" text-anchor="end">70%</text>
+<rect x="73.0" y="302.4" width="21" height="18.6" rx="3" fill="#2563eb"/>
+<text x="83.5" y="298.4" font-size="9.2" font-weight="700" fill="#2563eb" text-anchor="middle">5.7</text>
+<rect x="97.0" y="321.0" width="21" height="0.0" rx="3" fill="#10b981"/>
+<text x="107.5" y="317.0" font-size="9.2" font-weight="700" fill="#10b981" text-anchor="middle">0.0</text>
+<text x="96.0" y="336" font-size="10" font-weight="600" fill="#1f2937" text-anchor="middle">Shuf</text>
+<text x="96.0" y="349" font-size="9.5" fill="#6b7280" text-anchor="middle">Llama</text>
+<rect x="153.0" y="197.0" width="21" height="124.0" rx="3" fill="#2563eb"/>
+<text x="163.5" y="193.0" font-size="9.2" font-weight="700" fill="#2563eb" text-anchor="middle">38.0</text>
+<rect x="177.0" y="253.4" width="21" height="67.6" rx="3" fill="#10b981"/>
+<text x="187.5" y="249.4" font-size="9.2" font-weight="700" fill="#10b981" text-anchor="middle">20.7</text>
+<text x="176.0" y="336" font-size="10" font-weight="600" fill="#1f2937" text-anchor="middle">Gemma</text>
+<text x="176.0" y="349" font-size="9.5" fill="#6b7280" text-anchor="middle">8-slot</text>
+<rect x="233.0" y="211.0" width="21" height="110.0" rx="3" fill="#2563eb"/>
+<text x="243.5" y="207.0" font-size="9.2" font-weight="700" fill="#2563eb" text-anchor="middle">33.7</text>
+<rect x="257.0" y="268.8" width="21" height="52.2" rx="3" fill="#10b981"/>
+<text x="267.5" y="264.8" font-size="9.2" font-weight="700" fill="#10b981" text-anchor="middle">16.0</text>
+<text x="256.0" y="336" font-size="10" font-weight="600" fill="#1f2937" text-anchor="middle">Llama ZS</text>
+<text x="256.0" y="349" font-size="9.5" fill="#6b7280" text-anchor="middle">8-slot</text>
+<rect x="313.0" y="158.8" width="21" height="162.2" rx="3" fill="#2563eb"/>
+<text x="323.5" y="154.8" font-size="9.2" font-weight="700" fill="#2563eb" text-anchor="middle">49.7</text>
+<rect x="337.0" y="213.3" width="21" height="107.7" rx="3" fill="#10b981"/>
+<text x="347.5" y="209.3" font-size="9.2" font-weight="700" fill="#10b981" text-anchor="middle">33.0</text>
+<text x="336.0" y="336" font-size="10" font-weight="600" fill="#1f2937" text-anchor="middle">Gemma</text>
+<text x="336.0" y="349" font-size="9.5" fill="#6b7280" text-anchor="middle">24-slot</text>
+<rect x="393.0" y="166.6" width="21" height="154.4" rx="3" fill="#2563eb"/>
+<text x="403.5" y="162.6" font-size="9.2" font-weight="700" fill="#2563eb" text-anchor="middle">47.3</text>
+<rect x="417.0" y="230.6" width="21" height="90.4" rx="3" fill="#10b981"/>
+<text x="427.5" y="226.6" font-size="9.2" font-weight="700" fill="#10b981" text-anchor="middle">27.7</text>
+<text x="416.0" y="336" font-size="10" font-weight="600" fill="#1f2937" text-anchor="middle">Llama ZS</text>
+<text x="416.0" y="349" font-size="9.5" fill="#6b7280" text-anchor="middle">24-slot</text>
+<rect x="473.0" y="171.8" width="21" height="149.2" rx="3" fill="#2563eb"/>
+<text x="483.5" y="167.8" font-size="9.2" font-weight="700" fill="#2563eb" text-anchor="middle">45.7</text>
+<rect x="497.0" y="118.6" width="21" height="202.4" rx="3" fill="#10b981"/>
+<text x="507.5" y="114.6" font-size="9.2" font-weight="700" fill="#10b981" text-anchor="middle">62.0</text>
+<text x="496.0" y="336" font-size="10" font-weight="600" fill="#1f2937" text-anchor="middle">Keywords8</text>
+<text x="496.0" y="349" font-size="9.5" fill="#6b7280" text-anchor="middle">+LoRA</text>
+<rect x="56" y="376" width="11" height="11" rx="2" fill="#2563eb"/>
+<text x="72" y="385" font-size="10.5" fill="#1f2937">16-Way Retrieval Top-1 (chance 6.25%)</text>
+<rect x="301" y="376" width="11" height="11" rx="2" fill="#10b981"/>
+<text x="317" y="385" font-size="10.5" fill="#1f2937">Free-Running Blind Topic Match</text>
+<text x="595" y="74" font-size="13" font-weight="600" fill="#111827">B. 2×2 Sender × Mask Crossover (625 Matched)</text>
+<line x1="595" y1="321.0" x2="945" y2="321.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="587" y="325.0" font-size="10.5" fill="#6b7280" text-anchor="end">10%</text>
+<line x1="595" y1="267.6" x2="945" y2="267.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="587" y="271.6" font-size="10.5" fill="#6b7280" text-anchor="end">15%</text>
+<line x1="595" y1="214.2" x2="945" y2="214.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="587" y="218.2" font-size="10.5" fill="#6b7280" text-anchor="end">20%</text>
+<line x1="595" y1="160.8" x2="945" y2="160.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="587" y="164.8" font-size="10.5" fill="#6b7280" text-anchor="end">25%</text>
+<line x1="595" y1="107.4" x2="945" y2="107.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="587" y="111.4" font-size="10.5" fill="#6b7280" text-anchor="end">30%</text>
+<line x1="670" y1="164.0" x2="870" y2="196.0" stroke="#2563eb" stroke-width="3.2"/>
+<circle cx="670" cy="164.0" r="5.5" fill="#2563eb"/>
+<circle cx="870" cy="196.0" r="5.5" fill="#2563eb"/>
+<text x="660" y="168.0" font-size="11" font-weight="700" fill="#1d4ed8" text-anchor="end">24.7%</text>
+<text x="880" y="200.0" font-size="11" font-weight="700" fill="#1d4ed8">21.7% (−3.0 pp)</text>
+<line x1="670" y1="139.4" x2="870" y2="249.4" stroke="#dc2626" stroke-width="3.2" stroke-dasharray="6,4"/>
+<circle cx="670" cy="139.4" r="5.5" fill="#dc2626"/>
+<circle cx="870" cy="249.4" r="5.5" fill="#dc2626"/>
+<text x="660" y="143.4" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="end">27.0%</text>
+<text x="880" y="253.4" font-size="11" font-weight="700" fill="#b91c1c">16.7% (−10.3 pp)</text>
+<text x="670" y="339" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Gemma-3-4B (Trained)</text>
+<text x="870" y="339" font-size="11" font-weight="600" fill="#1f2937" text-anchor="middle">Llama-3.1-8B (Zero-Shot)</text>
+<text x="770.0" y="370" font-size="10.5" font-weight="600" fill="#374151" text-anchor="middle">Raw Retr@1 interaction: +7.3 pp (p = 0.004) | Direct Llama: +5.0 pp (p = 0.005)</text>
+<text x="770.0" y="386" font-size="9.8" fill="#6b7280" text-anchor="middle">Blue: Q_Universal 625 (med r=0.656). Red: Non-Universal 625 (med r=0.136, matched prev).</text>
+</svg>
+</div>
+  <table>
+    <thead><tr><th>SparseNeuralese v0.3 Arm (n = 300)</th><th>Test NLL (↓)</th><th>16-Way Raw Retr@1</th><th>16-Way PMI Retr@1</th><th>Blind topic_match</th><th>Blind detail_match</th></tr></thead>
+    <tbody>
+      <tr><td>A1_Shuffled (Gemma / Llama)</td><td>2.356 / 2.344</td><td>4.7% / 5.7%</td><td>4.7% / 5.0%</td><td>0.0% / 0.0%</td><td>0.0% / 0.0%</td></tr>
+      <tr><td>A2_First8_raw / A2_Keywords8_raw</td><td>4.061 / 4.008</td><td>11.3% / 9.3%</td><td>24.3% / 22.3%</td><td>45.7% / 55.0%</td><td>23.3% / 43.3%</td></tr>
+      <tr><td>A2_Keywords8_LoRA (Canary)</td><td>1.510</td><td>45.7%</td><td>32.7%</td><td><strong>62.0%</strong></td><td><strong>31.7%</strong></td></tr>
+      <tr><td>A3_Gemma_8slot / A4_Llama_ZeroShot_8slot</td><td>1.630 / 1.672</td><td>38.0% / 33.7%</td><td>29.3% / 27.7%</td><td>20.7% / 16.0%</td><td>11.0% / 9.0%</td></tr>
+      <tr class="hl"><td>A3_Gemma_24slot / A4_Llama_ZeroShot_24slot</td><td>1.550 / 1.589</td><td>49.7% / 47.3%</td><td>38.3% / 35.7%</td><td>33.0% / 27.7%</td><td>14.7% / 13.7%</td></tr>
+      <tr><td>H3 Univ625 (Gemma → Llama)</td><td>1.695 → 1.736</td><td>24.7% → <strong>21.7%</strong></td><td>18.7% → 16.7%</td><td>13.3% → 8.7%</td><td>5.7% → 5.0%</td></tr>
+      <tr><td>H3 NonUniv625 (Gemma → Llama)</td><td>1.689 → 1.782</td><td>27.0% → 16.7%</td><td>18.7% → 15.3%</td><td>14.0% → 8.0%</td><td>6.7% → 5.0%</td></tr>
+    </tbody>
+  </table>
+
+  <h2>7. Practical Uses, Circuit Tracing, and Limits</h2>
+  <p>Universal SAEs give you a zero-cost way to monitor concepts across model families and architectures. A 2 minute Ridge regression maps your new model’s activations into 4,298 pre-labeled features (0.80–0.92 paraphrase AUROC). You can also use them to automatically diff models, exposing tokenizer splits and post-training behavioral scars without labels.</p>
+<p>Because the forward map is linear, you get exact closed-form readout directions v_j = W_fwd @ w_enc inside any target model. This enables fast gradient attribution patching onto native attention heads and MLPs for circuit tracing.</p>
+<p>You can train fast Residual Gap-Filler Delta-SAEs that recover 86.6% of live cross-entropy in seconds, while keeping the universal backbone labeled. Finally, they provide model-agnostic, auditable sparse indexing for semantic retrieval.</p>
+<p>Single-layer reverse-Ridge causal steering fails (0% lift on Qwen and Llama). 16k universal bottlenecks lose arbitrary proper nouns during free-running generation (suggesting hybrid concept-plus-entity sketches or wider SAEs). Zeroing up to 20 features fails to erase broad concepts cleanly due to packet redundancy.</p>
+
+  <footer>
+    Built reproducibly from committed JSON summaries by <code>build_repo_docs.py</code>.
+  </footer>
+</div>
+</body>
+</html>

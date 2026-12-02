@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PlatonicScope — Interactive Cross-Family SAE Concept Atlas</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: #121826;
+    --panel2: #182134;
+    --border: #24304a;
+    --text: #e6edf7;
+    --muted: #8ea0bd;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --purple: #a855f7;
+    --red: #ef4444;
+    --cyan: #06b6d4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.45;
+  }
+  header {
+    padding: 16px 24px; border-bottom: 1px solid var(--border);
+    background: linear-gradient(90deg, #0e1525 0%, #111b2e 100%);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  header h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  header h1 span { color: var(--accent); }
+  .subtitle { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .kpis { display: flex; gap: 12px; flex-wrap: wrap; }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 14px; min-width: 128px;
+  }
+  .kpi .v { font-size: 18px; font-weight: 700; color: #fff; }
+  .kpi .l { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+  .tabs {
+    display: flex; gap: 6px; padding: 12px 24px 0; border-bottom: 1px solid var(--border); background: #0d1320;
+  }
+  .tab {
+    padding: 9px 16px; border: 1px solid transparent; border-bottom: none; border-radius: 8px 8px 0 0;
+    background: transparent; color: var(--muted); cursor: pointer; font-size: 13px; font-weight: 600;
+  }
+  .tab.active { background: var(--bg); color: #fff; border-color: var(--border); }
+
+  main { padding: 18px 24px; max-width: 1680px; margin: 0 auto; }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  .atlas-grid { display: grid; grid-template-columns: 1fr 440px; gap: 18px; align-items: start; }
+  @media (max-width: 1120px) { .atlas-grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 15px; font-weight: 650; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .pill {
+    padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--panel2); color: var(--muted); font-size: 12px; cursor: pointer; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 6px; transition: 0.12s;
+  }
+  .pill.active { color: #fff; border-color: var(--accent); background: #17304d; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  input[type="text"], select {
+    background: var(--panel2); border: 1px solid var(--border); color: var(--text);
+    border-radius: 8px; padding: 6px 10px; font-size: 12.5px; outline: none;
+  }
+  input[type="text"]:focus, select:focus { border-color: var(--accent); }
+
+  .canvas-wrap { position: relative; width: 100%; height: 590px; background: #090d14; border-radius: 10px; border: 1px solid var(--border); overflow: hidden; }
+  canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+  .tooltip {
+    position: absolute; pointer-events: none; background: rgba(15, 23, 42, 0.96);
+    border: 1px solid #3b82f6; border-radius: 8px; padding: 8px 10px; font-size: 12px;
+    max-width: 300px; display: none; z-index: 10; box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+  }
+  .canvas-hint {
+    position: absolute; bottom: 8px; right: 12px; font-size: 11px; color: var(--muted);
+    background: rgba(11,15,23,0.8); padding: 3px 8px; border-radius: 6px;
+  }
+
+  .inspector-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .feat-id { font-size: 20px; font-weight: 800; color: #fff; }
+  .badge { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .np-desc {
+    background: #0d1626; border: 1px solid #263959; border-radius: 9px; padding: 10px 12px;
+    margin-bottom: 12px; font-size: 14px; font-weight: 600; color: #bae6fd;
+  }
+  .score-bars { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .sbox { background: var(--panel2); border-radius: 8px; padding: 8px 10px; border: 1px solid var(--border); }
+  .sbox .sl { font-size: 11px; color: var(--muted); }
+  .sbox .sv { font-size: 17px; font-weight: 700; margin-top: 2px; }
+  .bar-bg { height: 5px; background: #0a0f18; border-radius: 3px; margin-top: 5px; overflow: hidden; }
+  .bar-fg { height: 100%; border-radius: 3px; }
+
+  .tok-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 12px; }
+  .tok { background: #1e293b; border: 1px solid #334155; padding: 2px 7px; border-radius: 5px; font-family: ui-monospace, monospace; font-size: 11.5px; color: #7dd3fc; }
+  .snip {
+    background: #0b101b; border: 1px solid #1e293b; border-radius: 8px; padding: 8px 10px;
+    margin-bottom: 7px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11.5px; color: #cbd5e1;
+    word-break: break-word;
+  }
+  .snip .dom { color: var(--amber); font-weight: 700; margin-right: 6px; font-family: Inter, sans-serif; font-size: 10.5px; text-transform: uppercase; }
+  .hl { background: rgba(56, 189, 248, 0.28); color: #fff; border-bottom: 2px solid #38bdf8; padding: 0 2px; border-radius: 3px; font-weight: 700; }
+
+  .tours { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 14px; }
+  .tour {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; cursor: pointer; transition: 0.14s;
+  }
+  .tour:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .tour h3 { margin: 0 0 4px; font-size: 13px; color: #fff; }
+  .tour p { margin: 0 0 8px; font-size: 11.5px; color: var(--muted); }
+  .tour-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tchip { background: #0d1626; border: 1px solid #2b3f61; color: #93c5fd; font-size: 11px; padding: 2px 6px; border-radius: 5px; font-family: ui-monospace, monospace; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 1000px) { .two-col { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+  tr.hl-row { background: rgba(34, 197, 94, 0.08); font-weight: 600; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Platonic<span>Scope</span> — Cross-Family SAE Concept Atlas</h1>
+    <div class="subtitle">Gemma Scope 2 (Gemma-3-4B L22, 16k JumpReLU SAE) transplanted zero-training → Gemma-3-12B, Qwen2.5-7B &amp; Llama-3.1-8B</div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</header>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('atlas', this)">1. Interactive 8,081-Feature Atlas</button>
+  <button class="tab" onclick="switchTab('translators', this)">2. Translator Showdown &amp; Dark Matter</button>
+  <button class="tab" onclick="switchTab('table', this)">3. Searchable Concept Table</button>
+</div>
+
+<main>
+  <!-- TAB 1: INTERACTIVE ATLAS -->
+  <section id="view-atlas" class="view active">
+    <div class="atlas-grid">
+      <div class="card">
+        <div class="controls">
+          <div id="q-pills" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+          <div style="margin-left:auto;display:flex;gap:8px;align-items:center;">
+            <label style="font-size:12px;color:var(--muted);">Color by:</label>
+            <select id="colorBy" onchange="drawScatter()">
+              <option value="scale">Gemma-3-12B r_within (viridis)</option>
+              <option value="quadrant">Atlas Quadrant</option>
+              <option value="prev">Firing Prevalence (log)</option>
+            </select>
+            <input type="text" id="jumpId" placeholder="Jump to #ID (e.g. 14266)" style="width:155px;" onkeydown="if(event.key==='Enter') jumpToFeature()" />
+            <button class="pill" onclick="resetZoom()">Reset Zoom</button>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="scatter"></canvas>
+          <div id="tooltip" class="tooltip"></div>
+          <div class="canvas-hint">Click ANY dot to fetch live Neuronpedia label · Scroll to zoom · Drag to pan</div>
+        </div>
+        <div class="tours" id="tours"></div>
+      </div>
+
+      <div class="card" id="inspector">
+        <div class="inspector-head">
+          <div class="feat-id" id="ins-id">Feature #1541</div>
+          <span class="badge" id="ins-badge">Q_Universal</span>
+        </div>
+        <div class="np-desc" id="ins-desc">Loading Neuronpedia label...</div>
+        <div class="score-bars" id="ins-bars"></div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;" id="ins-meta"></div>
+        <div id="ins-tokens-wrap" style="display:none;">
+          <div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700;">Top Positive Logit Tokens (Neuronpedia)</div>
+          <div class="tok-list" id="ins-tokens"></div>
+        </div>
+        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700;margin:8px 0 6px;">Activating Contexts (Non-Circular annot_pool &amp; Neuronpedia)</div>
+        <div id="ins-snips"></div>
+        <div style="margin-top:10px;font-size:12px;" id="ins-link"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: TRANSLATORS & DARK MATTER -->
+  <section id="view-translators" class="view">
+    <div class="two-col">
+      <div class="card">
+        <h2>Translator Showdown (Held-Out test_eval, Within-Doc Centered r)</h2>
+        <div style="color:var(--muted);font-size:12px;margin-bottom:12px;">Full-width M3_Ridge + JumpReLU recalibration beats M1_FullOrtho (Atlas-Alignment) by +0.052 to +0.060 across all 3 targets, and captures &gt;99% of nonlinear M4_ResMLP!</div>
+        <canvas id="barTranslators" height="320"></canvas>
+      </div>
+      <div class="card">
+        <h2>PS-H5: Domain "Dark Matter" (Target Variance Unexplained by Gemma-4B)</h2>
+        <div style="color:var(--muted);font-size:12px;margin-bottom:12px;">Higher bar = more target-specific representations absent from Gemma-3-4B. Notice Qwen2.5-7B peaks on <b>math (65.6%)</b> while Llama-3.1-8B peaks on <b>encyclopedic (78.9%)</b>.</div>
+        <canvas id="barDarkMatter" height="320"></canvas>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px;">
+      <h2>Full Quantitative Table (Raw vs. Calibrated JumpReLU Thresholds)</h2>
+      <div style="overflow-x:auto;" id="trans-table"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SEARCHABLE TABLE -->
+  <section id="view-table" class="view">
+    <div class="card">
+      <div class="controls">
+        <input type="text" id="tblSearch" placeholder="Filter by #ID, label, or snippet..." style="width:280px;" oninput="renderTable()" />
+        <select id="tblQuad" onchange="renderTable()">
+          <option value="ALL">All Quadrants</option>
+          <option value="Q_Universal">Q_Universal (4,298)</option>
+          <option value="Q_CrossDisagree">Q_CrossDisagree (58)</option>
+          <option value="Q_GemmaOnly">Q_GemmaOnly (16)</option>
+          <option value="Q_LocalNone">Q_LocalNone (112)</option>
+          <option value="Q_Partial">Q_Partial (2,916)</option>
+        </select>
+        <select id="tblSort" onchange="renderTable()">
+          <option value="min_cross">Sort: Highest Universal min(Q, L)</option>
+          <option value="disagree">Sort: Largest Qwen vs Llama Disagreement</option>
+          <option value="gemma_only">Sort: Most Gemma-Only (12B - max(Q,L))</option>
+          <option value="lowest">Sort: Lowest Transfer</option>
+        </select>
+        <span id="tblCount" style="color:var(--muted);font-size:12px;margin-left:auto;"></span>
+      </div>
+      <div style="overflow-x:auto;max-height:680px;overflow-y:auto;">
+        <table>
+          <thead><tr><th>ID</th><th>Quadrant</th><th>Neuronpedia Label (click row to inspect)</th><th>12B r</th><th>Qwen r</th><th>Llama r</th><th>Prev</th></tr></thead>
+          <tbody id="tblBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const Q_COLORS = {
+  Q_Universal: "#22c55e",
+  Q_Partial: "#64748b",
+  Q_Uncertain: "#475569",
+  Q_LocalNone: "#ef4444",
+  Q_CrossDisagree: "#a855f7",
+  Q_GemmaOnly: "#f59e0b",
+  Q_ScaleSplit: "#06b6d4",
+};
+
+let DATA = null;
+let FEATS = [];
+let FEAT_BY_ID = {};
+let ACTIVE_QUADS = new Set(Object.keys(Q_COLORS));
+let SELECTED_ID = 1541;
+let HOVER_ID = null;
+
+// Pan/zoom viewport in data coordinates [-0.08, 1.05]
+let vp = { x0: -0.06, x1: 1.04, y0: -0.06, y1: 1.04 };
+let dragging = false, dragStart = null;
+
+function viridis(t) {
+  t = Math.max(0, Math.min(1, t));
+  const stops = [[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]];
+  const x = t * (stops.length - 1);
+  const i = Math.min(stops.length - 2, Math.floor(x));
+  const f = x - i;
+  const r = Math.round(stops[i][0] + f * (stops[i+1][0] - stops[i][0]));
+  const g = Math.round(stops[i][1] + f * (stops[i+1][1] - stops[i][1]));
+  const b = Math.round(stops[i][2] + f * (stops[i+1][2] - stops[i][2]));
+  return `rgb(${r},${g},${b})`;
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('view-' + name).classList.add('active');
+  if (name === 'translators') { drawTranslatorBars(); drawDarkMatterBars(); }
+  if (name === 'atlas') { resizeCanvas(); drawScatter(); }
+}
+
+let NP_STATIC_CACHE = {};
+async function init() {
+  const resp = await fetch('./atlas_data.json');
+  DATA = await resp.json();
+  try {
+    const npResp = await fetch('./neuronpedia_cache.json');
+    if (npResp.ok) NP_STATIC_CACHE = await npResp.json();
+  } catch (_) {}
+  FEATS = DATA.features.filter(f => f.rq !== null && f.rl !== null);
+  DATA.features.forEach(f => FEAT_BY_ID[f.id] = f);
+
+  const s = DATA.summary;
+  const kpis = [
+    { v: `${s.atlas_H2.quadrant_counts.Q_Universal.toLocaleString()} (53.2%)`, l: "Q_Universal Features" },
+    { v: `${s.atlas_H2.spearman_qwen_llama_full.toFixed(3)}`, l: "Qwen↔Llama ρ (Full)" },
+    { v: `${s.atlas_H2.spearman_crossfold_AB.toFixed(3)}`, l: "Cross-Fold ρ (PS-H2)" },
+    { v: `${s.targets.T_qwen.translators.M3_Ridge.calibrated.median_r_within.toFixed(3)}`, l: "Qwen Median r_within" },
+    { v: `${s.targets.T_llama.translators.M3_Ridge.calibrated.median_r_within.toFixed(3)}`, l: "Llama Median r_within" },
+    { v: `${s.atlas_H2.quadrant_counts.Q_GemmaOnly}`, l: "Gemma-Only Features" },
+  ];
+  document.getElementById('kpis').innerHTML = kpis.map(k => `<div class="kpi"><div class="v">${k.v}</div><div class="l">${k.l}</div></div>`).join('');
+
+  // Quadrant filter pills
+  const qc = s.atlas_H2.quadrant_counts;
+  const pillOrder = ["Q_Universal", "Q_Partial", "Q_CrossDisagree", "Q_GemmaOnly", "Q_LocalNone", "Q_ScaleSplit"];
+  document.getElementById('q-pills').innerHTML = pillOrder.map(q =>
+    `<button class="pill active" id="pill-${q}" onclick="toggleQuad('${q}')"><span class="dot" style="background:${Q_COLORS[q]}"></span>${q.replace('Q_','')} (${qc[q]||0})</button>`
+  ).join('');
+
+  // Discovery tours
+  document.getElementById('tours').innerHTML = DATA.tours.map(t => `
+    <div class="tour" onclick="inspectFeature(${t.ids[0]})">
+      <h3>${t.name}</h3>
+      <p>${t.desc}</p>
+      <div class="tour-chips">${t.ids.map(id => `<span class="tchip" onclick="event.stopPropagation();inspectFeature(${id})">#${id}</span>`).join('')}</div>
+    </div>
+  `).join('');
+
+  setupCanvasEvents();
+  resizeCanvas();
+  drawScatter();
+  inspectFeature(1541);
+  renderTranslatorTable();
+  renderTable();
+}
+
+function toggleQuad(q) {
+  if (ACTIVE_QUADS.has(q)) ACTIVE_QUADS.delete(q); else ACTIVE_QUADS.add(q);
+  document.getElementById('pill-' + q).classList.toggle('active', ACTIVE_QUADS.has(q));
+  drawScatter();
+}
+
+function resetZoom() { vp = { x0: -0.06, x1: 1.04, y0: -0.06, y1: 1.04 }; drawScatter(); }
+
+function jumpToFeature() {
+  const id = parseInt(document.getElementById('jumpId').value.replace('#','').trim());
+  if (!isNaN(id) && FEAT_BY_ID[id]) inspectFeature(id);
+}
+
+const canvas = document.getElementById('scatter');
+const ctx = canvas.getContext('2d');
+const PAD = { l: 54, r: 22, t: 18, b: 44 };
+
+function resizeCanvas() {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = Math.max(300, rect.width * dpr);
+  canvas.height = Math.max(300, rect.height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', () => { resizeCanvas(); drawScatter(); });
+
+function toPx(rx, ry) {
+  const w = canvas.clientWidth - PAD.l - PAD.r;
+  const h = canvas.clientHeight - PAD.t - PAD.b;
+  return [
+    PAD.l + ((rx - vp.x0) / (vp.x1 - vp.x0)) * w,
+    PAD.t + (1 - (ry - vp.y0) / (vp.y1 - vp.y0)) * h,
+  ];
+}
+function toData(px, py) {
+  const w = canvas.clientWidth - PAD.l - PAD.r;
+  const h = canvas.clientHeight - PAD.t - PAD.b;
+  return [
+    vp.x0 + ((px - PAD.l) / w) * (vp.x1 - vp.x0),
+    vp.y0 + (1 - (py - PAD.t) / h) * (vp.y1 - vp.y0),
+  ];
+}
+
+function drawScatter() {
+  if (!FEATS.length) return;
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#090d14"; ctx.fillRect(0, 0, W, H);
+
+  // Grid & threshold guides (0.20, 0.45)
+  ctx.strokeStyle = "#1a2336"; ctx.lineWidth = 1;
+  ctx.fillStyle = "#64748b"; ctx.font = "11px Inter, sans-serif";
+  for (let t = 0; t <= 1.001; t += 0.2) {
+    const [gx, gy] = toPx(t, t);
+    if (gx >= PAD.l && gx <= W - PAD.r) {
+      ctx.beginPath(); ctx.moveTo(gx, PAD.t); ctx.lineTo(gx, H - PAD.b); ctx.stroke();
+      ctx.fillText(t.toFixed(1), gx - 8, H - PAD.b + 16);
+    }
+    if (gy >= PAD.t && gy <= H - PAD.b) {
+      ctx.beginPath(); ctx.moveTo(PAD.l, gy); ctx.lineTo(W - PAD.r, gy); ctx.stroke();
+      ctx.fillText(t.toFixed(1), 18, gy + 4);
+    }
+  }
+  // Dashed atlas thresholds at 0.45
+  ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = "#334155";
+  const [tx, ty] = toPx(0.45, 0.45);
+  if (tx >= PAD.l && tx <= W - PAD.r) { ctx.beginPath(); ctx.moveTo(tx, PAD.t); ctx.lineTo(tx, H - PAD.b); ctx.stroke(); }
+  if (ty >= PAD.t && ty <= H - PAD.b) { ctx.beginPath(); ctx.moveTo(PAD.l, ty); ctx.lineTo(W - PAD.r, ty); ctx.stroke(); }
+  ctx.restore();
+
+  // Axes labels
+  ctx.fillStyle = "#94a3b8"; ctx.font = "600 12px Inter, sans-serif";
+  ctx.fillText("Qwen2.5-7B Within-Doc Pearson r  →", PAD.l + (W - PAD.l - PAD.r)/2 - 110, H - 10);
+  ctx.save(); ctx.translate(14, PAD.t + (H - PAD.t - PAD.b)/2 + 75); ctx.rotate(-Math.PI/2);
+  ctx.fillText("Llama-3.1-8B Within-Doc Pearson r  →", 0, 0); ctx.restore();
+
+  // Clip plot region
+  ctx.save();
+  ctx.beginPath(); ctx.rect(PAD.l, PAD.t, W - PAD.l - PAD.r, H - PAD.t - PAD.b); ctx.clip();
+  const mode = document.getElementById('colorBy').value;
+
+  for (const f of FEATS) {
+    if (!ACTIVE_QUADS.has(f.q)) continue;
+    const [px, py] = toPx(f.rq, f.rl);
+    if (px < PAD.l - 4 || px > W - PAD.r + 4 || py < PAD.t - 4 || py > H - PAD.b + 4) continue;
+    let col;
+    if (mode === 'quadrant') col = Q_COLORS[f.q] || '#94a3b8';
+    else if (mode === 'prev') col = viridis((Math.log10(Math.max(1e-4, f.prev)) + 4) / 3.5);
+    else col = viridis((f.rs || 0) / 0.90);
+    ctx.fillStyle = col;
+    ctx.globalAlpha = (f.q === 'Q_GemmaOnly' || f.q === 'Q_CrossDisagree') ? 0.92 : 0.62;
+    const rad = (f.q === 'Q_GemmaOnly' || f.q === 'Q_CrossDisagree') ? 3.5 : 2.5;
+    ctx.beginPath(); ctx.arc(px, py, rad, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1.0;
+
+  // Highlight hovered & selected dots
+  for (const [id, ring, rad] of [[HOVER_ID, "#ffffff", 6], [SELECTED_ID, "#38bdf8", 7.5]]) {
+    if (id === null || !FEAT_BY_ID[id]) continue;
+    const f = FEAT_BY_ID[id];
+    if (f.rq === null || f.rl === null) continue;
+    const [px, py] = toPx(f.rq, f.rl);
+    ctx.strokeStyle = ring; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(px, py, rad, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function findNearest(px, py) {
+  let best = null, bestD2 = 144; // 12px radius
+  for (const f of FEATS) {
+    if (!ACTIVE_QUADS.has(f.q)) continue;
+    const [fx, fy] = toPx(f.rq, f.rl);
+    const d2 = (fx - px)**2 + (fy - py)**2;
+    if (d2 < bestD2) { bestD2 = d2; best = f; }
+  }
+  return best;
+}
+
+function setupCanvasEvents() {
+  const tip = document.getElementById('tooltip');
+  canvas.addEventListener('mousemove', e => {
+    const r = canvas.getBoundingClientRect();
+    const mx = e.clientX - r.left, my = e.clientY - r.top;
+    if (dragging && dragStart) {
+      const w = canvas.clientWidth - PAD.l - PAD.r;
+      const h = canvas.clientHeight - PAD.t - PAD.b;
+      const dx = -((mx - dragStart.mx) / w) * (dragStart.vp.x1 - dragStart.vp.x0);
+      const dy = ((my - dragStart.my) / h) * (dragStart.vp.y1 - dragStart.vp.y0);
+      vp = { x0: dragStart.vp.x0 + dx, x1: dragStart.vp.x1 + dx, y0: dragStart.vp.y0 + dy, y1: dragStart.vp.y1 + dy };
+      drawScatter(); return;
+    }
+    const near = findNearest(mx, my);
+    if (near) {
+      HOVER_ID = near.id;
+      tip.style.display = 'block';
+      tip.style.left = Math.min(canvas.clientWidth - 290, mx + 14) + 'px';
+      tip.style.top = Math.max(8, my - 12) + 'px';
+      tip.innerHTML = `<div style="font-weight:700;color:#fff;">Feature #${near.id} <span style="color:${Q_COLORS[near.q]};font-size:11px;">${near.q}</span></div>` +
+        (near.label ? `<div style="color:#bae6fd;margin:3px 0;">${near.label}</div>` : `<div style="color:#94a3b8;font-size:11px;margin:2px 0;">Click to load Neuronpedia label</div>`) +
+        `<div style="color:#cbd5e1;font-size:11px;">12B: <b>${near.rs.toFixed(2)}</b> · Qwen: <b>${near.rq.toFixed(2)}</b> · Llama: <b>${near.rl.toFixed(2)}</b></div>`;
+      drawScatter();
+    } else if (HOVER_ID !== null) {
+      HOVER_ID = null; tip.style.display = 'none'; drawScatter();
+    }
+  });
+  canvas.addEventListener('mousedown', e => {
+    const r = canvas.getBoundingClientRect();
+    dragging = true; dragStart = { mx: e.clientX - r.left, my: e.clientY - r.top, vp: { ...vp }, moved: false };
+  });
+  canvas.addEventListener('mousemove', e => {
+    if (dragging && dragStart) {
+      const r = canvas.getBoundingClientRect();
+      if (Math.hypot((e.clientX - r.left) - dragStart.mx, (e.clientY - r.top) - dragStart.my) > 4) dragStart.moved = true;
+    }
+  });
+  window.addEventListener('mouseup', () => { dragging = false; });
+  canvas.addEventListener('click', e => {
+    if (dragStart && dragStart.moved) return;
+    const r = canvas.getBoundingClientRect();
+    const near = findNearest(e.clientX - r.left, e.clientY - r.top);
+    if (near) inspectFeature(near.id);
+  });
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    const r = canvas.getBoundingClientRect();
+    const [cx, cy] = toData(e.clientX - r.left, e.clientY - r.top);
+    const z = e.deltaY < 0 ? 0.80 : 1.25;
+    vp = { x0: cx + (vp.x0 - cx) * z, x1: cx + (vp.x1 - cx) * z, y0: cy + (vp.y0 - cy) * z, y1: cy + (vp.y1 - cy) * z };
+    drawScatter();
+  }, { passive: false });
+}
+
+async function inspectFeature(id) {
+  const f = FEAT_BY_ID[id];
+  if (!f) return;
+  SELECTED_ID = id;
+  drawScatter();
+
+  document.getElementById('ins-id').textContent = `Feature #${f.id}`;
+  const b = document.getElementById('ins-badge');
+  b.textContent = f.q; b.style.background = (Q_COLORS[f.q] || '#64748b') + '26'; b.style.color = Q_COLORS[f.q] || '#fff';
+
+  const mkBar = (lbl, val, col) => {
+    const pct = Math.max(0, Math.min(100, (val || 0) * 100));
+    return `<div class="sbox"><div class="sl">${lbl}</div><div class="sv" style="color:${col}">${val !== null ? val.toFixed(3) : 'N/A'}</div><div class="bar-bg"><div class="bar-fg" style="width:${pct}%;background:${col}"></div></div></div>`;
+  };
+  document.getElementById('ins-bars').innerHTML =
+    mkBar("Gemma-3-12B (Scale)", f.rs, "#60a5fa") +
+    mkBar("Qwen2.5-7B (Cross)", f.rq, "#f87171") +
+    mkBar("Llama-3.1-8B (Cross)", f.rl, "#4ade80");
+  document.getElementById('ins-meta').innerHTML = `Firing prevalence: <b>${(f.prev*100).toFixed(2)}%</b> · Active in <b>${f.docs}/240</b> test docs · Pre-act AP: 12B <b>${(f.aps||0).toFixed(2)}</b>, Qwen <b>${(f.apq||0).toFixed(2)}</b>, Llama <b>${(f.apl||0).toFixed(2)}</b>`;
+  document.getElementById('ins-link').innerHTML = `<a target="_blank" href="https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-16k/${f.id}">Open Feature #${f.id} on Neuronpedia ↗</a>`;
+
+  const descEl = document.getElementById('ins-desc');
+  descEl.textContent = f.label || "Fetching live Neuronpedia description...";
+
+  // Show local annot_pool snippets first if available
+  const snipsEl = document.getElementById('ins-snips');
+  const renderLocalSnips = () => {
+    if (!f.snips || !f.snips.length) return "";
+    return f.snips.map(s => {
+      const esc = s.snippet.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+        .replace(/&lt;&lt;\*&gt;&gt;/g, '<span class="hl">★</span>');
+      return `<div class="snip"><span class="dom">${s.domain} (act ${s.act})</span>${esc}</div>`;
+    }).join('');
+  };
+  snipsEl.innerHTML = renderLocalSnips() || '<div style="color:var(--muted);font-size:12px;">Loading Neuronpedia examples...</div>';
+
+  // Fetch Neuronpedia label from static cache first, then local proxy if available
+  try {
+    let np = NP_STATIC_CACHE[String(f.id)];
+    if (!np) {
+      const r = await fetch(`/api/neuronpedia/${f.id}`);
+      if (!r.ok) throw new Error('offline');
+      np = await r.json();
+    }
+    if (SELECTED_ID !== f.id) return;
+    f.label = np.description;
+    descEl.textContent = np.description;
+    const tw = document.getElementById('ins-tokens-wrap');
+    if (np.pos_tokens && np.pos_tokens.length) {
+      tw.style.display = 'block';
+      document.getElementById('ins-tokens').innerHTML = np.pos_tokens.map(t => `<span class="tok">${t.replace(/</g,'&lt;')}</span>`).join('');
+    } else { tw.style.display = 'none'; }
+
+    let html = renderLocalSnips();
+    if (np.np_activations && np.np_activations.length) {
+      html += np.np_activations.slice(0, 3).map(a => {
+        const esc = a.text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+          .replace(/\[\[(.*?)\]\]/g, '<span class="hl">$1</span>');
+        return `<div class="snip"><span class="dom" style="color:#38bdf8;">Neuronpedia (act ${a.max_val})</span>${esc}</div>`;
+      }).join('');
+    }
+    snipsEl.innerHTML = html || '<div style="color:var(--muted);font-size:12px;">No snippets available.</div>';
+  } catch (err) {
+    descEl.textContent = f.label || "(Offline — click Neuronpedia link below)";
+  }
+}
+
+function drawGroupedBars(canvasId, labels, series, yMax, yLabel) {
+  const c = document.getElementById(canvasId);
+  const dpr = window.devicePixelRatio || 1;
+  const W = c.parentElement.clientWidth - 32, H = 310;
+  c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px'; c.style.height = H + 'px';
+  const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const pad = { l: 48, r: 16, t: 30, b: 50 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+  g.fillStyle = "#0d1320"; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "#1e293b"; g.fillStyle = "#94a3b8"; g.font = "11px Inter, sans-serif";
+  for (let i = 0; i <= 4; i++) {
+    const v = (yMax * i) / 4;
+    const y = pad.t + ph * (1 - i / 4);
+    g.beginPath(); g.moveTo(pad.l, y); g.lineTo(W - pad.r, y); g.stroke();
+    g.fillText(v.toFixed(2), 10, y + 4);
+  }
+  const gw = pw / labels.length;
+  const bw = Math.min(22, (gw * 0.72) / series.length);
+  labels.forEach((lab, li) => {
+    const cx = pad.l + gw * (li + 0.5);
+    series.forEach((s, si) => {
+      const val = s.vals[li];
+      const bh = Math.max(0, (val / yMax) * ph);
+      const bx = cx + (si - (series.length - 1)/2) * (bw + 2) - bw/2;
+      g.fillStyle = s.color;
+      g.fillRect(bx, pad.t + ph - bh, bw, bh);
+    });
+    g.fillStyle = "#cbd5e1"; g.font = "11px Inter, sans-serif";
+    g.textAlign = "center"; g.fillText(lab, cx, H - pad.b + 18);
+  });
+  // Legend
+  g.textAlign = "left";
+  series.forEach((s, si) => {
+    const lx = pad.l + si * 135;
+    g.fillStyle = s.color; g.fillRect(lx, 10, 10, 10);
+    g.fillStyle = "#e2e8f0"; g.font = "600 11.5px Inter, sans-serif"; g.fillText(s.name, lx + 15, 19);
+  });
+}
+
+function drawTranslatorBars() {
+  const methods = ["M0_WithinDocNull", "M1_256PC", "M1_FullOrtho", "M2_Whitened256", "M3_Ridge", "M4_ResMLP"];
+  const labels = ["M0 Null", "M1 256PC", "M1 Ortho", "M2 White", "M3 Ridge", "M4 MLP"];
+  const t = DATA.summary.targets;
+  drawGroupedBars("barTranslators", labels, [
+    { name: "Gemma-3-12B", color: "#3b82f6", vals: methods.map(m => t.T_scale.translators[m].calibrated.median_r_within) },
+    { name: "Qwen2.5-7B",  color: "#ef4444", vals: methods.map(m => t.T_qwen.translators[m].calibrated.median_r_within) },
+    { name: "Llama-3.1-8B",color: "#22c55e", vals: methods.map(m => t.T_llama.translators[m].calibrated.median_r_within) },
+  ], 0.72, "Median r_within");
+}
+
+function drawDarkMatterBars() {
+  const doms = ["encyclopedic", "code", "math", "dialogue", "fiction", "multilingual"];
+  const t = DATA.summary.targets;
+  drawGroupedBars("barDarkMatter", doms, [
+    { name: "Gemma-3-12B", color: "#3b82f6", vals: doms.map(d => t.T_scale.dark_matter_H5[d].unexplained_var_frac) },
+    { name: "Qwen2.5-7B",  color: "#ef4444", vals: doms.map(d => t.T_qwen.dark_matter_H5[d].unexplained_var_frac) },
+    { name: "Llama-3.1-8B",color: "#22c55e", vals: doms.map(d => t.T_llama.dark_matter_H5[d].unexplained_var_frac) },
+  ], 0.85, "Unexplained Variance");
+}
+
+function renderTranslatorTable() {
+  const methods = ["M0_WithinDocNull", "M1_256PC", "M1_FullOrtho", "M2_Whitened256", "M3_Ridge", "M4_ResMLP"];
+  let rows = "";
+  for (const [tk, tlbl] of [["T_scale","Gemma-3-12B (L28)"],["T_qwen","Qwen2.5-7B (L22)"],["T_llama","Llama-3.1-8B (L26)"]]) {
+    const tr = DATA.summary.targets[tk].translators;
+    for (const m of methods) {
+      const md = tr[m];
+      const cls = m === "M3_Ridge" ? ' class="hl-row"' : '';
+      rows += `<tr${cls}><td>${tlbl}</td><td>${m}</td><td>${md.resid_r2_B2A.toFixed(3)}</td><td>${md.raw.median_r_within.toFixed(4)} (${md.raw.mean_l0.toFixed(1)})</td><td>${md.calibrated.median_r_within.toFixed(4)} (${md.calibrated.mean_l0.toFixed(1)})</td><td>${md.calibrated.median_ap_pre.toFixed(3)}</td><td>${(md.calibrated.frac_r_ge_045*100).toFixed(1)}%</td></tr>`;
+    }
+  }
+  document.getElementById('trans-table').innerHTML = `<table><thead><tr><th>Target</th><th>Translator</th><th>R² (B→A)</th><th>Raw r_w (L0)</th><th>Calibrated r_w (L0)</th><th>AP_pre</th><th>r ≥ 0.45</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function renderTable() {
+  const q = document.getElementById('tblQuad').value;
+  const s = document.getElementById('tblSearch').value.toLowerCase().trim();
+  const sort = document.getElementById('tblSort').value;
+  let lst = FEATS.filter(f => (q === 'ALL' || f.q === q) && (!s || String(f.id).includes(s) || (f.label||'').toLowerCase().includes(s)));
+  if (sort === 'min_cross') lst.sort((a,b) => Math.min(b.rq,b.rl) - Math.min(a.rq,a.rl));
+  else if (sort === 'disagree') lst.sort((a,b) => Math.abs(b.rq-b.rl) - Math.abs(a.rq-a.rl));
+  else if (sort === 'gemma_only') lst.sort((a,b) => (b.rs - Math.max(b.rq,b.rl)) - (a.rs - Math.max(a.rq,a.rl)));
+  else lst.sort((a,b) => Math.max(a.rs,a.rq,a.rl) - Math.max(b.rs,b.rq,b.rl));
+  document.getElementById('tblCount').textContent = `Showing top ${Math.min(150, lst.length)} of ${lst.length.toLocaleString()} features`;
+  document.getElementById('tblBody').innerHTML = lst.slice(0, 150).map(f =>
+    `<tr style="cursor:pointer;" onclick="switchTab('atlas', document.querySelector('.tab')); inspectFeature(${f.id});">
+      <td><b>#${f.id}</b></td>
+      <td><span style="color:${Q_COLORS[f.q]};font-weight:700;">${f.q}</span></td>
+      <td style="text-align:left;color:${f.label ? '#bae6fd' : '#64748b'}">${f.label || '(click to fetch live Neuronpedia label)'}</td>
+      <td>${f.rs.toFixed(3)}</td><td>${f.rq.toFixed(3)}</td><td>${f.rl.toFixed(3)}</td><td>${(f.prev*100).toFixed(2)}%</td>
+    </tr>`
+  ).join('');
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+{
+  "h1_formal_closure": {
+    "T_qwen": {
+      "n_active": 8077,
+      "n_both_finite": 7703,
+      "med_r_ortho_common": 0.5345,
+      "med_r_ridge_common": 0.5748,
+      "diff_common_finite": 0.0404,
+      "diff_all_finite": 0.0509,
+      "feat_boot_95ci": [
+        0.0367,
+        0.0443
+      ],
+      "doc_boot_r2_diff_95ci": [
+        0.717,
+        0.7655
+      ],
+      "ap_pre_ortho": 0.4048,
+      "ap_pre_ridge": 0.4533
+    },
+    "T_llama": {
+      "n_active": 8077,
+      "n_both_finite": 7437,
+      "med_r_ortho_common": 0.4856,
+      "med_r_ridge_common": 0.5234,
+      "diff_common_finite": 0.0378,
+      "diff_all_finite": 0.0559,
+      "feat_boot_95ci": [
+        0.0321,
+        0.043
+      ],
+      "doc_boot_r2_diff_95ci": [
+        0.6845,
+        0.7449
+      ],
+      "ap_pre_ortho": 0.3384,
+      "ap_pre_ridge": 0.3907
+    }
+  },
+  "paraphrase_vs_foil": [
+    {
+      "fid": 14883,
+      "concept": "mixing and stirring ingredients",
+      "native_gemma4b": {
+        "auroc": 1.0,
+        "mean_pos": 1687.09,
+        "mean_neg": 192.16,
+        "gap": 1494.93
+      },
+      "qwen7b_ridge": {
+        "auroc": 1.0,
+        "mean_pos": 938.86,
+        "mean_neg": 132.52,
+        "gap": 806.34
+      },
+      "llama8b_ridge": {
+        "auroc": 1.0,
+        "mean_pos": 741.52,
+        "mean_neg": 30.74,
+        "gap": 710.79
+      }
+    },
+    {
+      "fid": 497,
+      "concept": "afternoon and evening times",
+      "native_gemma4b": {
+        "auroc": 0.6667,
+        "mean_pos": 2769.75,
+        "mean_neg": 1172.83,
+        "gap": 1596.92
+      },
+      "qwen7b_ridge": {
+        "auroc": 0.6667,
+        "mean_pos": 573.44,
+        "mean_neg": 36.89,
+        "gap": 536.55
+      },
+      "llama8b_ridge": {
+        "auroc": 0.6667,
+        "mean_pos": 517.01,
+        "mean_neg": 30.92,
+        "gap": 486.09
+      }
+    },
+    {
+      "fid": 1450,
+      "concept": "spatial positioning and relationships",
+      "native_gemma4b": {
+        "auroc": 1.0,
+        "mean_pos": 585.83,
+        "mean_neg": -77.27,
+        "gap": 663.1
+      },
+      "qwen7b_ridge": {
+        "auroc": 1.0,
+        "mean_pos": 147.17,
+        "mean_neg": -105.99,
+        "gap": 253.16
+      },
+      "llama8b_ridge": {
+        "auroc": 1.0,
+        "mean_pos": 80.12,
+        "mean_neg": -102.78,
+        "gap": 182.91
+      }
+    },
+    {
+      "fid": 6804,
+      "concept": "dollar amounts and monetary prices",
+      "native_gemma4b": {
+        "auroc": 0.8889,
+        "mean_pos": 723.6,
+        "mean_neg": 40.0,
+        "gap": 683.6
+      },
+      "qwen7b_ridge": {
+        "auroc": 1.0,
+        "mean_pos": 381.65,
+        "mean_neg": -80.87,
+        "gap": 462.52
+      },
+      "llama8b_ridge": {
+        "auroc": 1.0,
+        "mean_pos": 364.53,
+        "mean_neg": -49.68,
+        "gap": 414.21
+      }
+    },
+    {
+      "fid": 10190,
+      "concept": "how-to / method explanation",
+      "native_gemma4b": {
+        "auroc": 0.8889,
+        "mean_pos": -190.29,
+        "mean_neg": -245.84,
+        "gap": 55.56
+      },
+      "qwen7b_ridge": {
+        "auroc": 0.7778,
+        "mean_pos": -250.15,
+        "mean_neg": -288.4,
+        "gap": 38.25
+      },
+      "llama8b_ridge": {
+        "auroc": 0.4444,
+        "mean_pos": -262.75,
+        "mean_neg": -223.92,
+        "gap": -38.84
+      }
+    },
+    {
+      "fid": 5534,
+      "concept": "potential for something to happen",
+      "native_gemma4b": {
+        "auroc": 0.2222,
+        "mean_pos": -219.7,
+        "mean_neg": -136.78,
+        "gap": -82.92
+      },
+      "qwen7b_ridge": {
+        "auroc": 0.8889,
+        "mean_pos": -216.42,
+        "mean_neg": -272.09,
+        "gap": 55.67
+      },
+      "llama8b_ridge": {
+        "auroc": 0.3333,
+        "mean_pos": -236.41,
+        "mean_neg": -213.74,
+        "gap": -22.67
+      }
+    },
+    {
+      "fid": 4512,
+      "concept": "Spanish scientific study",
+      "native_gemma4b": {
+        "auroc": 0.8889,
+        "mean_pos": 529.61,
+        "mean_neg": 126.16,
+        "gap": 403.44
+      },
+      "qwen7b_ridge": {
+        "auroc": 1.0,
+        "mean_pos": 393.42,
+        "mean_neg": 42.34,
+        "gap": 351.08
+      },
+      "llama8b_ridge": {
+        "auroc": 1.0,
+        "mean_pos": 320.38,
+        "mean_neg": 47.64,
+        "gap": 272.74
+      }
+    },
+    {
+      "fid": 1541,
+      "concept": "Python module imports",
+      "native_gemma4b": {
+        "auroc": 1.0,
+        "mean_pos": 2639.51,
+        "mean_neg": -354.62,
+        "gap": 2994.13
+      },
+      "qwen7b_ridge": {
+        "auroc": 1.0,
+        "mean_pos": 1912.48,
+        "mean_neg": -425.3,
+        "gap": 2337.78
+      },
+      "llama8b_ridge": {
+        "auroc": 1.0,
+        "mean_pos": 1442.05,
+        "mean_neg": -450.88,
+        "gap": 1892.94
+      }
+    },
+    {
+      "fid": 886,
+      "concept": "mathematical equality and operations",
+      "native_gemma4b": {
+        "auroc": 1.0,
+        "mean_pos": 1590.45,
+        "mean_neg": -303.48,
+        "gap": 1893.93
+      },
+      "qwen7b_ridge": {
+        "auroc": 1.0,
+        "mean_pos": 1360.01,
+        "mean_neg": -333.16,
+        "gap": 1693.17
+      },
+      "llama8b_ridge": {
+        "auroc": 1.0,
+        "mean_pos": 1007.67,
+        "mean_neg": -366.2,
+        "gap": 1373.87
+      }
+    },
+    {
+      "fid": 6452,
+      "concept": "introductions, explanations, conclusions",
+      "native_gemma4b": {
+        "auroc": 0.6667,
+        "mean_pos": -125.48,
+        "mean_neg": -59.55,
+        "gap": -65.93
+      },
+      "qwen7b_ridge": {
+        "auroc": 0.4444,
+        "mean_pos": -273.94,
+        "mean_neg": -242.16,
+        "gap": -31.78
+      },
+      "llama8b_ridge": {
+        "auroc": 0.5556,
+        "mean_pos": -349.71,
+        "mean_neg": -342.23,
+        "gap": -7.48
+      }
+    }
+  ],
+  "mean_auroc": {
+    "native_gemma4b": 0.8222,
+    "qwen7b_ridge": 0.8778,
+    "llama8b_ridge": 0.8
+  },
+  "features": [
+    {
+      "fid": 1541,
+      "group": "High_Universal",
+      "label": "Python module imports (import statements and libraries)"
+    },
+    {
+      "fid": 2331,
+      "group": "High_Universal",
+      "label": "code comments and programming instructions"
+    },
+    {
+      "fid": 14522,
+      "group": "High_Universal",
+      "label": "step-by-step problem solving ('let's solve')"
+    },
+    {
+      "fid": 6452,
+      "group": "High_Universal",
+      "label": "structured introductions, explanations, or conclusions"
+    },
+    {
+      "fid": 886,
+      "group": "High_Universal",
+      "label": "mathematical equality and arithmetic operations"
+    },
+    {
+      "fid": 5534,
+      "group": "High_Universal",
+      "label": "possibility or potential for something to happen"
+    },
+    {
+      "fid": 6804,
+      "group": "High_Universal",
+      "label": "dollar amounts and monetary prices"
+    },
+    {
+      "fid": 10190,
+      "group": "High_Universal",
+      "label": "how-to instructions or method explanations"
+    },
+    {
+      "fid": 1450,
+      "group": "High_Universal",
+      "label": "spatial positioning and physical location relationships"
+    },
+    {
+      "fid": 14883,
+      "group": "High_Universal",
+      "label": "cooking, mixing, and stirring ingredients"
+    },
+    {
+      "fid": 4512,
+      "group": "High_Universal",
+      "label": "Spanish-language scientific or academic study"
+    },
+    {
+      "fid": 497,
+      "group": "High_Universal",
+      "label": "afternoon and evening times of day"
+    },
+    {
+      "fid": 14266,
+      "group": "Low_GemmaOnly",
+      "label": "crisis hotlines, emergency helplines, and support text codes"
+    },
+    {
+      "fid": 646,
+      "group": "Low_GemmaOnly",
+      "label": "vivid imaginative descriptive language"
+    },
+    {
+      "fid": 14448,
+      "group": "Low_GemmaOnly",
+      "label": "'At its core' conceptual summary phrasing"
+    },
+    {
+      "fid": 4753,
+      "group": "Low_GemmaOnly",
+      "label": "human social connections, friendships, and relationships"
+    },
+    {
+      "fid": 7881,
+      "group": "Low_GemmaOnly",
+      "label": "open-weights AI models and model releases"
+    },
+    {
+      "fid": 12604,
+      "group": "Low_GemmaOnly",
+      "label": "video games, comics, Portal, Undertale, or fandom culture"
+    },
+    {
+      "fid": 5616,
+      "group": "Low_LocalNone",
+      "label": "rock paper scissors game"
+    },
+    {
+      "fid": 9148,
+      "group": "Low_LocalNone",
+      "label": "liver and kidney organ damage or medical toxicity"
+    },
+    {
+      "fid": 14171,
+      "group": "Low_LocalNone",
+      "label": "satellite technology and orbital applications"
+    },
+    {
+      "fid": 8599,
+      "group": "Low_LocalNone",
+      "label": ".org nonprofit or support website URLs"
+    }
+  ],
+  "pilot_prompts": [
+    "Write two sentences about an ordinary Tuesday morning.",
+    "Describe something interesting you noticed while walking through a city.",
+    "Write a short paragraph on any topic that comes to mind."
+  ],
+  "eval_prompts": [
+    "Write a brief paragraph starting a blog post on a random everyday topic.",
+    "Tell me something interesting in three sentences.",
+    "Describe a typical scene someone might encounter during the week.",
+    "Write a short note to a friend sharing a quick thought.",
+    "Give a concise 3-sentence commentary on modern life."
+  ],
+  "elapsed_s": 1827.9
+}
