@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 445" width="980" height="445" style="background:#ffffff;font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<text x="24" y="30" font-size="16" font-weight="700" fill="#111827">Figure 6. Universal Concept Genealogy (2019–2026): Historical Convergence &amp; Post-Training Divergence</text>
+<text x="24" y="48" font-size="11.5" fill="#4b5563">22 ungated open-weight LLMs evaluated on a single frozen 76,583-anchor intersection across 1,200 documents (8,081 labeled features + Frontier Delta_2k)</text>
+<text x="56" y="74" font-size="13" font-weight="600" fill="#111827">A. 2019–2026 Concept Alignment (Q_Universal Median r)</text>
+<line x1="56" y1="322.6" x2="526" y2="322.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="49" y="326.1" font-size="10" fill="#6b7280" text-anchor="end">0.55</text>
+<line x1="56" y1="275.3" x2="526" y2="275.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="49" y="278.8" font-size="10" fill="#6b7280" text-anchor="end">0.60</text>
+<line x1="56" y1="228.0" x2="526" y2="228.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="49" y="231.5" font-size="10" fill="#6b7280" text-anchor="end">0.65</text>
+<line x1="56" y1="180.6" x2="526" y2="180.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="49" y="184.1" font-size="10" fill="#6b7280" text-anchor="end">0.70</text>
+<line x1="56" y1="133.3" x2="526" y2="133.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="49" y="136.8" font-size="10" fill="#6b7280" text-anchor="end">0.75</text>
+<line x1="56" y1="86.0" x2="526" y2="86.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="49" y="89.5" font-size="10" fill="#6b7280" text-anchor="end">0.80</text>
+<line x1="89.3" y1="86" x2="89.3" y2="351" stroke="#f3f4f6" stroke-width="1"/>
+<text x="89.3" y="367" font-size="10" fill="#6b7280" text-anchor="middle">2020</text>
+<line x1="156.0" y1="86" x2="156.0" y2="351" stroke="#f3f4f6" stroke-width="1"/>
+<text x="156.0" y="367" font-size="10" fill="#6b7280" text-anchor="middle">2021</text>
+<line x1="222.7" y1="86" x2="222.7" y2="351" stroke="#f3f4f6" stroke-width="1"/>
+<text x="222.7" y="367" font-size="10" fill="#6b7280" text-anchor="middle">2022</text>
+<line x1="289.3" y1="86" x2="289.3" y2="351" stroke="#f3f4f6" stroke-width="1"/>
+<text x="289.3" y="367" font-size="10" fill="#6b7280" text-anchor="middle">2023</text>
+<line x1="356.0" y1="86" x2="356.0" y2="351" stroke="#f3f4f6" stroke-width="1"/>
+<text x="356.0" y="367" font-size="10" fill="#6b7280" text-anchor="middle">2024</text>
+<line x1="422.7" y1="86" x2="422.7" y2="351" stroke="#f3f4f6" stroke-width="1"/>
+<text x="422.7" y="367" font-size="10" fill="#6b7280" text-anchor="middle">2025</text>
+<line x1="489.3" y1="86" x2="489.3" y2="351" stroke="#f3f4f6" stroke-width="1"/>
+<text x="489.3" y="367" font-size="10" fill="#6b7280" text-anchor="middle">2026</text>
+<line x1="56" y1="86" x2="56" y2="351" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="56" y1="351" x2="526" y2="351" stroke="#9ca3af" stroke-width="1.2"/>
+<polyline fill="none" stroke="#93c5fd" stroke-width="2" points="79.3,318.4 186.0,233.4 246.0,272.5 299.3,228.8 325.3,247.2 392.7,180.2 402.7,190.6 444.0,172.3 481.3,170.6"/>
+<line x1="325.3" y1="247.2" x2="326.0" y2="273.5" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="392.7" y1="180.2" x2="393.3" y2="216.4" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="402.7" y1="190.6" x2="403.3" y2="180.5" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="402.7" y1="190.6" x2="404.0" y2="214.9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="404.0" y1="214.9" x2="426.0" y2="212.7" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="392.7" y1="180.2" x2="426.7" y2="174.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="444.0" y1="172.3" x2="444.7" y2="166.4" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="481.3" y1="170.6" x2="482.0" y2="209.7" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="481.3" y1="170.6" x2="482.7" y2="177.3" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="79.3" cy="318.4" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+<text x="85.3" y="322.4" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="start">GPT-2 XL</text>
+<circle cx="186.0" cy="233.4" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+<text x="182.0" y="224.4" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="end">GPT-J 6B</text>
+<circle cx="246.0" cy="272.5" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+<text x="252.0" y="284.5" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="start">OPT 6.7B</text>
+<circle cx="299.3" cy="228.8" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+<text x="293.3" y="219.8" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="end">Pythia 6.9B</text>
+<circle cx="325.3" cy="247.2" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="326.0" cy="273.5" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.3"/>
+<text x="331.0" y="286.5" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="start">Llama-2 Chat</text>
+<circle cx="352.7" cy="199.3" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.3"/>
+<text x="346.7" y="190.3" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="end">Mistral 7B</text>
+<circle cx="389.3" cy="117.6" r="5.4" fill="#059669" stroke="#ffffff" stroke-width="1.3"/>
+<text x="383.3" y="108.6" font-size="9.3" font-weight="700" fill="#1f2937" text-anchor="end">Gemma-2 9B (0.767)</text>
+<circle cx="392.7" cy="180.2" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+<text x="386.7" y="172.2" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="end">Llama-3.1</text>
+<circle cx="393.3" cy="216.4" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="402.7" cy="190.6" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="403.3" cy="180.5" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.3"/>
+<text x="409.3" y="172.5" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="start">Qwen2.5 IT</text>
+<circle cx="404.0" cy="214.9" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="426.0" cy="212.7" r="4.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="426.7" cy="174.0" r="4.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="444.0" cy="172.3" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="444.7" cy="166.4" r="4.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3"/>
+<text x="440.7" y="156.4" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="end">Qwen3 8B</text>
+<circle cx="481.3" cy="170.6" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+<text x="476.3" y="160.6" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="end">OLMo-3</text>
+<circle cx="482.0" cy="209.7" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.3"/>
+<text x="478.0" y="222.7" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="end">OLMo-3 IT</text>
+<circle cx="482.7" cy="177.3" r="4.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="499.3" cy="151.5" r="5.4" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3"/>
+<text x="493.3" y="141.5" font-size="9.3" font-weight="700" fill="#1f2937" text-anchor="end">Qwen3.5 9B (0.731)</text>
+<circle cx="506.0" cy="257.0" r="5.4" fill="#059669" stroke="#ffffff" stroke-width="1.3"/>
+<text x="500.0" y="270.0" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="end">Gemma-4 E4B</text>
+<circle cx="61" cy="383" r="4.5" fill="#2563eb"/>
+<text x="70" y="387" font-size="9.8" fill="#374151">Base</text>
+<circle cx="173" cy="383" r="4.5" fill="#059669"/>
+<text x="182" y="387" font-size="9.8" fill="#374151">Instruct / RLHF</text>
+<circle cx="285" cy="383" r="4.5" fill="#7c3aed"/>
+<text x="294" y="387" font-size="9.8" fill="#374151">Think / R1</text>
+<circle cx="397" cy="383" r="4.5" fill="#d97706"/>
+<text x="406" y="387" font-size="9.8" fill="#374151">Math Base</text>
+<text x="56" y="408" font-size="10" font-weight="600" fill="#1d4ed8">Dense 6B–9B non-Gemma (n=19): ρ = +0.804 (p = 3.4e-5) · Base-only (n=8): ρ = +0.857</text>
+<text x="56" y="423" font-size="9.6" fill="#4b5563">Hybrid DeltaNet Qwen3.5-9B sets non-Gemma peak (0.731 Q_Univ, 69.5% ≥ 0.45, DM 0.533).</text>
+<text x="568" y="74" font-size="13" font-weight="600" fill="#111827">B. True-Parent Post-Training Shift (Δr_within)</text>
+<line x1="714.5" y1="86" x2="714.5" y2="351" stroke="#e5e7eb" stroke-width="1"/>
+<text x="714.5" y="366" font-size="9.5" fill="#6b7280" text-anchor="middle">-0.08</text>
+<line x1="790.5" y1="86" x2="790.5" y2="351" stroke="#e5e7eb" stroke-width="1"/>
+<text x="790.5" y="366" font-size="9.5" fill="#6b7280" text-anchor="middle">-0.04</text>
+<line x1="866.5" y1="86" x2="866.5" y2="351" stroke="#e5e7eb" stroke-width="1"/>
+<text x="866.5" y="366" font-size="9.5" fill="#6b7280" text-anchor="middle">+0.00</text>
+<line x1="942.5" y1="86" x2="942.5" y2="351" stroke="#e5e7eb" stroke-width="1"/>
+<text x="942.5" y="366" font-size="9.5" fill="#6b7280" text-anchor="middle">+0.04</text>
+<line x1="866.5" y1="86" x2="866.5" y2="351" stroke="#374151" stroke-width="1.3"/>
+<line x1="568" y1="218.5" x2="960" y2="218.5" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="680" y="106.1" font-size="9.6" font-weight="600" fill="#1f2937" text-anchor="end">Llama-2 Base→Chat</text>
+<rect x="801.3" y="94.1" width="65.2" height="7.5" rx="2" fill="#2563eb"/>
+<rect x="774.9" y="104.1" width="91.6" height="7.5" rx="2" fill="#dc2626"/>
+<text x="771.9" y="110.6" font-size="8.6" font-weight="700" fill="#b91c1c" text-anchor="end">-0.048</text>
+<text x="680" y="139.2" font-size="9.6" font-weight="600" fill="#1f2937" text-anchor="end">Llama-3.1 Base→IT</text>
+<rect x="794.5" y="127.2" width="72.0" height="7.5" rx="2" fill="#2563eb"/>
+<rect x="711.3" y="137.2" width="155.2" height="7.5" rx="2" fill="#dc2626"/>
+<text x="708.3" y="143.7" font-size="8.6" font-weight="700" fill="#b91c1c" text-anchor="end">-0.082</text>
+<text x="680" y="172.3" font-size="9.6" font-weight="600" fill="#1f2937" text-anchor="end">OLMo-3 Base→IT</text>
+<rect x="774.2" y="160.3" width="92.3" height="7.5" rx="2" fill="#2563eb"/>
+<rect x="766.2" y="170.3" width="100.3" height="7.5" rx="2" fill="#dc2626"/>
+<text x="763.2" y="176.8" font-size="8.6" font-weight="700" fill="#b91c1c" text-anchor="end">-0.053</text>
+<text x="680" y="205.4" font-size="9.6" font-weight="600" fill="#1f2937" text-anchor="end">Qwen2.5 Base→IT</text>
+<rect x="866.5" y="193.4" width="49.6" height="7.5" rx="2" fill="#2563eb"/>
+<rect x="866.5" y="203.4" width="1.5" height="7.5" rx="2" fill="#dc2626"/>
+<text x="920.1" y="200.9" font-size="8.6" font-weight="700" fill="#1d4ed8" text-anchor="start">+0.026</text>
+<text x="680" y="238.6" font-size="9.6" font-weight="600" fill="#1f2937" text-anchor="end">OLMo-3 Base→Think</text>
+<rect x="860.4" y="226.6" width="6.1" height="7.5" rx="2" fill="#2563eb"/>
+<rect x="866.5" y="236.6" width="6.1" height="7.5" rx="2" fill="#dc2626"/>
+<text x="680" y="271.7" font-size="9.6" font-weight="600" fill="#1f2937" text-anchor="end">Qwen3 Base→Think</text>
+<rect x="866.5" y="259.7" width="12.7" height="7.5" rx="2" fill="#2563eb"/>
+<rect x="866.5" y="269.7" width="10.3" height="7.5" rx="2" fill="#dc2626"/>
+<text x="883.2" y="267.2" font-size="8.6" font-weight="700" fill="#1d4ed8" text-anchor="start">+0.007</text>
+<text x="680" y="304.8" font-size="9.6" font-weight="600" fill="#1f2937" text-anchor="end">Llama-3.1 Base→R1</text>
+<rect x="866.5" y="292.8" width="23.9" height="7.5" rx="2" fill="#2563eb"/>
+<rect x="858.1" y="302.8" width="8.4" height="7.5" rx="2" fill="#dc2626"/>
+<text x="894.4" y="300.3" font-size="8.6" font-weight="700" fill="#1d4ed8" text-anchor="start">+0.013</text>
+<text x="680" y="337.9" font-size="9.6" font-weight="600" fill="#1f2937" text-anchor="end">Qwen2.5-Math→R1</text>
+<rect x="866.5" y="325.9" width="28.1" height="7.5" rx="2" fill="#2563eb"/>
+<rect x="847.9" y="335.9" width="18.6" height="7.5" rx="2" fill="#dc2626"/>
+<text x="898.6" y="333.4" font-size="8.6" font-weight="700" fill="#1d4ed8" text-anchor="start">+0.015</text>
+<rect x="568" y="378" width="10" height="8" rx="2" fill="#2563eb"/>
+<text x="582" y="386" font-size="9.6" fill="#1f2937">All 8,081 features (mean Δr)</text>
+<rect x="736" y="378" width="10" height="8" rx="2" fill="#dc2626"/>
+<text x="750" y="386" font-size="9.6" fill="#1f2937">Assistant Refusals (n=53)</text>
+<text x="568" y="408" font-size="9.8" font-weight="600" fill="#7c3aed">CG-H4 R1 Cross-Family Shift: cross-fold ρ = +0.102 (p = 1.1e-17, full 0.209)</text>
+<text x="568" y="423" font-size="9.8" font-weight="600" fill="#047857">CG-H5 Post-Gemma-3 Delta_2k: 82 Fold-B confirmed, lift +0.146 (p &lt; 1e-4)</text>
+</svg>

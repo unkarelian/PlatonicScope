@@ -13,3 +13,4 @@ setup_inkling.py
 smoke_inkling.py
 verify_inkling_env.py
 *.log
+results/live_ckpts/

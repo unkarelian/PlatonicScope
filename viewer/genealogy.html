@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PlatonicScope — Chronological Universal Neurons & Live Genealogy (2019–2026)</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: #121826;
+    --panel2: #171f30;
+    --border: #253047;
+    --text: #e6edf7;
+    --muted: #8b9bb4;
+    --accent: #60a5fa;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --purple: #c084fc;
+    --pink: #f472b6;
+    --red: #f87171;
+    --cyan: #22d3ee;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 18px 22px 48px; }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 14px;
+  }
+  .title-block h1 { margin: 0; font-size: 21px; letter-spacing: -0.02em; }
+  .title-block .sub { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+  .header-right { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px;
+    border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: var(--panel2); border: 1px solid var(--border);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+  .dot.live { animation: pulse 1.6s infinite; background: var(--amber); }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
+  button, select, input[type="text"] {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
+  }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--accent); color: #fff; }
+  button.active { background: #1d4ed8; border-color: #3b82f6; color: #fff; }
+  input[type="text"] { font-weight: 400; min-width: 210px; }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tab-btn { padding: 8px 15px; font-size: 13px; border-radius: 10px; }
+
+  .progress-wrap {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 11px 15px; margin-bottom: 14px;
+  }
+  .progress-top { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 7px; flex-wrap: wrap; gap: 8px; }
+  .bar-bg { height: 9px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #22d3ee, #34d399); transition: width 0.5s ease; }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .kpi .k-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .kpi .k-val { font-size: 22px; font-weight: 700; margin-top: 3px; letter-spacing: -0.02em; }
+  .kpi .k-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  .grid2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .grid-chrono { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 1060px) { .grid2, .grid-chrono { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 16px;
+  }
+  .card-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; margin-bottom: 11px;
+  }
+  .card h2 { margin: 0; font-size: 15px; font-weight: 700; }
+  .card .hint { font-size: 12px; color: var(--muted); }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+  svg { width: 100%; height: auto; display: block; }
+  canvas { display: block; width: 100%; border-radius: 10px; background: #080c14; border: 1px solid #1d2638; }
+
+  .tooltip {
+    position: fixed; pointer-events: none; z-index: 99; display: none;
+    background: rgba(11, 15, 23, 0.96); border: 1px solid var(--accent);
+    border-radius: 9px; padding: 9px 12px; font-size: 12px; max-width: 320px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+  }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+  .scrubber-bar {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 13px; margin-bottom: 12px;
+  }
+  .scrubber-bar input[type="range"] { flex: 1; min-width: 180px; accent-color: var(--cyan); }
+
+  .chrono-stream {
+    display: flex; gap: 11px; overflow-x: auto; padding-bottom: 10px;
+    scroll-snap-type: x proximity;
+  }
+  .era-col {
+    flex: 0 0 265px; scroll-snap-align: start;
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 11px;
+    padding: 10px 11px; display: flex; flex-direction: column; max-height: 540px;
+  }
+  .era-col.selected { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(34,211,238,0.35); }
+  .era-col.running { border-color: var(--amber); }
+  .era-head { border-bottom: 1px solid #24314a; padding-bottom: 7px; margin-bottom: 8px; }
+  .era-date { font-size: 11px; color: var(--cyan); font-weight: 700; letter-spacing: 0.04em; }
+  .era-title { font-size: 13.5px; font-weight: 700; margin-top: 2px; }
+  .era-stat { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .era-list { overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .n-chip {
+    background: #0d1320; border: 1px solid #1f2b42; border-radius: 8px;
+    padding: 7px 8px; cursor: pointer; transition: border-color 0.15s;
+  }
+  .n-chip:hover, .n-chip.active { border-color: var(--cyan); background: #111b2e; }
+  .n-chip .nt { font-size: 12px; font-weight: 600; color: #e2e8f0; }
+  .n-chip .nm { font-size: 10.5px; color: var(--muted); margin-top: 2px; display: flex; justify-content: space-between; gap: 6px; }
+
+  .wave-row {
+    display: grid; grid-template-columns: 155px 1fr 110px; align-items: center; gap: 10px;
+    padding: 5px 8px; border-radius: 7px; font-size: 12px;
+  }
+  .wave-row:hover { background: rgba(96,165,250,0.07); }
+  .wave-bar-bg { height: 14px; background: #0c121e; border: 1px solid #1e293b; border-radius: 999px; overflow: hidden; position: relative; }
+  .wave-bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+
+  .pair-row {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 9px;
+    padding: 9px 11px; margin-bottom: 8px;
+  }
+  .pair-top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; gap: 8px; }
+  .pair-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: 11.5px; color: var(--muted); }
+  .pos { color: var(--green); font-weight: 700; }
+  .neg { color: var(--red); font-weight: 700; }
+  .neu { color: var(--amber); font-weight: 700; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 7px 9px; text-align: left; border-bottom: 1px solid #1d2638; white-space: nowrap; }
+  th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; position: sticky; top: 0; background: var(--panel); }
+  tr:hover td { background: rgba(96, 165, 250, 0.06); }
+  .table-scroll { overflow-x: auto; max-height: 500px; }
+
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600; }
+  .b-base { background: rgba(96,165,250,0.16); color: #93c5fd; }
+  .b-instruct { background: rgba(52,211,153,0.16); color: #6ee7b7; }
+  .b-think { background: rgba(192,132,252,0.18); color: #d8b4fe; }
+  .b-base_math { background: rgba(251,191,36,0.16); color: #fcd34d; }
+  .st-done { color: var(--green); font-weight: 700; }
+  .st-running { color: var(--amber); font-weight: 700; }
+  .st-pending { color: var(--muted); }
+
+  pre.console {
+    background: #070a10; border: 1px solid var(--border); border-radius: 9px;
+    padding: 10px 12px; font-size: 11.5px; color: #b8c7dc; overflow-x: auto;
+    max-height: 220px; margin: 0; line-height: 1.5;
+  }
+  .snip { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #cbd5e1; background: #0b101b; padding: 5px 8px; border-radius: 6px; margin-top: 5px; white-space: pre-wrap; word-break: break-word; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title-block">
+      <h1>PlatonicScope — Chronological Universal Neurons (2019–2026)</h1>
+      <div class="sub">
+        Watch 8,081 labeled Gemma Scope 2 concepts + Post-Gemma-3 <code>Frontier Delta_2k</code> emerge chronologically across 22 open-weight LLMs
+      </div>
+    </div>
+    <div class="header-right">
+      <a class="pill" href="./">← 8,081-Concept Atlas</a>
+      <span class="pill" id="live-pill"><span class="dot live" id="live-dot"></span><span id="live-text">Connecting...</span></span>
+      <button id="refresh-btn">Refresh</button>
+    </div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <strong id="stage-text">Loading live status...</strong>
+      <span id="meta-text" style="color:var(--muted)">—</span>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" id="prog-bar" style="width:0%"></div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="chrono">Chronological Universal Neurons (2019 → 2026)</button>
+    <button class="tab-btn" data-tab="models">Model Curves, Lineages &amp; Ledger</button>
+  </div>
+
+  <!-- ===================== TAB 1: CHRONOLOGICAL UNIVERSAL NEURONS ===================== -->
+  <div id="tab-chrono">
+    <div class="kpis" id="kpis"></div>
+
+    <!-- Shown while per-neuron matrix is still finishing the last few models on Colab -->
+    <div id="chrono-preview-wrap">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Live Chronological Expansion of the 8,081 Universal Neurons (2019 → 2026)</h2>
+            <div class="hint" id="preview-hint">Showing exact live count of universal neurons crossing r ≥ 0.45 in each chronological era. Individual neuron birth-columns &amp; 2D Brain Light-Up Player unlock automatically when model 22/22 saves <code>concept_genealogy_matrices.npz</code>!</div>
+          </div>
+        </div>
+        <div id="live-wave-box"></div>
+      </div>
+    </div>
+
+    <!-- Automatically unlocks the instant live_ckpts/*.npz or concept_genealogy_matrices.npz arrives! -->
+    <div id="chrono-full-wrap" style="display:none">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Chronological Concept Birth Columns — Which Universal Neurons Started With Which Model</h2>
+            <div class="hint">Every one of the 8,081 Haiku-5.5-labeled neurons is placed in the <b>earliest model</b> where it crosses the birth threshold. Click any neuron to inspect its exact 2019 → 2026 alignment sparkline below!</div>
+          </div>
+          <div class="btn-group">
+            <input type="text" id="n-search" placeholder="Search 8,081 neurons (e.g. python, refusal, math)..." />
+            <select id="n-quad">
+              <option value="all">All 8,081 Active</option>
+              <option value="Q_Universal" selected>Q_Universal Only (4,298)</option>
+              <option value="mono4">High-Purity Mono ≥ 4 (2,417)</option>
+            </select>
+            <select id="n-abs"><option value="all">All Abstraction Tiers</option></select>
+            <select id="n-dom"><option value="all">All Domains</option></select>
+            <select id="n-depth">
+              <option value="rb">Layer: CKA l*</option>
+              <option value="rf">Layer: Fixed 65%</option>
+            </select>
+            <label style="font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:5px">
+              Birth r ≥ <strong id="thr-val" style="color:var(--cyan)">0.45</strong>
+              <input type="range" id="n-thr" min="0.30" max="0.70" step="0.05" value="0.45" style="width:90px" />
+            </label>
+          </div>
+        </div>
+        <div id="birth-counts-summary" style="font-size:12px;color:var(--cyan);font-weight:600;margin-bottom:9px"></div>
+        <div class="chrono-stream" id="chrono-columns"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Neuron Trajectory Inspector &amp; 2019 → 2026 Brain Light-Up Player</h2>
+            <div class="hint">Press Play or drag the era scrubber to watch all 8,081 universal neurons light up chronologically; click any dot or birth-column card to see its full trajectory.</div>
+          </div>
+        </div>
+        <div class="scrubber-bar">
+          <button id="play-btn">▶ Play 2019 → 2026</button>
+          <input type="range" id="era-slider" min="0" max="21" step="1" value="0" />
+          <div style="min-width:250px;text-align:right">
+            <strong id="era-cur-label" style="color:var(--cyan)">—</strong>
+            <div id="era-cur-sub" style="font-size:11.5px;color:var(--muted)">—</div>
+          </div>
+        </div>
+
+        <div class="grid-chrono">
+          <div style="background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between">
+            <div id="neuron-inspector">
+              <div style="color:var(--muted);font-size:13px">Click any neuron in the chronological birth columns above or on the canvas to inspect its exact 2019 → 2026 alignment sparkline.</div>
+            </div>
+            <div id="spark-box" style="margin-top:10px"></div>
+          </div>
+          <div>
+            <canvas id="brain-canvas" width="760" height="450"></canvas>
+            <div class="legend">
+              <span><i class="swatch" style="background:#fbbf24"></i> Newly Born in Selected Model</span>
+              <span><i class="swatch" style="background:#34d399"></i> Already Active (Born Earlier)</span>
+              <span><i class="swatch" style="background:#1e293b;border:1px solid #475569"></i> Not Yet Emerged (r &lt; threshold)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TAB 2: MODEL CURVES & LEDGER ===================== -->
+  <div id="tab-models" style="display:none">
+    <div class="grid2">
+      <div class="card" style="margin-bottom:0">
+        <div class="card-head">
+          <div>
+            <h2>2019–2026 Universal Concept Emergence Trajectory</h2>
+            <div class="hint">Hover any model point for exact layer, CKA, fixed-65%, and Dark Matter details.</div>
+          </div>
+          <div class="btn-group" id="metric-btns">
+            <button data-m="median_r_q_univ" class="active">Q_Univ (CKA l*)</button>
+            <button data-m="median_r_q_univ_fix65">Q_Univ (Fix 65%)</button>
+            <button data-m="median_r_all">All 8,081 Med r</button>
+            <button data-m="frac_r_ge_045">Coverage r≥0.45</button>
+            <button data-m="mean_dark_matter">Dark Matter</button>
+          </div>
+        </div>
+        <div id="timeline-chart"></div>
+        <div class="legend">
+          <span><i class="swatch" style="background:#60a5fa"></i> Base Pretrained</span>
+          <span><i class="swatch" style="background:#34d399"></i> Instruct / RLHF</span>
+          <span><i class="swatch" style="background:#c084fc"></i> Reasoning / Think / R1</span>
+          <span><i class="swatch" style="background:#fbbf24"></i> Math-Specialized Base</span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0">
+        <div class="card-head">
+          <div>
+            <h2>Matched Parent → Child Lineage Shifts</h2>
+            <div class="hint">Exact true-parent deltas isolating Instruct, RLHF, Math &amp; Reasoning</div>
+          </div>
+        </div>
+        <div id="pairs-box"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Live 22-Model Genealogy Ledger</h2>
+          <div class="hint">Updates automatically every 10 seconds as Colab checkpoints each model</div>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>Status</th><th>Date</th><th>Model</th><th>Regime</th><th>Params</th>
+              <th>Layers (l*/65%)</th><th>Max CKA</th><th>All Med r</th><th>Q_Univ (l*)</th>
+              <th>Q_Univ (65%)</th><th>r ≥ 0.45</th><th>Dark Matter</th><th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="final-sections" style="display:none">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>CG-H2: Concept Birth Curves by Blinded Abstraction Tier (2019–2026)</h2>
+            <div class="hint">Median within-doc Pearson r across all 8 Haiku-5.5 abstraction tiers</div>
+          </div>
+        </div>
+        <div id="abs-chart"></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card" style="margin-bottom:0">
+          <div class="card-head">
+            <div>
+              <h2>CG-H4: Cross-Family R1 Reasoning Convergence</h2>
+              <div class="hint" id="h4-sub">R1-Distill-Qwen vs R1-Distill-Llama true-parent concept shift</div>
+            </div>
+          </div>
+          <div id="h4-box"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:0">
+          <div class="card-head">
+            <div>
+              <h2>CG-H5: Post-Gemma-3 Frontier Delta_2k Innovations</h2>
+              <div class="hint" id="h5-sub">Strict Fold-A discovery → Fold-B confirmation + Haiku 5.5 labels</div>
+            </div>
+          </div>
+          <div id="h5-box"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="console-card">
+      <div class="card-head">
+        <div>
+          <h2>Live Colab Runner Log Tail</h2>
+          <div class="hint">Streaming from Colab NVIDIA L4 (zero local compute)</div>
+        </div>
+      </div>
+      <pre class="console" id="console-tail">Waiting for log...</pre>
+    </div>
+  </div>
+</div>
+
+<div class="tooltip" id="tip"></div>
+
+<script>
+const REGIME_COLOR = { base: "#60a5fa", instruct: "#34d399", think: "#c084fc", base_math: "#fbbf24" };
+const METRIC_META = {
+  median_r_q_univ:       { label: "Q_Universal Median r (CKA l*)", pct: false },
+  median_r_q_univ_fix65: { label: "Q_Universal Median r (Fixed 65% Depth)", pct: false },
+  median_r_all:          { label: "All 8,081 Concepts Median r", pct: false },
+  frac_r_ge_045:         { label: "Fraction of 8,081 Concepts ≥ 0.45", pct: true },
+  mean_dark_matter:      { label: "Mean Dark Matter (1 - R² outside Gemma-3)", pct: false },
+};
+const PAIRS = [
+  { name: "Llama-2: Base → RLHF Chat",         a: "llama2_7b_base",  b: "llama2_7b_chat" },
+  { name: "Llama-3.1: Base → Instruct",        a: "llama31_8b_base", b: "llama31_8b_it" },
+  { name: "Llama-3.1: Base → R1-Distill",      a: "llama31_8b_base", b: "r1_distill_llama" },
+  { name: "Qwen2.5: Base → Instruct",          a: "qwen25_7b_base",  b: "qwen25_7b_it" },
+  { name: "Qwen2.5: Base → Math-7B",           a: "qwen25_7b_base",  b: "qwen25_math_7b" },
+  { name: "Qwen2.5-Math → R1-Distill-Qwen",    a: "qwen25_math_7b",  b: "r1_distill_qwen" },
+  { name: "Qwen3: Base → Hybrid Think",        a: "qwen3_8b_base",   b: "qwen3_8b" },
+  { name: "OLMo-3: Base → Instruct",           a: "olmo3_7b_base",   b: "olmo3_7b_it" },
+  { name: "OLMo-3: Base → RLVR Think",         a: "olmo3_7b_base",   b: "olmo3_7b_think" },
+];
+
+let LIVE = null;
+let NEURONS = null;
+let ACTIVE_METRIC = "median_r_q_univ";
+let SELECTED_NEURON = null;
+let PLAY_TIMER = null;
+let FILTERED_CACHE = [];
+
+document.querySelectorAll(".tab-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(x => x.classList.toggle("active", x === b));
+    document.getElementById("tab-chrono").style.display = b.dataset.tab === "chrono" ? "block" : "none";
+    document.getElementById("tab-models").style.display = b.dataset.tab === "models" ? "block" : "none";
+    if (b.dataset.tab === "models" && LIVE) renderTimeline(LIVE);
+    if (b.dataset.tab === "chrono" && NEURONS?.ready) drawBrainCanvas();
+  });
+});
+
+document.getElementById("metric-btns").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-m]");
+  if (!btn) return;
+  ACTIVE_METRIC = btn.dataset.m;
+  document.querySelectorAll("#metric-btns button").forEach(b => b.classList.toggle("active", b === btn));
+  if (LIVE) renderTimeline(LIVE);
+});
+document.getElementById("refresh-btn").addEventListener("click", () => { fetchLive(); fetchNeurons(true); });
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function fmtDiff(d, isPct=false) {
+  if (d == null || Number.isNaN(d)) return "—";
+  const sign = d >= 0 ? "+" : "";
+  const txt = isPct ? `${sign}${(d * 100).toFixed(1)} pp` : `${sign}${d.toFixed(4)}`;
+  const cls = Math.abs(d) < 0.002 ? "neu" : (d > 0 ? "pos" : "neg");
+  return `<span class="${cls}">${txt}</span>`;
+}
+
+function renderKPIs(data) {
+  const done = data.rows.filter(r => r.status === "done");
+  const nonGemma = done.filter(r => !r.family.startsWith("Gemma"));
+  const bestNonG = nonGemma.slice().sort((a,b) => (b.median_r_q_univ||0) - (a.median_r_q_univ||0))[0];
+  const bestCov = nonGemma.slice().sort((a,b) => (b.frac_r_ge_045||0) - (a.frac_r_ge_045||0))[0];
+  const gpt2 = done.find(r => r.id === "gpt2_xl");
+  const h1 = data.summary ? data.summary.CG_H1_historical_convergence : data.live_h1;
+  const rhoBest = data.summary ? h1.spearman_year_vs_quniv_best : h1.spearman_quniv_best;
+  const rhoF65 = data.summary ? h1.spearman_year_vs_quniv_fix65 : h1.spearman_quniv_fix65;
+
+  document.getElementById("kpis").innerHTML = `
+    <div class="kpi">
+      <div class="k-label">Chronological Roster</div>
+      <div class="k-val">${data.n_done} / ${data.n_total}</div>
+      <div class="k-sub">${data.mode === "complete" ? "All 22 models + Stage 2 complete" : "Zero OOM · 76,583 shared anchors"}</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Live CG-H1 (6B–9B Year vs Q_Univ)</div>
+      <div class="k-val" style="color:var(--cyan)">ρ = ${rhoBest != null ? rhoBest.toFixed(3) : "—"}</div>
+      <div class="k-sub">Fixed 65%: ρ = ${rhoF65 != null ? rhoF65.toFixed(3) : "—"} (n=${h1.n_models_6b_plus ?? h1.n_6b_plus})</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Active Universal Neurons (2019 → Frontier)</div>
+      <div class="k-val" style="color:var(--green)">${gpt2 && bestCov ? `${Math.round(gpt2.frac_r_ge_045*8081).toLocaleString()} → ${Math.round(bestCov.frac_r_ge_045*8081).toLocaleString()}` : "—"}</div>
+      <div class="k-sub">of 8,081 concepts ≥ 0.45 (non-Gemma peak: ${bestCov ? bestCov.id : "—"})</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Top Non-Gemma Alignment</div>
+      <div class="k-val" style="color:var(--purple)">${bestNonG ? bestNonG.id : "—"}</div>
+      <div class="k-sub">${bestNonG ? `Q_Univ r=${bestNonG.median_r_q_univ.toFixed(4)} · DM=${bestNonG.mean_dark_matter.toFixed(3)}` : "—"}</div>
+    </div>
+  `;
+}
+
+function renderLiveWave(data) {
+  const box = document.getElementById("live-wave-box");
+  let prevBest = 0;
+  box.innerHTML = data.rows.map((r, idx) => {
+    const col = REGIME_COLOR[r.regime] || "#60a5fa";
+    if (r.status !== "done") {
+      const stTxt = r.status === "running" ? `<span class="st-running">● extracting live...</span>` : `<span class="st-pending">queued</span>`;
+      return `
+        <div class="wave-row" style="opacity:${r.status === "running" ? 1 : 0.45}">
+          <div><span style="color:var(--muted);font-size:11px">${esc(r.date)}</span> <b>${esc(r.id)}</b></div>
+          <div class="wave-bar-bg"><div class="wave-bar-fill" style="width:${r.status === "running" ? 12 : 0}%;background:var(--amber)"></div></div>
+          <div style="text-align:right">${stTxt}</div>
+        </div>`;
+    }
+    const nAct = Math.round(r.frac_r_ge_045 * 8081);
+    const pct = (r.frac_r_ge_045 * 100).toFixed(1);
+    const isNewPeak = !r.family.startsWith("Gemma") && nAct > prevBest;
+    const gain = isNewPeak && prevBest > 0 ? ` <span class="pos">(+${(nAct - prevBest).toLocaleString()})</span>` : "";
+    if (isNewPeak) prevBest = nAct;
+    return `
+      <div class="wave-row">
+        <div>
+          <span style="color:var(--cyan);font-size:11px;font-weight:600">${esc(r.date)}</span>
+          <b>${esc(r.id)}</b>
+          <span class="badge b-${esc(r.regime)}" style="margin-left:3px">${esc(r.regime)}</span>
+        </div>
+        <div class="wave-bar-bg">
+          <div class="wave-bar-fill" style="width:${pct}%;background:linear-gradient(90deg, ${col}aa, ${col})"></div>
+        </div>
+        <div style="text-align:right;font-variant-numeric:tabular-nums">
+          <b>${nAct.toLocaleString()}</b> <span style="color:var(--muted)">(${pct}%)</span>${gain}
+        </div>
+      </div>`;
+  }).join("");
+}
+
+/* ==================== FULL PER-NEURON CHRONOLOGICAL ENGINE (8,081 x 22) ==================== */
+function initFullChronoControls() {
+  if (!NEURONS?.ready) return;
+  const absSel = document.getElementById("n-abs");
+  const domSel = document.getElementById("n-dom");
+  if (absSel.options.length <= 1) {
+    const absSet = [...new Set(NEURONS.neurons.map(n => n.a).filter(Boolean))].sort();
+    const domSet = [...new Set(NEURONS.neurons.map(n => n.d).filter(Boolean))].sort();
+    absSet.forEach(v => { const o = document.createElement("option"); o.value = v; o.textContent = v; absSel.appendChild(o); });
+    domSet.forEach(v => { const o = document.createElement("option"); o.value = v; o.textContent = v; domSel.appendChild(o); });
+  }
+  const slider = document.getElementById("era-slider");
+  slider.max = Math.max(0, NEURONS.models.length - 1);
+  if (!slider.dataset.bound) {
+    slider.dataset.bound = "1";
+    const rerender = () => {
+      document.getElementById("thr-val").textContent = parseFloat(document.getElementById("n-thr").value).toFixed(2);
+      recomputeChronoNeurons();
+    };
+    ["n-search", "n-quad", "n-abs", "n-dom", "n-depth", "n-thr"].forEach(id => {
+      document.getElementById(id).addEventListener("input", rerender);
+      document.getElementById(id).addEventListener("change", rerender);
+    });
+    slider.addEventListener("input", () => {
+      drawBrainCanvas();
+      highlightSelectedCol();
+    });
+    document.getElementById("play-btn").addEventListener("click", togglePlay);
+    document.getElementById("brain-canvas").addEventListener("click", onCanvasClick);
+  }
+  recomputeChronoNeurons();
+}
+
+function togglePlay() {
+  const btn = document.getElementById("play-btn");
+  const slider = document.getElementById("era-slider");
+  if (PLAY_TIMER) {
+    clearInterval(PLAY_TIMER);
+    PLAY_TIMER = null;
+    btn.textContent = "▶ Play 2019 → 2026";
+    btn.classList.remove("active");
+    return;
+  }
+  btn.textContent = "⏸ Pause";
+  btn.classList.add("active");
+  PLAY_TIMER = setInterval(() => {
+    let v = parseInt(slider.value, 10) + 1;
+    if (v > parseInt(slider.max, 10)) v = 0;
+    slider.value = v;
+    drawBrainCanvas();
+    highlightSelectedCol();
+  }, 950);
+}
+
+function recomputeChronoNeurons() {
+  if (!NEURONS?.ready) return;
+  const q = document.getElementById("n-search").value.trim().toLowerCase();
+  const quad = document.getElementById("n-quad").value;
+  const absF = document.getElementById("n-abs").value;
+  const domF = document.getElementById("n-dom").value;
+  const key = document.getElementById("n-depth").value;
+  const thr = Math.round(parseFloat(document.getElementById("n-thr").value) * 1000);
+  const M = NEURONS.models.length;
+
+  const buckets = Array.from({ length: M + 1 }, () => []); // last bucket = "Never >= thr"
+  FILTERED_CACHE = [];
+
+  for (const n of NEURONS.neurons) {
+    if (quad === "Q_Universal" && n.q !== "Q_Universal") continue;
+    if (quad === "mono4" && (n.m || 0) < 4) continue;
+    if (absF !== "all" && n.a !== absF) continue;
+    if (domF !== "all" && n.d !== domF) continue;
+    if (q && !(n.l.toLowerCase().includes(q) || n.s.toLowerCase().includes(q) || n.sub.toLowerCase().includes(q) || String(n.id) === q)) continue;
+
+    const arr = n[key];
+    let birthIdx = M;
+    let peakIdx = 0, peakVal = -9999;
+    for (let i = 0; i < M; i++) {
+      if (arr[i] >= thr && birthIdx === M) birthIdx = i;
+      if (arr[i] > peakVal) { peakVal = arr[i]; peakIdx = i; }
+    }
+    const rec = { n, arr, birthIdx, peakIdx, peakVal };
+    FILTERED_CACHE.push(rec);
+    buckets[birthIdx].push(rec);
+  }
+
+  // Sort each birth bucket by (monosemanticity desc, peakVal desc)
+  buckets.forEach(b => b.sort((a, b2) => (b2.n.m - a.n.m) || (b2.peakVal - a.peakVal)));
+
+  document.getElementById("birth-counts-summary").textContent =
+    `${FILTERED_CACHE.length.toLocaleString()} matching neurons · ${(FILTERED_CACHE.length - buckets[M].length).toLocaleString()} born by 2026`;
+
+  // Render horizontal chronological birth columns
+  const colsEl = document.getElementById("chrono-columns");
+  let html = "";
+  let cum = 0;
+  for (let i = 0; i < M; i++) {
+    const m = NEURONS.models[i];
+    const b = buckets[i];
+    cum += b.length;
+    const shown = b.slice(0, 60);
+    html += `
+      <div class="era-col" data-era="${i}">
+        <div class="era-head" style="cursor:pointer" onclick="jumpEra(${i})">
+          <div class="era-date">${esc(m.date)} · #${i+1} <span class="badge b-${esc(m.regime)}">${esc(m.regime)}</span></div>
+          <div class="era-title">${esc(m.id)}</div>
+          <div class="era-stat"><b style="color:var(--amber)">+${b.length.toLocaleString()} born</b> · ${cum.toLocaleString()} cumulative</div>
+        </div>
+        <div class="era-list">
+          ${shown.length ? shown.map(rec => `
+            <div class="n-chip ${SELECTED_NEURON?.n.id === rec.n.id ? "active" : ""}" onclick="inspectNeuron(${rec.n.id})">
+              <div class="nt">#${rec.n.id} ${esc(rec.n.l)}</div>
+              <div class="nm">
+                <span>${esc(rec.n.a)} · M${rec.n.m}</span>
+                <span style="color:var(--green)">r=${(rec.arr[i]/1000).toFixed(2)} → ${(rec.peakVal/1000).toFixed(2)}</span>
+              </div>
+            </div>`).join("") : `<div style="color:var(--muted);font-size:11.5px;padding:6px">No new births at this threshold</div>`}
+          ${b.length > 60 ? `<div style="color:var(--muted);font-size:11px;text-align:center;padding:4px">+${b.length - 60} more (use search to narrow)</div>` : ""}
+        </div>
+      </div>`;
+  }
+
+  // Append Post-Gemma-3 Frontier Delta_2k column if labeled!
+  if (NEURONS.delta2k && NEURONS.delta2k.length) {
+    html += `
+      <div class="era-col" style="border-color:var(--purple)">
+        <div class="era-head">
+          <div class="era-date" style="color:var(--purple)">2025–2026 HORIZON · POST-GEMMA-3</div>
+          <div class="era-title">Frontier Delta_2k</div>
+          <div class="era-stat"><b style="color:var(--purple)">${NEURONS.delta2k.filter(x => x.is_post_gemma3_discovered).length} newly evolved</b> universal concepts</div>
+        </div>
+        <div class="era-list">
+          ${NEURONS.delta2k.slice(0, 50).map(f => `
+            <div class="n-chip">
+              <div class="nt" style="color:#e9d5ff">Δ#${f.delta_fid} ${esc(f.label)}</div>
+              <div class="nm">
+                <span>${esc(f.abstraction)} · M${f.monosemanticity}</span>
+                <span style="color:var(--green)">Mod ${f.foldB_modern_mean_r} vs ${f.foldB_early_mean_r}</span>
+              </div>
+            </div>`).join("")}
+        </div>
+      </div>`;
+  }
+
+  colsEl.innerHTML = html;
+  highlightSelectedCol();
+  drawBrainCanvas();
+  if (!SELECTED_NEURON && FILTERED_CACHE.length) {
+    inspectNeuron(FILTERED_CACHE[0].n.id);
+  }
+}
+
+window.jumpEra = function(i) {
+  document.getElementById("era-slider").value = i;
+  drawBrainCanvas();
+  highlightSelectedCol();
+};
+
+function highlightSelectedCol() {
+  const ei = parseInt(document.getElementById("era-slider").value, 10);
+  document.querySelectorAll(".era-col").forEach(c => c.classList.toggle("selected", parseInt(c.dataset.era, 10) === ei));
+}
+
+function drawBrainCanvas() {
+  if (!NEURONS?.ready) return;
+  const cv = document.getElementById("brain-canvas");
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  const padL = 44, padR = 18, padT = 18, padB = 34;
+  const ei = parseInt(document.getElementById("era-slider").value, 10);
+  const thr = Math.round(parseFloat(document.getElementById("n-thr").value) * 1000);
+  const m = NEURONS.models[ei];
+
+  ctx.clearRect(0, 0, W, H);
+  // Subtle grid
+  ctx.strokeStyle = "#162033"; ctx.lineWidth = 1;
+  for (let g = 0; g <= 4; g++) {
+    const v = g * 0.25;
+    const x = padL + v * (W - padL - padR);
+    const y = H - padB - v * (H - padT - padB);
+    ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, H - padB); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+  }
+  ctx.fillStyle = "#64748b"; ctx.font = "11px sans-serif";
+  ctx.fillText("Same-family transfer (Gemma-3 12B r) →", W / 2 - 90, H - 10);
+  ctx.save(); ctx.translate(14, H / 2 + 65); ctx.rotate(-Math.PI / 2);
+  ctx.fillText("Cross-family transfer min(Qwen, Llama) →", 0, 0); ctx.restore();
+
+  let nActive = 0, nBornHere = 0;
+  for (const rec of FILTERED_CACHE) {
+    const x = padL + Math.max(0, Math.min(1, rec.n.rs)) * (W - padL - padR);
+    const y = H - padB - Math.max(0, Math.min(1, rec.n.rx)) * (H - padT - padB);
+    const curVal = rec.arr[ei];
+    const isBornNow = rec.birthIdx === ei;
+    const isAlready = rec.birthIdx < ei && curVal >= thr;
+    const isAnyActive = curVal >= thr;
+    if (isAnyActive) nActive++;
+    if (isBornNow) nBornHere++;
+
+    ctx.beginPath();
+    if (isBornNow) {
+      ctx.fillStyle = "#fbbf24";
+      ctx.arc(x, y, 3.6, 0, Math.PI * 2);
+    } else if (isAlready) {
+      ctx.fillStyle = "rgba(52, 211, 153, 0.72)";
+      ctx.arc(x, y, 2.3, 0, Math.PI * 2);
+    } else {
+      ctx.fillStyle = "rgba(51, 65, 85, 0.35)";
+      ctx.arc(x, y, 1.7, 0, Math.PI * 2);
+    }
+    ctx.fill();
+  }
+
+  // Highlight currently selected neuron
+  if (SELECTED_NEURON) {
+    const x = padL + Math.max(0, Math.min(1, SELECTED_NEURON.n.rs)) * (W - padL - padR);
+    const y = H - padB - Math.max(0, Math.min(1, SELECTED_NEURON.n.rx)) * (H - padT - padB);
+    ctx.beginPath(); ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 2.5;
+    ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  document.getElementById("era-cur-label").textContent = `${m.date} · ${m.id} (${m.params_b}B ${m.regime})`;
+  document.getElementById("era-cur-sub").textContent = `${nActive.toLocaleString()} active (r ≥ ${(thr/1000).toFixed(2)}) · +${nBornHere.toLocaleString()} newly born here`;
+}
+
+function onCanvasClick(ev) {
+  if (!NEURONS?.ready || !FILTERED_CACHE.length) return;
+  const cv = document.getElementById("brain-canvas");
+  const rect = cv.getBoundingClientRect();
+  const mx = (ev.clientX - rect.left) * (cv.width / rect.width);
+  const my = (ev.clientY - rect.top) * (cv.height / rect.height);
+  const padL = 44, padR = 18, padT = 18, padB = 34;
+  let best = null, bestD = 1e9;
+  for (const rec of FILTERED_CACHE) {
+    const x = padL + Math.max(0, Math.min(1, rec.n.rs)) * (cv.width - padL - padR);
+    const y = cv.height - padB - Math.max(0, Math.min(1, rec.n.rx)) * (cv.height - padT - padB);
+    const d = (x - mx) ** 2 + (y - my) ** 2;
+    if (d < bestD) { bestD = d; best = rec; }
+  }
+  if (best && bestD < 400) inspectNeuron(best.n.id);
+}
+
+window.inspectNeuron = function(fid) {
+  const rec = FILTERED_CACHE.find(r => r.n.id === fid) || (NEURONS?.ready ? {
+    n: NEURONS.neurons.find(x => x.id === fid),
+    arr: NEURONS.neurons.find(x => x.id === fid)?.[document.getElementById("n-depth").value],
+  } : null);
+  if (!rec || !rec.n) return;
+  SELECTED_NEURON = rec;
+  const M = NEURONS.models.length;
+  const birthM = rec.birthIdx < M ? NEURONS.models[rec.birthIdx] : null;
+  const peakM = NEURONS.models[rec.peakIdx];
+  document.getElementById("neuron-inspector").innerHTML = `
+    <div>
+      <div style="font-size:11px;color:var(--cyan);font-weight:700;text-transform:uppercase">Universal Neuron #${rec.n.id} · ${esc(rec.n.q)} · Mono ${rec.n.m}/5</div>
+      <div style="font-size:16px;font-weight:700;margin-top:3px">${esc(rec.n.l)}</div>
+      <div style="font-size:12.5px;color:#cbd5e1;margin-top:5px">${esc(rec.n.s)}</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:7px">
+        <b>Tier:</b> ${esc(rec.n.a)} · <b>Domain:</b> ${esc(rec.n.d)} · <b>Subcluster:</b> ${esc(rec.n.sub || "—")}
+      </div>
+      <div style="font-size:12px;margin-top:7px;display:flex;gap:14px;flex-wrap:wrap">
+        <span><b>Born:</b> <span style="color:var(--amber)">${birthM ? `${birthM.id} (${birthM.date})` : "Never ≥ thr"}</span></span>
+        <span><b>Peak:</b> <span style="color:var(--green)">${peakM ? `${peakM.id} (${(rec.peakVal/1000).toFixed(3)})` : "—"}</span></span>
+        <a target="_blank" href="https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-16k/${rec.n.id}">Neuronpedia ↗</a>
+      </div>
+    </div>
+  `;
+
+  // Draw crisp 22-model sparkline SVG
+  const W = 520, H = 195, padL = 36, padR = 14, padT = 14, padB = 58;
+  const sx = i => padL + (i / Math.max(1, M - 1)) * (W - padL - padR);
+  const sy = v => H - padB - Math.max(0, Math.min(1, v / 1000)) * (H - padT - padB);
+  const thr = Math.round(parseFloat(document.getElementById("n-thr").value) * 1000);
+  let svg = `<line x1="${padL}" y1="${sy(thr)}" x2="${W-padR}" y2="${sy(thr)}" stroke="#fbbf24" stroke-dasharray="3,4" opacity="0.6"/>`;
+  [0, 500, 1000].forEach(v => {
+    svg += `<text x="${padL-6}" y="${sy(v)+3}" text-anchor="end" fill="#64748b" font-size="10">${(v/1000).toFixed(1)}</text>`;
+  });
+  const pts = rec.arr.map((v, i) => `${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(" ");
+  svg += `<polyline fill="none" stroke="#22d3ee" stroke-width="2.2" points="${pts}"/>`;
+  rec.arr.forEach((v, i) => {
+    const m = NEURONS.models[i];
+    const col = i === rec.birthIdx ? "#fbbf24" : (REGIME_COLOR[m.regime] || "#60a5fa");
+    svg += `<circle cx="${sx(i)}" cy="${sy(v)}" r="${i === rec.birthIdx ? 5 : 3.3}" fill="${col}"><title>${m.id} (${m.date}): r=${(v/1000).toFixed(3)}</title></circle>`;
+    svg += `<text x="${sx(i)}" y="${H-padB+10}" transform="rotate(42 ${sx(i)} ${H-padB+10})" fill="#94a3b8" font-size="8.5">${esc(m.id)}</text>`;
+  });
+  document.getElementById("spark-box").innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+  drawBrainCanvas();
+};
+
+/* ==================== TAB 2: MODEL CHARTS, LINEAGES & LEDGER ==================== */
+function renderTimeline(data) {
+  const el = document.getElementById("timeline-chart");
+  const done = data.rows.filter(r => r.status === "done" && r[ACTIVE_METRIC] != null);
+  if (!done.length) { el.innerHTML = "<div style='padding:24px;color:var(--muted)'>Waiting for first completed model...</div>"; return; }
+  const W = 820, H = 410, padL = 58, padR = 26, padT = 20, padB = 42;
+  const xMin = 2019.5, xMax = 2026.55;
+  const vals = done.map(r => r[ACTIVE_METRIC]);
+  let yMin = Math.min(...vals), yMax = Math.max(...vals);
+  const ySpan = Math.max(0.05, yMax - yMin);
+  yMin = Math.max(0, yMin - ySpan * 0.14); yMax = Math.min(1.0, yMax + ySpan * 0.14);
+  const sx = x => padL + ((x - xMin) / (xMax - xMin)) * (W - padL - padR);
+  const sy = y => H - padB - ((y - yMin) / (yMax - yMin)) * (H - padT - padB);
+  let grid = "";
+  for (let i = 0; i <= 5; i++) {
+    const yv = yMin + (i / 5) * (yMax - yMin), yp = sy(yv);
+    const lbl = METRIC_META[ACTIVE_METRIC].pct ? (yv * 100).toFixed(0) + "%" : yv.toFixed(2);
+    grid += `<line x1="${padL}" y1="${yp}" x2="${W-padR}" y2="${yp}" stroke="#1f2a3d" stroke-dasharray="3,4"/>`;
+    grid += `<text x="${padL-8}" y="${yp+4}" text-anchor="end" fill="#8b9bb4" font-size="11">${lbl}</text>`;
+  }
+  for (let yr = 2020; yr <= 2026; yr++) {
+    const xp = sx(yr);
+    grid += `<line x1="${xp}" y1="${padT}" x2="${xp}" y2="${H-padB}" stroke="#192234"/>`;
+    grid += `<text x="${xp}" y="${H-padB+18}" text-anchor="middle" fill="#8b9bb4" font-size="11">${yr}</text>`;
+  }
+  const byId = Object.fromEntries(done.map(r => [r.id, r]));
+  let links = "";
+  for (const r of done) {
+    if (r.parent && byId[r.parent]) {
+      const p = byId[r.parent];
+      links += `<line x1="${sx(p.year)}" y1="${sy(p[ACTIVE_METRIC])}" x2="${sx(r.year)}" y2="${sy(r[ACTIVE_METRIC])}" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.75"/>`;
+    }
+  }
+  const baseModels = done.filter(r => r.regime === "base").sort((a,b) => a.year - b.year);
+  const baseLine = baseModels.length >= 2 ? `<polyline fill="none" stroke="#60a5fa" stroke-width="2" opacity="0.45" points="${baseModels.map(r => `${sx(r.year).toFixed(1)},${sy(r[ACTIVE_METRIC]).toFixed(1)}`).join(" ")}"/>` : "";
+  const labelOffsets = {
+    llama2_7b_base: [6, -9], llama2_7b_chat: [6, 13],
+    llama31_8b_base: [-6, 15], llama31_8b_it: [7, -9],
+    qwen25_7b_base: [-6, -10], qwen25_7b_it: [7, -10], qwen25_math_7b: [7, 13],
+    r1_distill_qwen: [-6, 14], r1_distill_llama: [7, -10],
+    qwen3_8b_base: [-6, 14], qwen3_8b: [7, -10],
+    olmo3_7b_base: [-6, -10], olmo3_7b_it: [7, -2], olmo3_7b_think: [7, 14],
+  };
+  let ptsSvg = "";
+  for (const r of done) {
+    const cx = sx(r.year), cy = sy(r[ACTIVE_METRIC]);
+    const col = REGIME_COLOR[r.regime] || "#60a5fa";
+    const [dx, dy] = labelOffsets[r.id] || [7, -8];
+    ptsSvg += `<g class="pt" data-id="${r.id}" style="cursor:pointer"><circle cx="${cx}" cy="${cy}" r="${r.family.startsWith("Gemma") ? 7.5 : 6.2}" fill="${col}" stroke="#0b0f17" stroke-width="2"/><text x="${cx + dx}" y="${cy + dy}" text-anchor="${dx < 0 ? "end" : "start"}" fill="#cbd5e1" font-size="10.5">${esc(r.id)}</text></g>`;
+  }
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${grid}${baseLine}${links}${ptsSvg}</svg>`;
+  const tip = document.getElementById("tip");
+  el.querySelectorAll(".pt").forEach(g => {
+    const r = byId[g.dataset.id];
+    g.addEventListener("mousemove", (ev) => {
+      tip.innerHTML = `<div style="font-weight:700;color:${REGIME_COLOR[r.regime]}">${esc(r.id)} (${esc(r.date)})</div><div>Q_Univ(l*): <b>${r.median_r_q_univ?.toFixed(4)}</b> | fix65: <b>${r.median_r_q_univ_fix65?.toFixed(4)}</b></div><div>All med r: ${r.median_r_all?.toFixed(4)} | r≥0.45: ${(r.frac_r_ge_045*100).toFixed(1)}%</div><div>Dark Matter: ${r.mean_dark_matter?.toFixed(3)}</div>`;
+      tip.style.display = "block";
+      tip.style.left = Math.min(window.innerWidth - 315, ev.clientX + 14) + "px";
+      tip.style.top = Math.min(window.innerHeight - 160, ev.clientY + 14) + "px";
+    });
+    g.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+  });
+}
+
+function renderPairs(data) {
+  const byId = Object.fromEntries(data.rows.map(r => [r.id, r]));
+  document.getElementById("pairs-box").innerHTML = PAIRS.map(p => {
+    const a = byId[p.a], b = byId[p.b];
+    if (!a || !b || a.status !== "done" || b.status !== "done") {
+      return `<div class="pair-row" style="opacity:0.5"><div class="pair-top"><span>${esc(p.name)}</span><span style="color:var(--muted);font-size:11px">pending</span></div></div>`;
+    }
+    return `<div class="pair-row"><div class="pair-top"><span>${esc(p.name)}</span><span>ΔCov: ${fmtDiff(b.frac_r_ge_045 - a.frac_r_ge_045, true)}</span></div><div class="pair-metrics"><div>ΔQ_U(l*): ${fmtDiff(b.median_r_q_univ - a.median_r_q_univ)}</div><div>ΔQ_U(65%): ${fmtDiff(b.median_r_q_univ_fix65 - a.median_r_q_univ_fix65)}</div><div>ΔDarkM: ${fmtDiff(b.mean_dark_matter - a.mean_dark_matter)}</div></div></div>`;
+  }).join("");
+}
+
+function renderLedger(data) {
+  document.getElementById("ledger-body").innerHTML = data.rows.map((r, i) => {
+    const maxCka = r.val_ckas && Object.keys(r.val_ckas).length ? Math.max(...Object.values(r.val_ckas)) : null;
+    const stHtml = r.status === "done" ? `<span class="st-done">✓ done</span>` : r.status === "running" ? `<span class="st-running">● running</span>` : `<span class="st-pending">queued</span>`;
+    return `<tr><td>${i+1}</td><td>${stHtml}</td><td>${esc(r.date)}</td><td><b>${esc(r.id)}</b></td><td><span class="badge b-${esc(r.regime)}">${esc(r.regime)}</span></td><td>${r.params_b.toFixed(1)}B</td><td>${r.n_layers ? `${r.n_layers} (L${r.best_layer}/L${r.fix65_layer})` : "—"}</td><td>${maxCka != null ? maxCka.toFixed(4) : "—"}</td><td>${r.median_r_all != null ? r.median_r_all.toFixed(4) : "—"}</td><td><b>${r.median_r_q_univ != null ? r.median_r_q_univ.toFixed(4) : "—"}</b></td><td>${r.median_r_q_univ_fix65 != null ? r.median_r_q_univ_fix65.toFixed(4) : "—"}</td><td>${r.frac_r_ge_045 != null ? (r.frac_r_ge_045*100).toFixed(1)+"%" : "—"}</td><td>${r.mean_dark_matter != null ? r.mean_dark_matter.toFixed(3) : "—"}</td><td>${r.elapsed_s != null ? (r.elapsed_s/60).toFixed(1)+"m" : "—"}</td></tr>`;
+  }).join("");
+}
+
+function renderFinalSections(data) {
+  const wrap = document.getElementById("final-sections");
+  if (!data.summary) { wrap.style.display = "none"; return; }
+  wrap.style.display = "block";
+  const s = data.summary;
+  const abs = s.trajectories_by_abstraction || {};
+  const cats = Object.keys(abs), models = s.models_ordered || [];
+  const palette = ["#22d3ee","#34d399","#60a5fa","#a78bfa","#f472b6","#fbbf24","#fb923c","#94a3b8"];
+  if (cats.length && models.length) {
+    const W = 1240, H = 340, padL = 52, padR = 170, padT = 18, padB = 72;
+    const allV = cats.flatMap(c => models.map(m => abs[c][m]).filter(v => v != null));
+    const yMin = Math.max(0, Math.min(...allV) - 0.04), yMax = Math.min(1, Math.max(...allV) + 0.04);
+    const sx = i => padL + (i / Math.max(1, models.length - 1)) * (W - padL - padR);
+    const sy = y => H - padB - ((y - yMin) / Math.max(0.05, yMax - yMin)) * (H - padT - padB);
+    let svg = "";
+    for (let k = 0; k <= 4; k++) {
+      const yv = yMin + (k / 4) * (yMax - yMin), yp = sy(yv);
+      svg += `<line x1="${padL}" y1="${yp}" x2="${W-padR}" y2="${yp}" stroke="#1f2a3d" stroke-dasharray="3,4"/><text x="${padL-7}" y="${yp+4}" text-anchor="end" fill="#8b9bb4" font-size="11">${yv.toFixed(2)}</text>`;
+    }
+    models.forEach((m, i) => { svg += `<text x="${sx(i)}" y="${H-padB+12}" transform="rotate(35 ${sx(i)} ${H-padB+12})" fill="#94a3b8" font-size="10">${esc(m)}</text>`; });
+    cats.forEach((cat, ci) => {
+      const col = palette[ci % palette.length];
+      svg += `<polyline fill="none" stroke="${col}" stroke-width="2.2" points="${models.map((m, i) => `${sx(i).toFixed(1)},${sy(abs[cat][m] ?? 0).toFixed(1)}`).join(" ")}"/>`;
+      const ly = padT + 14 + ci * 22;
+      svg += `<rect x="${W-padR+14}" y="${ly-8}" width="12" height="3" fill="${col}"/><text x="${W-padR+32}" y="${ly}" fill="#e2e8f0" font-size="11">${esc(cat)}</text>`;
+    });
+    document.getElementById("abs-chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+  }
+  const h4 = s.CG_H4_r1_distill_convergence || {};
+  if (h4.spearman_full != null) {
+    document.getElementById("h4-sub").textContent = `Full ρ = ${h4.spearman_full} (p=${h4.p_full}) · Strict Cross-Fold A↔B ρ = ${h4.spearman_crossfold_AB} (p=${h4.p_crossfold_AB})`;
+    document.getElementById("h4-box").innerHTML = (h4.top_jointly_amplified || []).slice(0, 12).map(x => `<div class="pair-row"><div class="pair-top"><span>#${x.fid} — ${esc(x.label)}</span><span class="pos">Qwen +${x.dr_qwen} / Llama +${x.dr_llama}</span></div><div style="font-size:11.5px;color:var(--muted)">${esc(x.abs)} · ${esc(x.sub)}</div></div>`).join("");
+  }
+  const h5 = s.CG_H5_horizon_delta2k || {};
+  if (h5.n_discovered_foldA != null) {
+    const b = h5.foldB_discovered_modern_vs_early || {};
+    document.getElementById("h5-sub").textContent = `Anchor=${h5.anchor_model} · Gemma R²=${h5.full_gemma_r2_on_anchor} · Fold-A=${h5.n_discovered_foldA} · Fold-B Confirmed=${h5.n_confirmed_foldB_ge035} · Lift=+${(b.mean||0).toFixed(4)} (p=${b.p_two})`;
+    const lbls = data.delta_labels ? Object.values(data.delta_labels.features || {}) : [];
+    document.getElementById("h5-box").innerHTML = lbls.length
+      ? lbls.sort((a,b2) => (b2.is_post_gemma3_discovered - a.is_post_gemma3_discovered) || (b2.foldB_modern_mean_r - a.foldB_modern_mean_r)).slice(0, 15).map(f => `<div class="pair-row"><div class="pair-top"><span>Δ#${f.delta_fid} — ${esc(f.label)}</span><span class="pos">Mod ${f.foldB_modern_mean_r} vs ${f.foldB_early_mean_r}</span></div><div style="font-size:12px;color:#cbd5e1">${esc(f.summary)}</div><div style="font-size:11px;color:var(--muted);margin-top:3px">${esc(f.abstraction)} · ${esc(f.domain)} · M${f.monosemanticity}/5</div>${(f.annot_pool_snips||[]).slice(0,2).map(sn => `<div class="snip">[${esc(sn.domain)}] ${esc(sn.snippet)}</div>`).join("")}</div>`).join("")
+      : `<div style="color:var(--muted);font-size:13px;padding:10px">Stage 2 complete! Haiku 5.5 Batch labels will appear here automatically.</div>`;
+  }
+}
+
+async function fetchJsonWithStaticFallback(apiUrl, staticUrl) {
+  try {
+    const r = await fetch(apiUrl);
+    if (r.ok) return await r.json();
+  } catch (_) {}
+  const r2 = await fetch(staticUrl);
+  if (!r2.ok) throw new Error(`HTTP ${r2.status}`);
+  return await r2.json();
+}
+
+async function fetchLive() {
+  try {
+    const data = await fetchJsonWithStaticFallback("/api/genealogy_live?t=" + Date.now(), "./genealogy_live_static.json");
+    LIVE = data;
+    const pct = data.mode === "complete" ? 100 : Math.min(98, Math.round(((data.n_done + (data.in_stage2 ? 0.5 : 0.15)) / (data.n_total + 1)) * 100));
+    document.getElementById("prog-bar").style.width = pct + "%";
+    document.getElementById("stage-text").textContent = data.stage;
+    document.getElementById("meta-text").textContent = `${data.gpu || "Complete"} · Updated ${data.updated_at}`;
+    const dot = document.getElementById("live-dot"), txt = document.getElementById("live-text");
+    if (data.mode === "complete") {
+      dot.classList.remove("live"); txt.textContent = "COMPLETE";
+      document.getElementById("console-card").style.display = "none";
+      if (!NEURONS?.ready) fetchNeurons(true);
+    } else {
+      dot.classList.add("live"); txt.textContent = "LIVE · 10s poll";
+      document.getElementById("console-card").style.display = "block";
+      document.getElementById("console-tail").textContent = (data.tail_log || []).join("\n") || "Waiting...";
+    }
+    renderKPIs(data);
+    renderLiveWave(data);
+    renderTimeline(data);
+    renderPairs(data);
+    renderLedger(data);
+    renderFinalSections(data);
+  } catch (err) {
+    document.getElementById("live-text").textContent = "Error: " + err.message;
+  }
+}
+
+async function fetchNeurons(force=false) {
+  if (NEURONS?.ready && !NEURONS?.partial && !force) return;
+  try {
+    const d = await fetchJsonWithStaticFallback("/api/genealogy_neurons?t=" + Date.now(), "./genealogy_neurons_static.json");
+    const prevCount = NEURONS?.models?.length || 0;
+    const prevDelta = NEURONS?.delta2k?.length || 0;
+    NEURONS = d;
+    if (d.ready) {
+      document.getElementById("chrono-preview-wrap").style.display = "none";
+      document.getElementById("chrono-full-wrap").style.display = "block";
+      if (force || d.models.length !== prevCount || (d.delta2k?.length || 0) !== prevDelta || prevCount === 0) {
+        initFullChronoControls();
+      }
+    } else {
+      document.getElementById("chrono-preview-wrap").style.display = "block";
+      document.getElementById("chrono-full-wrap").style.display = "none";
+    }
+  } catch (e) {}
+}
+
+fetchLive();
+fetchNeurons();
+setInterval(() => { fetchLive(); if (!NEURONS?.ready || NEURONS?.partial) fetchNeurons(); }, 10000);
+</script>
+</body>
+</html>

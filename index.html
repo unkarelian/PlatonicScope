@@ -57,19 +57,20 @@
     <div class="print-links">Code &amp; Data: https://github.com/unkarelian/PlatonicScope · Interactive Atlas: https://unkarelian.github.io/PlatonicScope/viewer/</div>
   </div>
   <div class="btns">
-    <a class="btn primary" href="./viewer/">Launch Interactive 8,081-Feature Concept Atlas ↗</a>
+    <a class="btn primary" href="./viewer/">Launch 8,081-Feature Concept Atlas ↗</a>
+    <a class="btn primary" href="./viewer/genealogy.html" style="background:#0f766e;border-color:#0f766e">Chronological Universal Neurons (2019–2026) ↗</a>
     <a class="btn" href="./PlatonicScope.pdf" download="PlatonicScope.pdf">Download PDF ↓</a>
     <a class="btn" href="https://github.com/unkarelian/PlatonicScope">GitHub Repository</a>
-    <a class="btn" href="./PREREG_PLATONIC_SCOPE_LOCKED.md">Preregistrations</a>
+    <a class="btn" href="./PREREG_CONCEPT_GENEALOGY.md">Genealogy Prereg</a>
   </div>
 
   <div class="abstract">
     <div class="abstract-title">Abstract</div>
-    <p>We freeze Gemma Scope 2 (Gemma-3-4B-IT Layer 22, 16,384 JumpReLU latents, 8,081 active features) and show that across 1,200 documents spanning six domains (76,787 cross-tokenizer anchors), closed-form Ridge regression with validation-calibrated threshold recalibration outperforms orthogonal Procrustes alignment on Gemma-3-12B (0.629 vs 0.569), Qwen2.5-7B-Instruct (0.575 vs 0.523), and Llama-3.1-8B-Instruct (0.524 vs 0.468), isolating 4,298 Q_Universal features (53.2%; cross-fold Spearman rho 0.731/0.728, full 0.910). Transplanted features achieve AUROC 0.878 (Qwen) and 0.800 (Llama) on 10 adversarial paraphrase-vs-word-overlap foil suites versus 0.822 for native Gemma, while single-layer reverse-Ridge steering fails cleanly (0% lift). On the looped MoE Inkling-2-Mini (26.4B, layers 6-17 looped 3x), Q_Universal alignment improves monotonically across passes (0.470 -&gt; 0.538 -&gt; 0.622; L5 paraphrase AUROC 0.922) before rotating on Pass 3 (Pass-1 zero-shot retention drops 88.8% -&gt; 55.2%). Grafting a 4.7s 2,048-feature TopK residual Delta-SAE onto frozen Q_Universal features at L22 improves live cross-entropy recovery from 75.6% to 86.6% (Delta-CE +0.667 nats, KL 0.696), outperforming a matched-cost from-scratch 2k SAE (+0.786 nats). Finally, a Qwen2.5-7B LoRA reader trained solely on Gemma-3-4B packets reads unseen Llama-3.1-8B packets zero-shot at 47.3% raw / 35.7% PMI 16-way retrieval at 24 slots (95.2% retention, statistically matching adapted 8-keyword English at 45.7% / 32.7%) and 27.7% blinded topic match (vs 0.0% shuffled), while trailing 8 keywords (62.0%) on proper nouns and exhibiting a clean null on mid-flight concept erasure (62.5% vs 62.5%).</p>
+    <p>We freeze Gemma Scope 2 (Gemma-3-4B-IT Layer 22, 16,384 JumpReLU latents, 8,081 active features) and show that across 1,200 documents spanning six domains (76,787 cross-tokenizer anchors), closed-form Ridge regression with validation-calibrated threshold recalibration outperforms orthogonal Procrustes alignment on Gemma-3-12B (0.629 vs 0.569), Qwen2.5-7B-Instruct (0.575 vs 0.523), and Llama-3.1-8B-Instruct (0.524 vs 0.468), isolating 4,298 Q_Universal features (53.2%; cross-fold Spearman rho 0.731/0.728, full 0.910). Transplanted features achieve AUROC 0.878 (Qwen) and 0.800 (Llama) on 10 adversarial paraphrase-vs-word-overlap foil suites versus 0.822 for native Gemma, while single-layer reverse-Ridge steering fails cleanly (0% lift). On the looped MoE Inkling-2-Mini (26.4B, layers 6-17 looped 3x), Q_Universal alignment improves monotonically across passes (0.470 -&gt; 0.538 -&gt; 0.622; L5 paraphrase AUROC 0.922) before rotating on Pass 3 (Pass-1 zero-shot retention drops 88.8% -&gt; 55.2%). Grafting a 4.7s 2,048-feature TopK residual Delta-SAE onto frozen Q_Universal features at L22 improves live cross-entropy recovery from 75.6% to 86.6% (Delta-CE +0.667 nats, KL 0.696), outperforming a matched-cost from-scratch 2k SAE (+0.786 nats). Finally, a Qwen2.5-7B LoRA reader trained solely on Gemma-3-4B packets reads unseen Llama-3.1-8B packets zero-shot at 47.3% raw / 35.7% PMI 16-way retrieval at 24 slots (95.2% retention, statistically matching adapted 8-keyword English at 45.7% / 32.7%) and 27.7% blinded topic match (vs 0.0% shuffled), while trailing 8 keywords (62.0%) on proper nouns and exhibiting a clean null on mid-flight concept erasure (62.5% vs 62.5%). Extending the frozen atlas across 22 open-weight models from 2019 GPT-2 XL to 2026 Qwen3.5-9B and Gemma-4-E4B-it on a single 76,583-anchor intersection reveals strong historical convergence at fixed 6B-9B scale (dense non-Gemma rho = +0.804, p = 3.4e-5, peaking on hybrid Gated DeltaNet Qwen3.5-9B at 0.731 Q_Universal), demonstrates that safety refusal divergence arises during Instruct/RLHF post-training whereas RLVR and DeepSeek-R1 reasoning preserve or converge universal geometry (cross-fold rho = +0.102, p = 1.1e-17), and confirms 82 out-of-sample post-Gemma-3 universal features in an orthogonal Qwen3-8B Frontier Delta_2k residual SAE (+0.146 Fold-B lift, p &lt; 1e-4).</p>
   </div>
 
   <h2>1. Introduction</h2>
-  <p>Training a Sparse Autoencoder (SAE) from scratch for each new model family is expensive and yields feature IDs that cannot be compared across architectures. The Platonic Representation Hypothesis suggests that independently trained models may organize shared semantic concepts within linearly related subspaces. We freeze a single publicly labeled SAE (Gemma Scope 2 on Gemma-3-4B-IT Layer 22, 16,384 JumpReLU latents, Gate 0 verified: L0 = 62.86, R^2 = 0.773, 8,081 active features) and ask four escalating questions: (1) Can we read out features and build a concept taxonomy in other model families? (2) Do these features disambiguate semantics but fail at causal steering? (3) Can we transfer to a looped Mixture-of-Experts architecture and fill residual gaps? (4) Can we achieve zero-shot cross-family latent communication (SparseNeuralese)? Each stage is preregistered prior to execution, with all code and frozen result summaries released alongside the paper.</p>
+  <p>Training a Sparse Autoencoder (SAE) from scratch for each new model family is expensive and yields feature IDs that cannot be compared across architectures. The Platonic Representation Hypothesis suggests that independently trained models may organize shared semantic concepts within linearly related subspaces. We freeze a single publicly labeled SAE (Gemma Scope 2 on Gemma-3-4B-IT Layer 22, 16,384 JumpReLU latents, Gate 0 verified: L0 = 62.86, R^2 = 0.773, 8,081 active features) and ask five escalating questions: (1) Can we read out features and build a concept taxonomy in other model families? (2) Do these features disambiguate semantics but fail at causal steering? (3) Can we transfer to a looped Mixture-of-Experts architecture and fill residual gaps? (4) Can we achieve zero-shot cross-family latent communication (SparseNeuralese)? (5) How do universal concepts emerge chronologically across seven years of open-weight models (2019-2026), and what lies beyond a frozen 2025 SAE horizon? Each stage is preregistered prior to execution, with all code and frozen result summaries released alongside the paper.</p>
 
   <h2>2. Cross-Family &amp; Cross-Scale Universal SAE Transplantation</h2>
   <p>We transplant Gemma Scope 2’s sparse autoencoder (SAE) onto Gemma-3-12B, Qwen2.5-7B, and Llama-3.1-8B using only closed-form linear maps. The Gemma Scope 2 SAE (Gemma-3-4B-IT Layer 22, 8,081 active features) is strictly frozen; only the translators are fitted on a 1,200-document corpus balanced across encyclopedic, code, math, dialogue, fiction, and multilingual text, with strict five-way document-disjoint splits and 76,787 exact cross-tokenizer character-end anchors (token indices &lt; 8 skipped). Full-width closed-form Ridge (M3_Ridge) with per-feature JumpReLU threshold recalibration on val_calib beats rectangular orthogonal Procrustes (M1_FullOrtho, “Atlas-Alignment”) on all three dense targets: Gemma-3-12B L28 (median r_within 0.629 vs 0.569), Qwen2.5-7B L22 (0.575 vs 0.523), and Llama-3.1-8B L26 (0.524 vs 0.468). On common finite support, Ridge improves r_within by +0.0404 (Qwen) and +0.0378 (Llama), AP_pre from 0.405→0.453 (Qwen) and 0.338→0.391 (Llama), and captures &gt;99% of a nonlinear residual MLP (M4_ResMLP). Across 8,081 active features, 4,298 (53.2%) are Q_Universal (r ≥ 0.45 on all three targets), 2,916 Q_Partial, 678 Q_Uncertain, 112 Q_LocalNone, 58 Q_CrossDisagree, 16 Q_GemmaOnly, and 3 Q_ScaleSplit. Independent cross-fold Spearman rank correlation between Qwen fold_A and Llama fold_B is 0.7314 and 0.7277 (full 0.9096), stable across all four prevalence quartiles (0.56 → 0.61 → 0.74 → 0.89), passing PS-H2. Automatic divergence discovery: 55/58 Q_CrossDisagree features are Qwen-high/Llama-low, traced to 1-digit number tokenization in Gemma/Qwen vs 3-digit chunking in Llama. Q_GemmaOnly isolates post-training artifacts (e.g., crisis-hotline feature #14266, Gemma’s “At its core” phrasing feature #14448). See Figure 1A.</p>
@@ -573,7 +574,172 @@
     </tbody>
   </table>
 
-  <h2>8. Practical Uses, Circuit Tracing, and Limits</h2>
+  <h2>8. Telescoping Universal Concept Genealogy (2019–2026)</h2>
+  <p>How does PlatonicScope generalize across architectures, scales, and time? We extend our PlatonicScope methodology to 22 ungated open-weight language models released between November 2019 (GPT-2 XL 1.5B) and March 2026 (Gemma-4-E4B-it), all mapped into the same frozen Gemma Scope 2 SAE (Gemma-3-4B-IT Layer 22, 8,081 active Haiku-5.5-labeled features). To eliminate cross-tokenizer drop bias, all 23 models (22 targets plus the source Gemma-3-4B-IT) are evaluated on a single frozen common-anchor intersection of 76,583 character-end anchors across all 1,200 six-domain documents, using raw text without chat templates. Each model is evaluated at both its val_select CKA-selected layer l* and a fixed 65%-depth sensitivity control. Note that Gemma-4-E4B-it ships with add_bos_token=False despite requiring &lt;bos&gt; for attention sinks (without &lt;bos&gt;, corpus perplexity spiked to 11,347.1 vs 52.3 with &lt;bos&gt;, collapsing Q_Universal alignment from 0.619 to 0.412); prepending &lt;bos&gt; restored peak CKA (0.383, highest in the roster).</p>
+<p>Do transformers converge toward universal concepts over time, and does this hold outside pure softmax transformers? At roughly fixed 6B-9B parameter scale, across all 19 dense non-Gemma models from 2021 GPT-J-6B to 2026 Qwen3.5-9B, universal concept alignment increases strongly with release year (Spearman rho = +0.804, p = 3.4e-5 on Q_Universal; rho = +0.807, p = 3.0e-5 across all 8,081 features), and reaches rho = +0.857 (p = 0.0065) across the 8 pure base models alone. Including the two Gemma boundary points (2024 same-family ceiling Gemma-2-9B at 0.767 Q_Universal and 75.2% &gt;= 0.45, and 2026 effective-4B MatFormer Gemma-4-E4B-it at 0.619 and 52.1%) lowers the pooled 21-model correlation to rho = +0.504 (p = 0.020), while fixed 65% depth is flat (rho = +0.016) because optimal conceptual depth varies by architecture (65% in Llama, OLMo, and Qwen3.5 versus 71-81% in Qwen2.5 and Qwen3). Training-data lineage appears clearly as a dip, with 2022 OPT-6.7B (0.603 Q_Universal, 44.6% &gt;= 0.45) regressing below 2021 GPT-J-6B (0.644 at l*, 0.685 at 65% depth, 49.8%), reflecting OPT&#x27;s lack of Pile code and GitHub data. Most notably, 2026 Qwen3.5-9B, a hybrid architecture replacing most softmax attention layers with Gated DeltaNet linear recurrence, sets the highest non-Gemma alignment in the entire timeline (0.603 median across all 8,081 features, 0.731 on Q_Universal, 69.5% &gt;= 0.45, and lowest non-Gemma Dark Matter at 0.533), showing that universal conceptual convergence survives leaving pure softmax transformers.</p>
+<p>How does the concept phylogeny evolve in stages, and when do individual neurons emerge? Roughly 38.6% of the 2025 concept atlas (3,119 of 8,081 features) already had r &gt;= 0.45 in 2019 GPT-2 XL (1.5B). Structural tiers matured earliest, with syntax_format reaching 0.558 in 2019 versus 0.707 in 2026 Qwen3.5-9B (79% already in place), discourse_pragmatic moving from 0.476 to 0.632 (75%), and code_math_formal moving from 0.494 to 0.710 (70%). Multilingual features showed the largest seven-year gain (+0.357, climbing from 0.378 in 2019 to 0.735 in 2026, led by non-English verb stems at +0.411), followed by semantic_concept (+0.229, from 0.321 to 0.550). Individual high-purity (Mono &gt;= 4) universal neurons trace concrete historical birth points: basic Python imports (#1541) emerged in 2019 GPT-2 XL, markdown Python code fences (#9265) and __main__ guards (#1909) emerged in 2021 GPT-J-6B, assistant openers (#1700, &#x27;Okay, let&#x27;s break down&#x27;) and capability lists (#2242) emerged in July 2023 Llama-2-7B-Chat, and conflict locations (#12086, Ukraine and Gaza) emerged in late-2024 Qwen2.5-7B.</p>
+<p>How does post-training alter this shared geometry? Across eight exact true-parent pairs, standard Instruct and RLHF tuning reduced universal alignment on raw text and hit the assistant-refusal subcluster (n = 53) hardest: Llama-2 Base to Chat fell -0.034 overall and -0.048 on refusals, Llama-3.1 Base to Instruct fell -0.038 overall and -0.082 on refusals, and OLMo-3 Base to Instruct fell -0.049 overall and -0.053 on refusals (Qwen2.5 Base to Instruct was the sole exception at +0.026 overall and 0.000 on refusals). Pretrained base models converged monotonically on harm and refusal concepts (0.365 in GPT-2 XL to 0.469 in OLMo-3 Base), suggesting safety non-universality arises during lab-specific RLHF/DPO post-training rather than pretraining. Reasoning post-training (RLVR or distillation) preserved or improved universal alignment in all four reasoning lineages: Llama-3.1 Base to DeepSeek-R1-Distill-Llama (+0.013), Qwen2.5-Math to R1-Distill-Qwen (+0.015), Qwen3 Base to Hybrid Think (+0.007, discourse +0.012), and OLMo-3 Base to RLVR Think (-0.003 overall, discourse +0.005, refusals +0.003, outperforming sibling OLMo-3 Instruct from the same base checkpoint by +0.055 on discourse and +0.054 on semantics). Comparing exact true-parent shifts between R1-Distill-Qwen (minus Qwen2.5-Math) and R1-Distill-Llama (minus Llama-3.1-Base) across 7,242 finite concepts confirms cross-family reasoning convergence (full Spearman rho = +0.209, p = 4.5e-72; strict cross-fold Fold A vs Fold B rho = +0.102, p = 1.1e-17), with both families adding an identical +0.040 residual Dark Matter and jointly amplifying anaphoric back-reference (#7468, +0.429 Qwen / +0.412 Llama) and modulo checks (#13591, +0.420 / +0.304).</p>
+<p>Finally, does freezing a 2025 Gemma-3 SAE blind us to newer universal concepts? Residualizing Qwen3-8B L29 against full dense Gemma-3-4B L22 (which explains R^2 = 0.357, leaving 64.3% Dark Matter), training a 2,048-feature TopK (k = 32) residual Delta_2k SAE on train_align (val_select R^2 = 0.116), and projecting all 21 other models yields 177 post-Gemma-3 universal features discovered on Fold A and 82 confirmed out-of-sample on Fold B (&gt;= 2 non-Qwen 2025-2026 models with r &gt;= 0.35). Fold-B modern-minus-early lift is +0.146 (95% CI [+0.124, +0.168], p &lt; 1e-4), shared across R1-Distill-Llama (0.333), Gemma-4-E4B-it (0.326), OLMo-3-Think (0.325), and Qwen3.5-9B (0.322). Blinded Claude Haiku 5.5 labeling of the top 150 Delta_2k features (0 errors) shows enrichment in multilingual (51/150) and code/math (47/150) structure (such as math word-problem syntax Delta#297 and Python __init__ structure Delta#1626), but much lower monosemanticity (79% rated Mono 1-2) than Gemma Scope 2&#x27;s 100B-token SAE, indicating that cleanly disentangling post-Gemma-3 universal subspaces requires a larger-corpus residual SAE.</p>
+  <div class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 445" width="980" height="445" style="background:#ffffff;font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+<text x="24" y="30" font-size="16" font-weight="700" fill="#111827">Figure 6. Universal Concept Genealogy (2019–2026): Historical Convergence &amp; Post-Training Divergence</text>
+<text x="24" y="48" font-size="11.5" fill="#4b5563">22 ungated open-weight LLMs evaluated on a single frozen 76,583-anchor intersection across 1,200 documents (8,081 labeled features + Frontier Delta_2k)</text>
+<text x="56" y="74" font-size="13" font-weight="600" fill="#111827">A. 2019–2026 Concept Alignment (Q_Universal Median r)</text>
+<line x1="56" y1="322.6" x2="526" y2="322.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="49" y="326.1" font-size="10" fill="#6b7280" text-anchor="end">0.55</text>
+<line x1="56" y1="275.3" x2="526" y2="275.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="49" y="278.8" font-size="10" fill="#6b7280" text-anchor="end">0.60</text>
+<line x1="56" y1="228.0" x2="526" y2="228.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="49" y="231.5" font-size="10" fill="#6b7280" text-anchor="end">0.65</text>
+<line x1="56" y1="180.6" x2="526" y2="180.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="49" y="184.1" font-size="10" fill="#6b7280" text-anchor="end">0.70</text>
+<line x1="56" y1="133.3" x2="526" y2="133.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="49" y="136.8" font-size="10" fill="#6b7280" text-anchor="end">0.75</text>
+<line x1="56" y1="86.0" x2="526" y2="86.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="49" y="89.5" font-size="10" fill="#6b7280" text-anchor="end">0.80</text>
+<line x1="89.3" y1="86" x2="89.3" y2="351" stroke="#f3f4f6" stroke-width="1"/>
+<text x="89.3" y="367" font-size="10" fill="#6b7280" text-anchor="middle">2020</text>
+<line x1="156.0" y1="86" x2="156.0" y2="351" stroke="#f3f4f6" stroke-width="1"/>
+<text x="156.0" y="367" font-size="10" fill="#6b7280" text-anchor="middle">2021</text>
+<line x1="222.7" y1="86" x2="222.7" y2="351" stroke="#f3f4f6" stroke-width="1"/>
+<text x="222.7" y="367" font-size="10" fill="#6b7280" text-anchor="middle">2022</text>
+<line x1="289.3" y1="86" x2="289.3" y2="351" stroke="#f3f4f6" stroke-width="1"/>
+<text x="289.3" y="367" font-size="10" fill="#6b7280" text-anchor="middle">2023</text>
+<line x1="356.0" y1="86" x2="356.0" y2="351" stroke="#f3f4f6" stroke-width="1"/>
+<text x="356.0" y="367" font-size="10" fill="#6b7280" text-anchor="middle">2024</text>
+<line x1="422.7" y1="86" x2="422.7" y2="351" stroke="#f3f4f6" stroke-width="1"/>
+<text x="422.7" y="367" font-size="10" fill="#6b7280" text-anchor="middle">2025</text>
+<line x1="489.3" y1="86" x2="489.3" y2="351" stroke="#f3f4f6" stroke-width="1"/>
+<text x="489.3" y="367" font-size="10" fill="#6b7280" text-anchor="middle">2026</text>
+<line x1="56" y1="86" x2="56" y2="351" stroke="#9ca3af" stroke-width="1.2"/>
+<line x1="56" y1="351" x2="526" y2="351" stroke="#9ca3af" stroke-width="1.2"/>
+<polyline fill="none" stroke="#93c5fd" stroke-width="2" points="79.3,318.4 186.0,233.4 246.0,272.5 299.3,228.8 325.3,247.2 392.7,180.2 402.7,190.6 444.0,172.3 481.3,170.6"/>
+<line x1="325.3" y1="247.2" x2="326.0" y2="273.5" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="392.7" y1="180.2" x2="393.3" y2="216.4" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="402.7" y1="190.6" x2="403.3" y2="180.5" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="402.7" y1="190.6" x2="404.0" y2="214.9" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="404.0" y1="214.9" x2="426.0" y2="212.7" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="392.7" y1="180.2" x2="426.7" y2="174.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="444.0" y1="172.3" x2="444.7" y2="166.4" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="481.3" y1="170.6" x2="482.0" y2="209.7" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<line x1="481.3" y1="170.6" x2="482.7" y2="177.3" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="79.3" cy="318.4" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+<text x="85.3" y="322.4" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="start">GPT-2 XL</text>
+<circle cx="186.0" cy="233.4" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+<text x="182.0" y="224.4" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="end">GPT-J 6B</text>
+<circle cx="246.0" cy="272.5" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+<text x="252.0" y="284.5" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="start">OPT 6.7B</text>
+<circle cx="299.3" cy="228.8" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+<text x="293.3" y="219.8" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="end">Pythia 6.9B</text>
+<circle cx="325.3" cy="247.2" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="326.0" cy="273.5" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.3"/>
+<text x="331.0" y="286.5" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="start">Llama-2 Chat</text>
+<circle cx="352.7" cy="199.3" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.3"/>
+<text x="346.7" y="190.3" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="end">Mistral 7B</text>
+<circle cx="389.3" cy="117.6" r="5.4" fill="#059669" stroke="#ffffff" stroke-width="1.3"/>
+<text x="383.3" y="108.6" font-size="9.3" font-weight="700" fill="#1f2937" text-anchor="end">Gemma-2 9B (0.767)</text>
+<circle cx="392.7" cy="180.2" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+<text x="386.7" y="172.2" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="end">Llama-3.1</text>
+<circle cx="393.3" cy="216.4" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="402.7" cy="190.6" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="403.3" cy="180.5" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.3"/>
+<text x="409.3" y="172.5" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="start">Qwen2.5 IT</text>
+<circle cx="404.0" cy="214.9" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="426.0" cy="212.7" r="4.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="426.7" cy="174.0" r="4.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="444.0" cy="172.3" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="444.7" cy="166.4" r="4.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3"/>
+<text x="440.7" y="156.4" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="end">Qwen3 8B</text>
+<circle cx="481.3" cy="170.6" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>
+<text x="476.3" y="160.6" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="end">OLMo-3</text>
+<circle cx="482.0" cy="209.7" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.3"/>
+<text x="478.0" y="222.7" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="end">OLMo-3 IT</text>
+<circle cx="482.7" cy="177.3" r="4.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="499.3" cy="151.5" r="5.4" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3"/>
+<text x="493.3" y="141.5" font-size="9.3" font-weight="700" fill="#1f2937" text-anchor="end">Qwen3.5 9B (0.731)</text>
+<circle cx="506.0" cy="257.0" r="5.4" fill="#059669" stroke="#ffffff" stroke-width="1.3"/>
+<text x="500.0" y="270.0" font-size="9.3" font-weight="500" fill="#1f2937" text-anchor="end">Gemma-4 E4B</text>
+<circle cx="61" cy="383" r="4.5" fill="#2563eb"/>
+<text x="70" y="387" font-size="9.8" fill="#374151">Base</text>
+<circle cx="173" cy="383" r="4.5" fill="#059669"/>
+<text x="182" y="387" font-size="9.8" fill="#374151">Instruct / RLHF</text>
+<circle cx="285" cy="383" r="4.5" fill="#7c3aed"/>
+<text x="294" y="387" font-size="9.8" fill="#374151">Think / R1</text>
+<circle cx="397" cy="383" r="4.5" fill="#d97706"/>
+<text x="406" y="387" font-size="9.8" fill="#374151">Math Base</text>
+<text x="56" y="408" font-size="10" font-weight="600" fill="#1d4ed8">Dense 6B–9B non-Gemma (n=19): ρ = +0.804 (p = 3.4e-5) · Base-only (n=8): ρ = +0.857</text>
+<text x="56" y="423" font-size="9.6" fill="#4b5563">Hybrid DeltaNet Qwen3.5-9B sets non-Gemma peak (0.731 Q_Univ, 69.5% ≥ 0.45, DM 0.533).</text>
+<text x="568" y="74" font-size="13" font-weight="600" fill="#111827">B. True-Parent Post-Training Shift (Δr_within)</text>
+<line x1="714.5" y1="86" x2="714.5" y2="351" stroke="#e5e7eb" stroke-width="1"/>
+<text x="714.5" y="366" font-size="9.5" fill="#6b7280" text-anchor="middle">-0.08</text>
+<line x1="790.5" y1="86" x2="790.5" y2="351" stroke="#e5e7eb" stroke-width="1"/>
+<text x="790.5" y="366" font-size="9.5" fill="#6b7280" text-anchor="middle">-0.04</text>
+<line x1="866.5" y1="86" x2="866.5" y2="351" stroke="#e5e7eb" stroke-width="1"/>
+<text x="866.5" y="366" font-size="9.5" fill="#6b7280" text-anchor="middle">+0.00</text>
+<line x1="942.5" y1="86" x2="942.5" y2="351" stroke="#e5e7eb" stroke-width="1"/>
+<text x="942.5" y="366" font-size="9.5" fill="#6b7280" text-anchor="middle">+0.04</text>
+<line x1="866.5" y1="86" x2="866.5" y2="351" stroke="#374151" stroke-width="1.3"/>
+<line x1="568" y1="218.5" x2="960" y2="218.5" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="680" y="106.1" font-size="9.6" font-weight="600" fill="#1f2937" text-anchor="end">Llama-2 Base→Chat</text>
+<rect x="801.3" y="94.1" width="65.2" height="7.5" rx="2" fill="#2563eb"/>
+<rect x="774.9" y="104.1" width="91.6" height="7.5" rx="2" fill="#dc2626"/>
+<text x="771.9" y="110.6" font-size="8.6" font-weight="700" fill="#b91c1c" text-anchor="end">-0.048</text>
+<text x="680" y="139.2" font-size="9.6" font-weight="600" fill="#1f2937" text-anchor="end">Llama-3.1 Base→IT</text>
+<rect x="794.5" y="127.2" width="72.0" height="7.5" rx="2" fill="#2563eb"/>
+<rect x="711.3" y="137.2" width="155.2" height="7.5" rx="2" fill="#dc2626"/>
+<text x="708.3" y="143.7" font-size="8.6" font-weight="700" fill="#b91c1c" text-anchor="end">-0.082</text>
+<text x="680" y="172.3" font-size="9.6" font-weight="600" fill="#1f2937" text-anchor="end">OLMo-3 Base→IT</text>
+<rect x="774.2" y="160.3" width="92.3" height="7.5" rx="2" fill="#2563eb"/>
+<rect x="766.2" y="170.3" width="100.3" height="7.5" rx="2" fill="#dc2626"/>
+<text x="763.2" y="176.8" font-size="8.6" font-weight="700" fill="#b91c1c" text-anchor="end">-0.053</text>
+<text x="680" y="205.4" font-size="9.6" font-weight="600" fill="#1f2937" text-anchor="end">Qwen2.5 Base→IT</text>
+<rect x="866.5" y="193.4" width="49.6" height="7.5" rx="2" fill="#2563eb"/>
+<rect x="866.5" y="203.4" width="1.5" height="7.5" rx="2" fill="#dc2626"/>
+<text x="920.1" y="200.9" font-size="8.6" font-weight="700" fill="#1d4ed8" text-anchor="start">+0.026</text>
+<text x="680" y="238.6" font-size="9.6" font-weight="600" fill="#1f2937" text-anchor="end">OLMo-3 Base→Think</text>
+<rect x="860.4" y="226.6" width="6.1" height="7.5" rx="2" fill="#2563eb"/>
+<rect x="866.5" y="236.6" width="6.1" height="7.5" rx="2" fill="#dc2626"/>
+<text x="680" y="271.7" font-size="9.6" font-weight="600" fill="#1f2937" text-anchor="end">Qwen3 Base→Think</text>
+<rect x="866.5" y="259.7" width="12.7" height="7.5" rx="2" fill="#2563eb"/>
+<rect x="866.5" y="269.7" width="10.3" height="7.5" rx="2" fill="#dc2626"/>
+<text x="883.2" y="267.2" font-size="8.6" font-weight="700" fill="#1d4ed8" text-anchor="start">+0.007</text>
+<text x="680" y="304.8" font-size="9.6" font-weight="600" fill="#1f2937" text-anchor="end">Llama-3.1 Base→R1</text>
+<rect x="866.5" y="292.8" width="23.9" height="7.5" rx="2" fill="#2563eb"/>
+<rect x="858.1" y="302.8" width="8.4" height="7.5" rx="2" fill="#dc2626"/>
+<text x="894.4" y="300.3" font-size="8.6" font-weight="700" fill="#1d4ed8" text-anchor="start">+0.013</text>
+<text x="680" y="337.9" font-size="9.6" font-weight="600" fill="#1f2937" text-anchor="end">Qwen2.5-Math→R1</text>
+<rect x="866.5" y="325.9" width="28.1" height="7.5" rx="2" fill="#2563eb"/>
+<rect x="847.9" y="335.9" width="18.6" height="7.5" rx="2" fill="#dc2626"/>
+<text x="898.6" y="333.4" font-size="8.6" font-weight="700" fill="#1d4ed8" text-anchor="start">+0.015</text>
+<rect x="568" y="378" width="10" height="8" rx="2" fill="#2563eb"/>
+<text x="582" y="386" font-size="9.6" fill="#1f2937">All 8,081 features (mean Δr)</text>
+<rect x="736" y="378" width="10" height="8" rx="2" fill="#dc2626"/>
+<text x="750" y="386" font-size="9.6" fill="#1f2937">Assistant Refusals (n=53)</text>
+<text x="568" y="408" font-size="9.8" font-weight="600" fill="#7c3aed">CG-H4 R1 Cross-Family Shift: cross-fold ρ = +0.102 (p = 1.1e-17, full 0.209)</text>
+<text x="568" y="423" font-size="9.8" font-weight="600" fill="#047857">CG-H5 Post-Gemma-3 Delta_2k: 82 Fold-B confirmed, lift +0.146 (p &lt; 1e-4)</text>
+</svg>
+</div>
+  <table>
+    <thead><tr><th>Date</th><th>Model (22-Model Frozen 76,583-Anchor Intersection)</th><th>Regime</th><th>Params</th><th>All Med r</th><th>Q_Univ (l* / 65%)</th><th>r ≥ 0.45</th><th>Dark Matter</th></tr></thead>
+    <tbody>
+      <tr><td>2019-11</td><td>gpt2_xl</td><td>base</td><td>1.5B</td><td>0.395</td><td>0.554 / 0.559</td><td>38.6%</td><td>0.600</td></tr>
+      <tr><td>2021-06</td><td>gpt_j_6b</td><td>base</td><td>6.0B</td><td>0.491</td><td>0.644 / 0.685</td><td>49.8%</td><td>0.668</td></tr>
+      <tr><td>2022-05</td><td>opt_6.7b</td><td>base</td><td>6.7B</td><td>0.451</td><td>0.603 / 0.603</td><td>44.6%</td><td>0.693</td></tr>
+      <tr><td>2023-02</td><td>pythia_6.9b</td><td>base</td><td>6.9B</td><td>0.502</td><td>0.649 / 0.670</td><td>53.7%</td><td>0.620</td></tr>
+      <tr><td>2023-07</td><td>llama2_7b_base → llama2_7b_chat</td><td>base → chat</td><td>7.0B</td><td>0.485 → 0.448</td><td>0.630 → 0.602</td><td>50.3% → 43.6%</td><td>0.829 → 0.839</td></tr>
+      <tr><td>2023-12</td><td>mistral_7b_it</td><td>instruct</td><td>7.2B</td><td>0.537</td><td>0.680 / 0.710</td><td>59.7%</td><td>0.643</td></tr>
+      <tr><td>2024-07</td><td>gemma2_9b_it (same family)</td><td>instruct</td><td>9.2B</td><td><strong>0.649</strong></td><td><strong>0.767</strong> / 0.761</td><td><strong>75.2%</strong></td><td><strong>0.503</strong></td></tr>
+      <tr><td>2024-07</td><td>llama31_8b_base → llama31_8b_it</td><td>base → it</td><td>8.0B</td><td>0.562 → 0.523</td><td>0.701 → 0.662 (65%: 0.740)</td><td>61.2% → 55.0%</td><td>0.596 → 0.640</td></tr>
+      <tr><td>2024-09</td><td>qwen25_7b_base → qwen25_7b_it</td><td>base → it</td><td>7.6B</td><td>0.548 → 0.570</td><td>0.690 → 0.700</td><td>58.4% → 64.5%</td><td>0.535 → 0.580</td></tr>
+      <tr><td>2025-01</td><td>qwen25_math_7b → r1_distill_qwen</td><td>math → R1</td><td>7.6B</td><td>0.511 → 0.522</td><td>0.664 → 0.666</td><td>52.3% → 55.1%</td><td>0.557 → 0.597</td></tr>
+      <tr><td>2025-01</td><td>r1_distill_llama (from Llama-3.1 Base)</td><td>R1 think</td><td>8.0B</td><td>0.568</td><td>0.707 / 0.707</td><td>63.9%</td><td>0.636</td></tr>
+      <tr><td>2025-04</td><td>qwen3_8b_base → qwen3_8b</td><td>base → think</td><td>8.2B</td><td>0.574 → 0.583</td><td>0.709 → 0.715</td><td>65.1% → 65.6%</td><td>0.653 → 0.667</td></tr>
+      <tr><td>2025-11</td><td>olmo3_7b_base → it / think</td><td>base → it / think</td><td>7.0B</td><td>0.581 → 0.528 / 0.579</td><td>0.711 → 0.669 / 0.704</td><td>63.6% → 55.3% / 63.2%</td><td>0.652 → 0.727 / 0.673</td></tr>
+      <tr class="hl"><td>2026-02</td><td>qwen35_9b (Hybrid Gated DeltaNet)</td><td>think</td><td>9.0B</td><td><strong>0.603</strong></td><td><strong>0.731</strong> / 0.731</td><td><strong>69.5%</strong></td><td><strong>0.533</strong></td></tr>
+      <tr><td>2026-03</td><td>gemma4_e4b_it (Eff-4B PLE, w/ &lt;bos&gt;)</td><td>instruct</td><td>~4B eff</td><td>0.482</td><td>0.619 / 0.615</td><td>52.1%</td><td>0.555</td></tr>
+    </tbody>
+  </table>
+
+  <h2>9. Practical Uses, Circuit Tracing, and Limits</h2>
   <p>Universal SAEs give you a zero-cost way to monitor concepts across model families and architectures. A 2 minute Ridge regression maps your new model’s activations into 4,298 pre-labeled features (0.80–0.92 paraphrase AUROC). You can also use them to automatically diff models, exposing tokenizer splits and post-training behavioral scars without labels.</p>
 <p>Because the forward map is linear, you get exact closed-form readout directions v_j = W_fwd @ w_enc inside any target model. This enables fast gradient attribution patching onto native attention heads and MLPs for circuit tracing.</p>
 <p>You can train fast Residual Gap-Filler Delta-SAEs that recover 86.6% of live cross-entropy in seconds, while keeping the universal backbone labeled. Finally, they provide model-agnostic, auditable sparse indexing for semantic retrieval.</p>

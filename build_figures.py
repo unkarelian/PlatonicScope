@@ -431,10 +431,150 @@ def make_fig5():
     (FIG_DIR / "fig5_universal_taxonomy.svg").write_text(svg_wrap(W, H, "\n".join(p)))
 
 
+# ===================================================================== FIG 6: Universal Concept Genealogy (2019-2026)
+def make_fig6():
+    gen_sum = json.load((ROOT / "results/concept_genealogy_summary.json").open())
+    W, H = 980, 445
+    p = []
+    p.append(f'<text x="24" y="30" font-size="16" font-weight="700" fill="#111827">Figure 6. Universal Concept Genealogy (2019–2026): Historical Convergence &amp; Post-Training Divergence</text>')
+    p.append(f'<text x="24" y="48" font-size="11.5" fill="#4b5563">22 ungated open-weight LLMs evaluated on a single frozen 76,583-anchor intersection across 1,200 documents (8,081 labeled features + Frontier Delta_2k)</text>')
+
+    # Left panel: 2019-2026 Q_Universal Median r trajectory
+    lx, ly, lw, lh = 56, 86, 470, 265
+    p.append(f'<text x="{lx}" y="74" font-size="13" font-weight="600" fill="#111827">A. 2019–2026 Concept Alignment (Q_Universal Median r)</text>')
+    x_min, x_max = 2019.5, 2026.55
+    y_min, y_max = 0.52, 0.80
+    sx = lambda x: lx + ((x - x_min) / (x_max - x_min)) * lw
+    sy = lambda y: ly + lh - ((y - y_min) / (y_max - y_min)) * lh
+
+    for yv in (0.55, 0.60, 0.65, 0.70, 0.75, 0.80):
+        yy = sy(yv)
+        p.append(f'<line x1="{lx}" y1="{yy:.1f}" x2="{lx+lw}" y2="{yy:.1f}" stroke="#e5e7eb" stroke-width="1"/>')
+        p.append(f'<text x="{lx-7}" y="{yy+3.5:.1f}" font-size="10" fill="#6b7280" text-anchor="end">{yv:.2f}</text>')
+    for yr in range(2020, 2027):
+        xx = sx(yr)
+        p.append(f'<line x1="{xx:.1f}" y1="{ly}" x2="{xx:.1f}" y2="{ly+lh}" stroke="#f3f4f6" stroke-width="1"/>')
+        p.append(f'<text x="{xx:.1f}" y="{ly+lh+16}" font-size="10" fill="#6b7280" text-anchor="middle">{yr}</text>')
+    p.append(f'<line x1="{lx}" y1="{ly}" x2="{lx}" y2="{ly+lh}" stroke="#9ca3af" stroke-width="1.2"/>')
+    p.append(f'<line x1="{lx}" y1="{ly+lh}" x2="{lx+lw}" y2="{ly+lh}" stroke="#9ca3af" stroke-width="1.2"/>')
+
+    models = gen_sum["models"]
+    m_order = gen_sum["models_ordered"]
+    reg_col = {"base": "#2563eb", "instruct": "#059669", "think": "#7c3aed", "base_math": "#d97706"}
+
+    # Base model trend polyline
+    bases = [models[k] for k in m_order if models[k]["regime"] == "base"]
+    pts_base = " ".join(f'{sx(m["year"]):.1f},{sy(m["median_r_q_univ"]):.1f}' for m in bases)
+    p.append(f'<polyline fill="none" stroke="#93c5fd" stroke-width="2" points="{pts_base}"/>')
+
+    # Parent -> child arrows
+    for k in m_order:
+        m = models[k]
+        par = m.get("parent")
+        if par and par in models:
+            pm = models[par]
+            p.append(f'<line x1="{sx(pm["year"]):.1f}" y1="{sy(pm["median_r_q_univ"]):.1f}" x2="{sx(m["year"]):.1f}" y2="{sy(m["median_r_q_univ"]):.1f}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>')
+
+    key_labels = {
+        "gpt2_xl": ("GPT-2 XL", 6, 4),
+        "gpt_j_6b": ("GPT-J 6B", -4, -9),
+        "opt_6.7b": ("OPT 6.7B", 6, 12),
+        "pythia_6.9b": ("Pythia 6.9B", -6, -9),
+        "llama2_7b_chat": ("Llama-2 Chat", 5, 13),
+        "mistral_7b_it": ("Mistral 7B", -6, -9),
+        "gemma2_9b_it": ("Gemma-2 9B (0.767)", -6, -9),
+        "llama31_8b_base": ("Llama-3.1", -6, -8),
+        "qwen25_7b_it": ("Qwen2.5 IT", 6, -8),
+        "qwen3_8b": ("Qwen3 8B", -4, -10),
+        "olmo3_7b_base": ("OLMo-3", -5, -10),
+        "olmo3_7b_it": ("OLMo-3 IT", -4, 13),
+        "qwen35_9b": ("Qwen3.5 9B (0.731)", -6, -10),
+        "gemma4_e4b_it": ("Gemma-4 E4B", -6, 13),
+    }
+    for k in m_order:
+        m = models[k]
+        cx, cy = sx(m["year"]), sy(m["median_r_q_univ"])
+        col = reg_col.get(m["regime"], "#2563eb")
+        rad = 5.4 if k in ("qwen35_9b", "gemma2_9b_it", "gemma4_e4b_it") else 4.5
+        p.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{rad}" fill="{col}" stroke="#ffffff" stroke-width="1.3"/>')
+        if k in key_labels:
+            lbl, dx, dy = key_labels[k]
+            anch = "end" if dx < 0 else "start"
+            fw = "700" if k in ("qwen35_9b", "gemma2_9b_it") else "500"
+            p.append(f'<text x="{cx+dx:.1f}" y="{cy+dy:.1f}" font-size="9.3" font-weight="{fw}" fill="#1f2937" text-anchor="{anch}">{esc(lbl)}</text>')
+
+    # Legend & stat callout under Panel A
+    leg_items = [("Base", "#2563eb"), ("Instruct / RLHF", "#059669"), ("Think / R1", "#7c3aed"), ("Math Base", "#d97706")]
+    for i, (lbl, col) in enumerate(leg_items):
+        xx = lx + i * 112
+        p.append(f'<circle cx="{xx+5}" cy="383" r="4.5" fill="{col}"/>')
+        p.append(f'<text x="{xx+14}" y="387" font-size="9.8" fill="#374151">{esc(lbl)}</text>')
+    p.append(f'<text x="{lx}" y="408" font-size="10" font-weight="600" fill="#1d4ed8">Dense 6B–9B non-Gemma (n=19): ρ = +0.804 (p = 3.4e-5) · Base-only (n=8): ρ = +0.857</text>')
+    p.append(f'<text x="{lx}" y="423" font-size="9.6" fill="#4b5563">Hybrid DeltaNet Qwen3.5-9B sets non-Gemma peak (0.731 Q_Univ, 69.5% ≥ 0.45, DM 0.533).</text>')
+
+    # Right panel: CG-H3 Exact True-Parent Post-Training Deltas (All vs Refusals)
+    rx, ry, rw, rh = 568, 86, 392, 265
+    p.append(f'<text x="{rx}" y="74" font-size="13" font-weight="600" fill="#111827">B. True-Parent Post-Training Shift (Δr_within)</text>')
+    deltas = gen_sum["CG_H3_post_training_deltas"]
+    pair_rows = [
+        ("Llama-2 Base→Chat",   "llama2_base_to_chat"),
+        ("Llama-3.1 Base→IT",   "llama31_base_to_it"),
+        ("OLMo-3 Base→IT",      "olmo3_base_to_it"),
+        ("Qwen2.5 Base→IT",     "qwen25_base_to_it"),
+        ("OLMo-3 Base→Think",   "olmo3_base_to_think"),
+        ("Qwen3 Base→Think",    "qwen3_base_to_think"),
+        ("Llama-3.1 Base→R1",   "llama31_base_to_r1"),
+        ("Qwen2.5-Math→R1",     "qwen25math_to_r1"),
+    ]
+    d_min, d_max = -0.095, 0.045
+    bar_l = rx + 118
+    bar_w = rw - 126
+    sxb = lambda v: bar_l + ((v - d_min) / (d_max - d_min)) * bar_w
+    x0 = sxb(0.0)
+    for tv in (-0.08, -0.04, 0.0, 0.04):
+        xx = sxb(tv)
+        p.append(f'<line x1="{xx:.1f}" y1="{ry}" x2="{xx:.1f}" y2="{ry+rh}" stroke="#e5e7eb" stroke-width="1"/>')
+        p.append(f'<text x="{xx:.1f}" y="{ry+rh+15}" font-size="9.5" fill="#6b7280" text-anchor="middle">{tv:+.2f}</text>')
+    p.append(f'<line x1="{x0:.1f}" y1="{ry}" x2="{x0:.1f}" y2="{ry+rh}" stroke="#374151" stroke-width="1.3"/>')
+    # Divider between Instruct (top 4) and Reasoning/RLVR (bottom 4)
+    div_y = ry + (rh / 8) * 4
+    p.append(f'<line x1="{rx}" y1="{div_y:.1f}" x2="{rx+rw}" y2="{div_y:.1f}" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>')
+
+    row_h = rh / len(pair_rows)
+    for i, (lbl, key) in enumerate(pair_rows):
+        d = deltas[key]
+        yc = ry + i * row_h + row_h / 2
+        p.append(f'<text x="{bar_l-6}" y="{yc+3.5:.1f}" font-size="9.6" font-weight="600" fill="#1f2937" text-anchor="end">{esc(lbl)}</text>')
+        for bi, (val, col, dy) in enumerate(((d["mean_dr_all"], "#2563eb", -8.5), (d["mean_dr_refusals"], "#dc2626", 1.5))):
+            xv = sxb(max(d_min, min(d_max, val)))
+            bx = min(x0, xv)
+            bw2 = max(1.5, abs(xv - x0))
+            p.append(f'<rect x="{bx:.1f}" y="{yc+dy:.1f}" width="{bw2:.1f}" height="7.5" rx="2" fill="{col}"/>')
+        # Numeric tag for refusal delta on the big negative ones or positive reasoning
+        rv = d["mean_dr_refusals"]
+        av = d["mean_dr_all"]
+        tag_x = sxb(min(av, rv)) - 3 if min(av, rv) < -0.025 else sxb(max(av, rv)) + 4
+        anch = "end" if min(av, rv) < -0.025 else "start"
+        if abs(rv) >= 0.04:
+            p.append(f'<text x="{tag_x:.1f}" y="{yc+8:.1f}" font-size="8.6" font-weight="700" fill="#b91c1c" text-anchor="{anch}">{rv:+.3f}</text>')
+        elif av > 0.005:
+            p.append(f'<text x="{tag_x:.1f}" y="{yc-1:.1f}" font-size="8.6" font-weight="700" fill="#1d4ed8" text-anchor="{anch}">{av:+.3f}</text>')
+
+    p.append(f'<rect x="{rx}" y="378" width="10" height="8" rx="2" fill="#2563eb"/>')
+    p.append(f'<text x="{rx+14}" y="386" font-size="9.6" fill="#1f2937">All 8,081 features (mean Δr)</text>')
+    p.append(f'<rect x="{rx+168}" y="378" width="10" height="8" rx="2" fill="#dc2626"/>')
+    p.append(f'<text x="{rx+182}" y="386" font-size="9.6" fill="#1f2937">Assistant Refusals (n=53)</text>')
+    p.append(f'<text x="{rx}" y="408" font-size="9.8" font-weight="600" fill="#7c3aed">CG-H4 R1 Cross-Family Shift: cross-fold ρ = +0.102 (p = 1.1e-17, full 0.209)</text>')
+    p.append(f'<text x="{rx}" y="423" font-size="9.8" font-weight="600" fill="#047857">CG-H5 Post-Gemma-3 Delta_2k: 82 Fold-B confirmed, lift +0.146 (p &lt; 1e-4)</text>')
+
+    (FIG_DIR / "fig6_concept_genealogy.svg").write_text(svg_wrap(W, H, "\n".join(p)))
+
+
 if __name__ == "__main__":
     make_fig1()
     make_fig2()
     make_fig3()
     make_fig4()
     make_fig5()
-    print("Generated all 5 publication SVG figures in", FIG_DIR)
+    make_fig6()
+    print("Generated all 6 publication SVG figures in", FIG_DIR)

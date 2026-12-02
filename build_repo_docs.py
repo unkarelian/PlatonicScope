@@ -55,7 +55,7 @@ def build_readme():
     md = f"""# PlatonicScope: Universal Sparse Autoencoder Transplantation Across Model Families, Looped MoEs, Residual Gap-Fillers, and Sparse Neuralese
 
 **Author:** Nicolas Spain-Enriquez ([@unkarelian](https://github.com/unkarelian))  
-**Paper & Figures:** [https://unkarelian.github.io/PlatonicScope/](https://unkarelian.github.io/PlatonicScope/) ([PDF](https://unkarelian.github.io/PlatonicScope/PlatonicScope.pdf)) · **Interactive 8,081-Feature Concept Atlas:** [https://unkarelian.github.io/PlatonicScope/viewer/](https://unkarelian.github.io/PlatonicScope/viewer/)
+**Paper & Figures:** [https://unkarelian.github.io/PlatonicScope/](https://unkarelian.github.io/PlatonicScope/) ([PDF](https://unkarelian.github.io/PlatonicScope/PlatonicScope.pdf)) · **Interactive 8,081-Feature Concept Atlas:** [https://unkarelian.github.io/PlatonicScope/viewer/](https://unkarelian.github.io/PlatonicScope/viewer/) · **Chronological Universal Neurons (2019–2026):** [https://unkarelian.github.io/PlatonicScope/viewer/genealogy.html](https://unkarelian.github.io/PlatonicScope/viewer/genealogy.html)
 
 ---
 
@@ -177,7 +177,33 @@ def build_readme():
 
 ---
 
-## 7. Practical Uses, Circuit Tracing, and Limits
+## 7. Telescoping Universal Concept Genealogy (2019–2026)
+
+{S["sec_genealogy"]}
+
+![Figure 6: Universal Concept Genealogy (2019–2026) & Post-Training Divergence](figures/fig6_concept_genealogy.svg)
+
+| Date | Model (`22/22` Frozen `76,583`-Anchor Intersection) | Regime | Params | Layer (`l*`/65%) | All Med `r` | `Q_Univ` (`l*`/65%) | `r ≥ 0.45` | Dark Matter |
+|---|---|---|---:|---|---:|---:|---:|---:|
+| 2019-11 | `gpt2_xl` | base | 1.5B | L28 / L31 | `0.395` | `0.554` / `0.559` | `38.6%` | `0.600` |
+| 2021-06 | `gpt_j_6b` | base | 6.0B | L14 / L18 | `0.491` | `0.644` / `0.685` | `49.8%` | `0.668` |
+| 2022-05 | `opt_6.7b` | base | 6.7B | L21 / L21 | `0.451` | `0.603` / `0.603` | `44.6%` | `0.693` |
+| 2023-02 | `pythia_6.9b` | base | 6.9B | L26 / L21 | `0.502` | `0.649` / `0.670` | `53.7%` | `0.620` |
+| 2023-07 | `llama2_7b_base` → `llama2_7b_chat` | base → chat | 7.0B | L26 / L21 | `0.485` → `0.448` | `0.630` → `0.602` | `50.3%` → `43.6%` | `0.829` → `0.839` |
+| 2023-12 | `mistral_7b_it` | instruct | 7.2B | L26 / L21 | `0.537` | `0.680` / `0.710` | `59.7%` | `0.643` |
+| 2024-07 | `gemma2_9b_it` *(same family)* | instruct | 9.2B | L30 / L27 | **`0.649`** | **`0.767`** / `0.761` | **`75.2%`** | **`0.503`** |
+| 2024-07 | `llama31_8b_base` → `llama31_8b_it` | base → it | 8.0B | L16→L26 / L21 | `0.562` → `0.523` | `0.701` → `0.662` *(65%: `0.740`)* | `61.2%` → `55.0%` | `0.596` → `0.640` |
+| 2024-09 | `qwen25_7b_base` → `qwen25_7b_it` | base → it | 7.6B | L20→L22 / L18 | `0.548` → `0.570` | `0.690` → `0.700` | `58.4%` → `64.5%` | `0.535` → `0.580` |
+| 2025-01 | `qwen25_math_7b` → `r1_distill_qwen` | math → R1 | 7.6B | L20→L22 / L18 | `0.511` → `0.522` | `0.664` → `0.666` | `52.3%` → `55.1%` | `0.557` → `0.597` |
+| 2025-01 | `r1_distill_llama` *(from Llama-3.1 Base)* | R1 think | 8.0B | L19 / L21 | `0.568` | `0.707` / `0.707` | `63.9%` | `0.636` |
+| 2025-04 | `qwen3_8b_base` → `qwen3_8b` | base → think | 8.2B | L29 / L23 | `0.574` → `0.583` | `0.709` → `0.715` | `65.1%` → `65.6%` | `0.653` → `0.667` |
+| 2025-11 | `olmo3_7b_base` → `it` / `think` | base → it / think | 7.0B | L21 / L23 | `0.581` → `0.528` / `0.579` | `0.711` → `0.669` / `0.704` | `63.6%` → `55.3%` / `63.2%` | `0.652` → `0.727` / `0.673` |
+| 2026-02 | **`qwen35_9b`** *(Hybrid Gated DeltaNet)* | think | 9.0B | L21 / L21 | **`0.603`** | **`0.731`** / `0.731` | **`69.5%`** | **`0.533`** |
+| 2026-03 | `gemma4_e4b_it` *(Eff-4B PLE, w/ `<bos>`)* | instruct | ~4B eff | L34 / L27 | `0.482` | `0.619` / `0.615` | `52.1%` | `0.555` |
+
+---
+
+## 8. Practical Uses, Circuit Tracing, and Limits
 
 {S["sec_discussion"]}
 
@@ -189,13 +215,16 @@ def build_readme():
 run_platonic_scope.py              Part 1: 6-domain corpus, anchor alignment, M0–M4 translators, 2×2+Disagreement Atlas
 run_v03_frontier_gate.py           Part 2: Adversarial Paraphrase-vs-Foil Gate & reverse-Ridge steering test
 run_inkling_loop_delta.py          Part 3: Inkling-2-Mini 5-checkpoint loop trace & Residual Gap-Filler Delta-SAE
-PlatonicScope_Pilot.ipynb          Colab notebook mirror of Part 1
-build_figures.py                   Reproducible generator for figures/fig1..fig4.svg from frozen JSON results
-build_repo_docs.py                 Reproducible generator for README.md and GitHub Pages index.html
-viewer/                            Interactive 8,081-feature Universal Concept Atlas (static GitHub Pages & localhost)
-figures/                           Publication SVG figures (fig1..fig4.svg)
+label_atlas_concepts.py            Part 6: Full-atlas blinded Haiku 5.5 labeling (N=8,081) & 200-feature held-out audit
+cluster_atlas_taxonomy.py          Part 6: 54-subcluster semantic hierarchy & prevalence-controlled taxonomy stats
+run_concept_genealogy.py           Part 7: 22-model 2019–2026 Universal Concept Genealogy & Frontier Delta_2k runner
+label_delta2k_concepts.py          Part 7: Blinded Haiku 5.5 Batch labeler for Post-Gemma-3 Frontier Delta_2k features
+build_figures.py                   Reproducible generator for figures/fig1..fig6.svg from frozen JSON results
+build_repo_docs.py                 Reproducible generator for README.md, GitHub Pages index.html & PlatonicScope.pdf
+viewer/                            Interactive 8,081-feature Concept Atlas & Chronological Universal Neurons viewer
+figures/                           Publication SVG figures (fig1..fig6.svg)
 results/                           Frozen JSON/NPZ result summaries and corpus manifest
-sparse_neuralese/                  Part 4: SparseNeuralese v0.2 & v0.3 preregistrations, runners, judges, reports & summaries
+sparse_neuralese/                  Part 4: SparseNeuralese v0.2–v0.4 preregistrations, runners, judges & summaries
 PREREG_*.md / *_REPORT.md          Locked preregistrations and detailed stage reports
 ```
 
@@ -227,6 +256,7 @@ def build_index_html():
     fig3 = (ROOT / "figures/fig3_gap_filler_sae.svg").read_text(encoding="utf-8")
     fig4 = (ROOT / "figures/fig4_sparse_neuralese.svg").read_text(encoding="utf-8")
     fig5 = (ROOT / "figures/fig5_universal_taxonomy.svg").read_text(encoding="utf-8")
+    fig6 = (ROOT / "figures/fig6_concept_genealogy.svg").read_text(encoding="utf-8")
 
     doc = f"""<!DOCTYPE html>
 <html lang="en">
@@ -287,10 +317,11 @@ def build_index_html():
     <div class="print-links">Code &amp; Data: https://github.com/unkarelian/PlatonicScope · Interactive Atlas: https://unkarelian.github.io/PlatonicScope/viewer/</div>
   </div>
   <div class="btns">
-    <a class="btn primary" href="./viewer/">Launch Interactive 8,081-Feature Concept Atlas ↗</a>
+    <a class="btn primary" href="./viewer/">Launch 8,081-Feature Concept Atlas ↗</a>
+    <a class="btn primary" href="./viewer/genealogy.html" style="background:#0f766e;border-color:#0f766e">Chronological Universal Neurons (2019–2026) ↗</a>
     <a class="btn" href="./PlatonicScope.pdf" download="PlatonicScope.pdf">Download PDF ↓</a>
     <a class="btn" href="https://github.com/unkarelian/PlatonicScope">GitHub Repository</a>
-    <a class="btn" href="./PREREG_PLATONIC_SCOPE_LOCKED.md">Preregistrations</a>
+    <a class="btn" href="./PREREG_CONCEPT_GENEALOGY.md">Genealogy Prereg</a>
   </div>
 
   <div class="abstract">
@@ -380,7 +411,31 @@ def build_index_html():
     </tbody>
   </table>
 
-  <h2>8. Practical Uses, Circuit Tracing, and Limits</h2>
+  <h2>8. Telescoping Universal Concept Genealogy (2019–2026)</h2>
+  {para_html(S["sec_genealogy"])}
+  <div class="fig">{fig6}</div>
+  <table>
+    <thead><tr><th>Date</th><th>Model (22-Model Frozen 76,583-Anchor Intersection)</th><th>Regime</th><th>Params</th><th>All Med r</th><th>Q_Univ (l* / 65%)</th><th>r ≥ 0.45</th><th>Dark Matter</th></tr></thead>
+    <tbody>
+      <tr><td>2019-11</td><td>gpt2_xl</td><td>base</td><td>1.5B</td><td>0.395</td><td>0.554 / 0.559</td><td>38.6%</td><td>0.600</td></tr>
+      <tr><td>2021-06</td><td>gpt_j_6b</td><td>base</td><td>6.0B</td><td>0.491</td><td>0.644 / 0.685</td><td>49.8%</td><td>0.668</td></tr>
+      <tr><td>2022-05</td><td>opt_6.7b</td><td>base</td><td>6.7B</td><td>0.451</td><td>0.603 / 0.603</td><td>44.6%</td><td>0.693</td></tr>
+      <tr><td>2023-02</td><td>pythia_6.9b</td><td>base</td><td>6.9B</td><td>0.502</td><td>0.649 / 0.670</td><td>53.7%</td><td>0.620</td></tr>
+      <tr><td>2023-07</td><td>llama2_7b_base → llama2_7b_chat</td><td>base → chat</td><td>7.0B</td><td>0.485 → 0.448</td><td>0.630 → 0.602</td><td>50.3% → 43.6%</td><td>0.829 → 0.839</td></tr>
+      <tr><td>2023-12</td><td>mistral_7b_it</td><td>instruct</td><td>7.2B</td><td>0.537</td><td>0.680 / 0.710</td><td>59.7%</td><td>0.643</td></tr>
+      <tr><td>2024-07</td><td>gemma2_9b_it (same family)</td><td>instruct</td><td>9.2B</td><td><strong>0.649</strong></td><td><strong>0.767</strong> / 0.761</td><td><strong>75.2%</strong></td><td><strong>0.503</strong></td></tr>
+      <tr><td>2024-07</td><td>llama31_8b_base → llama31_8b_it</td><td>base → it</td><td>8.0B</td><td>0.562 → 0.523</td><td>0.701 → 0.662 (65%: 0.740)</td><td>61.2% → 55.0%</td><td>0.596 → 0.640</td></tr>
+      <tr><td>2024-09</td><td>qwen25_7b_base → qwen25_7b_it</td><td>base → it</td><td>7.6B</td><td>0.548 → 0.570</td><td>0.690 → 0.700</td><td>58.4% → 64.5%</td><td>0.535 → 0.580</td></tr>
+      <tr><td>2025-01</td><td>qwen25_math_7b → r1_distill_qwen</td><td>math → R1</td><td>7.6B</td><td>0.511 → 0.522</td><td>0.664 → 0.666</td><td>52.3% → 55.1%</td><td>0.557 → 0.597</td></tr>
+      <tr><td>2025-01</td><td>r1_distill_llama (from Llama-3.1 Base)</td><td>R1 think</td><td>8.0B</td><td>0.568</td><td>0.707 / 0.707</td><td>63.9%</td><td>0.636</td></tr>
+      <tr><td>2025-04</td><td>qwen3_8b_base → qwen3_8b</td><td>base → think</td><td>8.2B</td><td>0.574 → 0.583</td><td>0.709 → 0.715</td><td>65.1% → 65.6%</td><td>0.653 → 0.667</td></tr>
+      <tr><td>2025-11</td><td>olmo3_7b_base → it / think</td><td>base → it / think</td><td>7.0B</td><td>0.581 → 0.528 / 0.579</td><td>0.711 → 0.669 / 0.704</td><td>63.6% → 55.3% / 63.2%</td><td>0.652 → 0.727 / 0.673</td></tr>
+      <tr class="hl"><td>2026-02</td><td>qwen35_9b (Hybrid Gated DeltaNet)</td><td>think</td><td>9.0B</td><td><strong>0.603</strong></td><td><strong>0.731</strong> / 0.731</td><td><strong>69.5%</strong></td><td><strong>0.533</strong></td></tr>
+      <tr><td>2026-03</td><td>gemma4_e4b_it (Eff-4B PLE, w/ &lt;bos&gt;)</td><td>instruct</td><td>~4B eff</td><td>0.482</td><td>0.619 / 0.615</td><td>52.1%</td><td>0.555</td></tr>
+    </tbody>
+  </table>
+
+  <h2>9. Practical Uses, Circuit Tracing, and Limits</h2>
   {para_html(S["sec_discussion"])}
 
   <footer>
